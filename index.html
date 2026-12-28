@@ -93,14 +93,16 @@ kbd{display:inline-block;font-family:inherit;font-weight:700;font-size:.9em;back
 
 :root{--bg:#fff8ec;--ink:#2b2418;--ac:#2f7d4f;--ac2:#e6f3ea;--line:#ecdcc0;--r:22px;--sh:0 3px 10px rgba(120,80,0,.14)}
 body{background:var(--bg);color:var(--ink);font-size:20px;line-height:1.7;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-header{background:var(--ac)}header b{font-size:19px}header .home{color:var(--ac);font-size:16px;padding:8px 16px}
+header{background:var(--ac)}header .logo{width:36px;height:36px;flex:none}header b{font-size:clamp(14px,4.3vw,20px);white-space:nowrap}header .home{color:var(--ac);font-size:16px;padding:8px 16px}
 #q{font-size:20px;border:2px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .card{border-radius:var(--r);box-shadow:var(--sh);padding:16px}
 .card b{font-size:20px}.card small{font-size:15px;color:#6a5a3c}
 .card.star{border:3px solid #9bd0ac;background:var(--ac2)}
-#cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#cats .card{flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding:16px 14px;min-height:150px;border:3px solid var(--ac2)}
-#cats .card .ic{font-size:44px;line-height:1}#cats .card b{font-size:19px}#cats .card small{font-size:14px}
+#cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cats .card{flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 2px;min-height:106px;border:2px solid var(--line);text-align:center;word-break:keep-all}
+#cats .card .ic{font-size:36px;line-height:1}#cats .card b{display:grid;place-items:center;min-height:2.6em;font-size:clamp(14px,4.4vw,17px);line-height:1.3}
+@media(max-width:345px){header b{white-space:normal;line-height:1.35}}
+.srh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h1{font-size:27px;line-height:1.35;color:var(--ac)}
 h2{font-size:22px;color:var(--ac);border-left-color:var(--ac)}
 .sub{font-size:16.5px;color:#6a5a3c}
@@ -193,7 +195,8 @@ nav.bar button,nav.bar a{min-width:0;font-size:13px;padding:8px 1px;line-height:
 .tblx th,.tblx td{border:1.5px solid var(--line);padding:6px 5px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:normal}
 .tblx th{background:var(--ac2);color:var(--ac);font-weight:800}
 
-.vids{display:grid;gap:10px;margin-bottom:6px}.vids .card{display:flex;align-items:center;gap:12px}.vids .ic{font-size:30px}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}.vids .card{margin:0;padding:6px;min-height:50px;border-width:2px;justify-content:center;gap:7px;font-size:17px;font-weight:700}
+.vids .card::before{content:"";border:7px solid transparent;border-left:11px solid var(--ac);border-right:0}
 .bf{margin:8px 0 18px}
 .bf-ov{display:flex;align-items:stretch;gap:4px;margin:6px 0 14px}
 .bf-ov .o{flex:1;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:8px 4px;text-align:center;font-size:13px;font-weight:700;line-height:1.3;border-top:5px solid}
@@ -237,7 +240,7 @@ nav.bar button,nav.bar a{min-width:0;font-size:13px;padding:8px 1px;line-height:
 .jmp{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.jmp button{border:1.5px solid #9bd0ac;background:#fff;color:#2e7d4f;border-radius:18px;padding:8px 13px;font-size:15px;font-weight:700}
 h2.grp{scroll-margin-top:70px}
 </style></head><body>
-<header><b>📘 あおい薬局 事務マニュアル</b><button class="home" onclick="location.hash='home'">ホーム</button></header>
+<header><img class="logo" src="icon/icon-192.png" alt=""><b>あおい薬局 事務マニュアル</b><button class="home" onclick="location.hash='home'">ホーム</button></header>
 <main id="app"></main><dialog id="lb" onclick="this.close()"><img alt=""></dialog>
 <nav class="bar"><button onclick="goBack()"><span>←</span>もどる</button><button class="hm" onclick="location.hash='home'"><span>🏠</span>ホーム</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>↑</span>上へ</button><button class="sr" onclick="location.hash='search'"><span>🔍</span>さがす</button><a class="qb" data-qb=""><span>💬</span>質問<br>ボックス</a></nav><div id="toast"></div>
 <script src="qbox.js"></script><script src="log.js"></script>
@@ -1685,6 +1688,7 @@ const CATS=[
  [9,'困ったとき','🆘','症状や状況から既存の手順へ'],
  [10,'用語集','📖','業務で使う言葉を調べる'],
  [11,'パーツ','🧩','受付・入力のページを、1つずつ探す']];
+const HOME_BR={4:'その他<wbr>日常業務',5:'保険・<wbr>制度別',12:'調剤報酬<wbr>について',6:'機器・消耗品<wbr>の交換'};
 const EXT={ // 外部（作成済みの別ページ）
  1:[['uketsuke.html','受付の流れを動画で見る','受付の流れ・注意すべき例']],
  2:[['nyuryoku_a1.html','▶ レセコン入力を動画で見る','紙の処方箋の新規入力（写真の紙芝居）'],['nyuryoku_flow.html','レセコン入力の流れ','6つの流れと、大事な所']]
@@ -1714,11 +1718,9 @@ function items(a,num){const out=[];let c=0;
  return out.map(o=>o.raw!=null?o.raw:(num?`<div class="fi"><span class="fn">${o.n}</span><div>${o.li}</div></div>`:`<p class="fp">${o.li}</p>`)).join('')}
 function pageCard(p){const tg=p.status=='prep'?'準備中':'';return `<a class="card" href="#${p.id}"><div><b>${E(p.title)}${tg?`<span class="tag ${p.status}">${tg}</span>`:''}</b><small>${p.status=='prep'?'いま作っています':E(p.sub)}</small></div></a>`}
 function home(){
- let h=`<h1>調べたい仕事を選んでください</h1>
- <h2 class="grp">▶ 動画で見る</h2><div class="vids"><a class="card star" href="uketsuke.html"><div class="ic">🎬</div><div><b>受付の流れ</b><small>アニメで見る（注意すべき例もここから）</small></div></a><a class="card star" href="nyuryoku_a1.html"><div class="ic">🎬</div><div><b>レセコン入力（紙の処方箋の新規入力）</b><small>写真の紙芝居で見る</small></div></a></div>
- <h2 class="grp">仕事から選ぶ</h2><div id="cats">`;
- CATS.forEach(c=>{h+=`<a class="card" href="#c${c[0]}"><div class="ic">${c[2]}</div><div><b>${CATS.indexOf(c)+1}　${c[1]}</b><small>${c[3]}</small></div></a>`});
- app.innerHTML=h+'</div>';}
+ app.innerHTML=`<h1 class="srh">ホーム</h1>
+ <div class="vids"><a class="card star" href="uketsuke.html">受付の動画</a><a class="card star" href="nyuryoku_a1.html">入力の動画</a></div>
+ <div id="cats">`+CATS.map(c=>`<a class="card" href="#c${c[0]}"><div class="ic">${c[2]}</div><b><span>${(HOME_BR[c[0]]||c[1])}</span></b></a>`).join('')+'</div>';}
 function search(){
  app.innerHTML=`<button class="back" onclick="location.hash='home'">← ホームへ</button><h1>🔍 さがす</h1><input id="q" type="search" placeholder="🔍 さがす（例：電子処方箋、レシート）" oninput="srch(this.value)" onchange="srch(this.value)"><div id="res"></div>`;
  const q=document.getElementById('q');if(q){q.addEventListener('compositionend',e=>srch(e.target.value));q.focus()}}

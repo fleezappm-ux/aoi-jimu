@@ -6,7 +6,7 @@ const NEWS = [
 ];
 
 const GUIDE = [
-  { i: '📘', t: 'ようこそ', b: '受付や入力で「どうするんだっけ？」と思ったときに、すぐ調べられるマニュアルです。\n使いかたは、1分で読めます。' },
+  { i: '<img src="icon/icon-192.png" alt="" width="84" height="84">', t: 'ようこそ', b: '受付や入力で「どうするんだっけ？」と思ったときに、すぐ調べられるマニュアルです。\n使いかたは、1分で読めます。' },
   { i: '👇', t: '画面の下を見てください', bar: 'all', b: 'ボタンが5つ並んでいます。\nこれが「ナビゲーションバー」です。\n動画以外のページでは、いつもここに出ています。\n1つずつ説明します。' },
   { i: '🏠', t: 'ホーム', bar: [1], b: 'いつでも、最初の画面へもどれます。\nホームで「受付」「入力」などの仕事を選びます。\nページの中の青い文字を押すと、くわしいページが開きます。' },
   { i: '←', t: 'もどる と 上へ', bar: [0, 2], b: '「もどる」を押すと、1つ前のページにもどります。\n「上へ」を押すと、いまのページの一番上にもどります。' },
@@ -28,7 +28,7 @@ if (LOG_URL) GUIDE[GUIDE.length - 1].b += '\nどのページが開かれたか�
 
   const css = document.createElement('style');
   css.textContent = `
-header{gap:8px}header b{min-width:0}
+header{gap:8px;padding:10px 12px}header b{min-width:0}
 .hbt{flex:none;position:relative;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:21px;line-height:1;padding:0;cursor:pointer}
 .hbt:first-of-type{margin-left:auto}
 .hbt i{position:absolute;right:-1px;top:-1px;width:15px;height:15px;border-radius:50%;background:#e0452e;border:2px solid #fff}
