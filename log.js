@@ -1,4 +1,4 @@
-const LOG_URL = '';
+const LOG_URL = 'https://script.google.com/macros/s/AKfycbzByLhtFoMRIBuHjXzXacG37sH3aNjjAVT9DuEDnFeF8Df0XE0jWjkREe2zQcOFt6DD/exec';
 const LOG_HOST = /\.github\.io$/; // 公開したページだけで記録する（作っている途中のものは記録しない）
 
 let logMark = '', logLast = '';
