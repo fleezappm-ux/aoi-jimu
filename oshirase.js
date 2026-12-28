@@ -4,13 +4,13 @@ const NEWS = [
 ];
 
 const GUIDE = [
-  { i: '📘', t: 'ようこそ', b: '受付や入力で「どうするんだっけ？」と思ったときに、すぐ調べられるマニュアルです。\n読むのは1分です。' },
-  { i: '👇', t: '画面の下を見てください', bar: 'all', b: 'ボタンが5つ並んでいます。\nこれが「ナビゲーションバー」です。\n動画のほかは、どのページでも、いつもここにあります。\n1つずつ説明します。' },
+  { i: '📘', t: 'ようこそ', b: '受付や入力で「どうするんだっけ？」と思ったときに、すぐ調べられるマニュアルです。\n使いかたは、1分で読めます。' },
+  { i: '👇', t: '画面の下を見てください', bar: 'all', b: 'ボタンが5つ並んでいます。\nこれが「ナビゲーションバー」です。\n動画以外のページでは、いつもここに出ています。\n1つずつ説明します。' },
   { i: '🏠', t: 'ホーム', bar: [1], b: 'いつでも、最初の画面へもどれます。\nホームで「受付」「入力」などの仕事を選びます。\nページの中の青い文字を押すと、くわしいページが開きます。' },
-  { i: '←', t: 'もどる と 上へ', bar: [0, 2], b: '「もどる」は、1つ前のページへ。\n「上へ」は、いまのページの一番上へ。' },
+  { i: '←', t: 'もどる と 上へ', bar: [0, 2], b: '「もどる」を押すと、1つ前のページにもどります。\n「上へ」を押すと、いまのページの一番上にもどります。' },
   { i: '🔍', t: 'さがす', bar: [3], b: '言葉を入れて、ページをさがします。\nひらがなでも見つかります。\n例：りふぃる、こうひ' },
   { i: '💬', t: '質問ボックス', bar: [4], b: '質問や、まちがいを送れます。名前はいりません。\n患者さんの名前や番号は、書かないでください。' },
-  { i: '📲', t: 'ホーム画面に追加', add: true, b: '画面にアイコンができて、すぐに開けます。' },
+  { i: '📲', t: 'ホーム画面に追加', add: true, b: 'ホーム画面にアイコンを置くと、次からすぐに開けます。' },
   { i: '⚠️', t: '迷ったら、薬剤師へ', b: '「仮案・確認待ち」のページは、まだ確認中です。\nマニュアルとちがうときや、迷ったときは、薬剤師に聞いてください。\nこの説明は、右上の❓でまた読めます。' },
 ];
 if (LOG_URL) GUIDE[GUIDE.length - 1].b += '\nどのページが開かれたかを、記録しています。名前は記録しません。';
@@ -52,7 +52,6 @@ nav.bar .hl{outline:4px solid #e0452e;outline-offset:1px}
 .adt{display:flex;gap:6px;margin:12px 0}.adt button{flex:1;min-height:46px;border:2px solid #cfd8d2;border-radius:12px;background:#fff;color:#2b2418;font-size:16px;font-weight:700;padding:0 4px;cursor:pointer}
 .adt button[aria-pressed=true]{border-color:#2f7d4f;background:#e6f3ea;color:#1f5a38}
 .pop button.adb{width:100%}.pop .adm{font-weight:700;color:#1f5a38;margin:8px 0}.pop .adn{font-size:15px;color:#7a6f5c}
-.pop .adj{display:block;margin:14px auto 0;padding:8px 14px;border:0;background:none;color:#1f6fd0;font-size:17px;font-weight:700;text-decoration:underline;cursor:pointer}
 .ads{list-style:none;margin:0;padding:0}.ads li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1.5px solid #ecdcc0;line-height:1.5}.ads li:first-child{border-top:0}
 .ads svg{flex:none}.ads b,.ads small{display:block}.ads b{font-size:18px}.ads small{font-size:15px;color:#5f5646}
 .pop .new{background:#e0452e;color:#fff;border-radius:8px;font-size:13px;padding:2px 8px;margin-left:8px;font-weight:700}`;
@@ -109,14 +108,12 @@ nav.bar .hl{outline:4px solid #e0452e;outline-offset:1px}
 
   function openGuide(n, after) {
     const g = GUIDE[n], last = n === GUIDE.length - 1;
-    show(`<div class="big">${g.add ? '<img src="icon/icon-192.png" alt="" width="84" height="84">' : g.i}</div><h2 class="gt">${esc(g.t)}</h2><div class="gb"><p>${esc(g.b)}</p>${g.add ? '<div class="adx"></div>' : ''}${n ? '' : '<button class="adj" data-j>📲 ホーム画面に追加する</button>'}</div>
+    show(`<div class="big">${g.add ? '<img src="icon/icon-192.png" alt="" width="84" height="84">' : g.i}</div><h2 class="gt">${esc(g.t)}</h2><div class="gb"><p>${esc(g.b)}</p>${g.add ? '<div class="adx"></div>' : ''}</div>
 <div class="dots" aria-label="${GUIDE.length}枚中の${n + 1}枚目">${GUIDE.map((_, k) => k === n ? '<b>●</b>' : '●').join('')}</div>
 <div class="pbs">${n ? '<button class="pbt" data-p>まえ</button>' : '<button class="pbt" data-x>とじる</button>'}<button class="pbt main" data-n autofocus>${last ? 'はじめる' : 'つぎ'}</button></div>
 <label><input type="checkbox" ${get(local, 'aoiGuide') === 'off' ? 'checked' : ''}>次から、自動で出さない</label>`, after, g.bar);
     if (g.add) { addAddress(true); addShow(pop.querySelector('.adx')); }
     pop.querySelector('[data-n]').onclick = () => last ? pop.close() : openGuide(n + 1, after);
-    const j = pop.querySelector('[data-j]');
-    if (j) j.onclick = () => openGuide(GUIDE.findIndex(x => x.add), after);
     const p = pop.querySelector('[data-p]'), x = pop.querySelector('[data-x]');
     if (p) p.onclick = () => openGuide(n - 1, after);
     if (x) x.onclick = () => pop.close();
