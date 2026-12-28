@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙の処方箋の新規入力（動画）｜あおい薬局 事務マニュアル</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#1f4e8c;--bg:#f3f6fa;--ink:#1d2433;--sub:#55627a;--hl:#e0452e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--b);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .bk{border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:4px 8px;min-height:36px;cursor:pointer;white-space:nowrap;font-family:inherit}
+header .hm{margin-left:auto;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;padding:4px 8px;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:22px;margin:0 0 4px;line-height:1.4}
+.lead{margin:0 0 12px;color:var(--sub);font-size:15px}
+.anim{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+@media(max-width:600px){main .anim{margin:0 -14px;border-radius:0}}
+.stage{position:relative;background:#e9eef5;height:62vw;max-height:420px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.zw{position:absolute;left:0;right:0;top:0;top:var(--rt,0px);bottom:var(--tb,0px);display:flex;align-items:center;justify-content:center;transform-origin:0 0;transition:transform 1.3s ease-in-out}
+.stage img{max-width:100%;max-height:100%;display:block;animation:inn .6s ease-out both}
+@keyframes inn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.iw{position:relative;flex:0 0 auto}.iw img{width:100%;height:100%;max-width:none;max-height:none}
+.stage .zm{position:absolute;right:6px;top:calc(var(--rt,0px) + 6px);z-index:3;border:0;background:rgba(31,78,140,.85);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:6px 10px;cursor:pointer;font-family:inherit}
+.ovl{position:absolute;pointer-events:none}
+.ovl .fr{position:absolute;border:3px solid #e40012;border-radius:2px;animation:blk 1s ease-in-out infinite alternate}
+@keyframes blk{to{border-color:#ff8a8a}}
+.ovl .bb{position:absolute;width:max-content;background:#fff;border:3px solid #e0452e;border-radius:.8em;padding:.45em .75em .45em 1.9em;line-height:1.45;font-weight:700;color:#1d2433;white-space:pre-line;box-shadow:0 .25em .8em rgba(0,0,0,.28);opacity:0;animation:bin .5s ease-out .8s forwards}
+.ovl .bb:before{content:"!";position:absolute;left:.45em;top:.5em;width:1.15em;height:1.15em;border-radius:50%;background:#e0452e;color:#fff;font-size:.85em;line-height:1.15em;text-align:center}
+.ovl svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;opacity:0;animation:bin .5s ease-out .8s forwards}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rxm{position:absolute;left:0;right:0;top:0;z-index:2;background:#fdf8ee;border-bottom:2px solid #d9cba8;padding:6px 8px 7px;font-size:clamp(11px,2.6vw,14px);line-height:1.5;color:#1d2433}
+.rxm .h{display:flex;gap:.8em;flex-wrap:wrap;align-items:baseline;border-bottom:1px dashed #c9b88f;padding:0 .3em 3px;margin-bottom:3px}
+.rxm .h b{color:#7a5a12;background:#fff3cf;border:1px solid #d9b65a;border-radius:4px;padding:0 .4em;font-size:.92em}
+.rxm .l{padding:0 .3em;border:2px solid transparent;border-radius:4px}
+.rxm .l.hl,.rxm span.hl{border:2px solid #e40012;background:#fff;animation:blk 1s ease-in-out infinite alternate;font-weight:700}
+.rxm span.hl{padding:0 .3em;border-radius:4px}
+.rxs{width:100%;height:calc(100% - var(--tb,0px));display:block;background:#fdf8ee}
+.title{position:absolute;left:0;right:0;top:0;bottom:var(--tb,0px);background:var(--b);display:flex;align-items:center;justify-content:center}
+.title div{background:#fff;border-radius:14px;padding:18px 20px;text-align:center;max-width:86%}
+.title small{display:block;color:var(--hl);font-weight:700;font-size:14px;margin-bottom:6px}
+.title b{font-size:19px;line-height:1.5}
+.cap{padding:10px 16px 4px}
+.cap .st{font-size:13px;font-weight:700;color:var(--hl)}
+.cap h3{margin:0;font-size:22px;line-height:1.4}
+.slide{margin:10px;border:2px solid #1f4e8c;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sh{background:#1f4e8c;color:#fff;padding:7px 10px;display:flex;gap:8px;align-items:center;font-size:16.5px;line-height:1.35}
+.sh .st{flex:0 0 auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 6px}
+.slide .stage{border-radius:0}
+.sbox{position:relative}
+.sbox .stage{height:calc(62vw + 150px);max-height:560px;min-height:330px;align-items:flex-start}
+.talk{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;gap:4px;padding:18px 8px 6px 2px;background:linear-gradient(rgba(233,238,245,0),rgba(233,238,245,.95) 30%);pointer-events:none}
+.talk .bub{pointer-events:auto}
+.av{flex:0 0 78px;text-align:center;font-size:11px;font-weight:700;color:#2f8f83}
+.av svg{width:74px;height:83px;display:block}
+.av .mo{opacity:0}.av.on .mo{animation:mo .28s steps(1) infinite}.av.on .mc{animation:mc .28s steps(1) infinite}
+@keyframes mo{50%{opacity:1}}@keyframes mc{50%{opacity:0}}
+.bub{position:relative;flex:1;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);border:2px solid #e0b84a;border-radius:14px;padding:8px 11px;margin-bottom:14px}
+.bub:before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:#e0b84a;border-left:0}
+.bub p{margin:0;font-size:16px;line-height:1.65;color:#1d2433}
+.memo{margin:0 12px 8px;font-size:14px;color:#55627a;background:#f3f6fa;border-radius:8px;padding:6px 10px}.memo:before{content:"画面のメモ：";font-weight:700}
+.cap .wait{display:block;margin-top:6px;font-size:14.5px;color:#9a4a00;font-weight:700}
+.ctl{display:flex;align-items:center;gap:6px;padding:6px 10px 10px;flex-wrap:wrap}
+.ctl button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:16px;cursor:pointer;padding:0 10px;font-family:inherit}
+.ctl .pl{background:var(--b);color:#fff}
+.ctl .vo{font-size:14.5px;padding:0 8px;white-space:nowrap}
+.ctl .vo.on{background:#fff4d6;border-color:#e0b84a;color:#7a5200}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.chs button{flex:0 0 auto;border:2px solid #1f4e8c;background:#fff;color:#1f4e8c;border-radius:999px;padding:6px 12px;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chs button b{display:inline-block;min-width:1.3em;margin-right:4px;border-radius:50%;background:#1f4e8c;color:#fff;font-size:12px;line-height:1.3em;text-align:center}
+@media(min-width:601px){.chs{flex-wrap:wrap;overflow:visible}}
+.chs button.cur{background:#1f4e8c;color:#fff}.chs button.cur b{background:#fff;color:#1f4e8c}
+.dots{display:flex;flex-wrap:wrap;gap:3px;padding:0 12px 10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cfdbeb}
+.dots i.cur{background:var(--b)}
+.nx{display:block;width:calc(100% - 20px);margin:0 10px 12px;min-height:56px;border:0;border-radius:12px;background:var(--hl);color:#fff;font-weight:700;font-size:17px;cursor:pointer;font-family:inherit}
+.nx.pul{animation:pul2 .9s ease-in-out infinite alternate}@keyframes pul2{to{background:#ff7a5c}}
+.navh{margin:0 12px 4px;font-weight:700;color:var(--hl);font-size:15.5px;display:none}
+.navh.show{display:block}
+.end{display:none;padding:0 10px 12px;gap:8px}
+.end.show{display:flex}
+.end button,.end a{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:15.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;font-family:inherit;padding:4px}
+.end a.go{background:var(--hl);border-color:var(--hl);color:#fff;animation:pul2 .9s ease-in-out infinite alternate}
+.note{background:#fff;border-radius:12px;padding:10px 14px;margin-top:14px;font-size:15px;color:#33405a}
+.note b{color:#9a4a00}
+dialog{border:0;padding:0;background:#000;width:100vw;height:100vh;max-width:100vw;max-height:100vh;overflow:auto}
+dialog img{display:block;max-width:none;width:auto;height:auto}
+dialog .cl{position:fixed;top:10px;right:10px;z-index:2;border:0;border-radius:10px;background:#fff;color:#1f4e8c;font-weight:700;font-size:16px;padding:8px 12px;font-family:inherit}
+dialog .hint{position:fixed;left:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.7);color:#fff;font-size:13px;border-radius:8px;padding:6px 10px}
+#toast{position:fixed;left:12px;right:12px;bottom:20px;z-index:30;background:#123a6b;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:15px;display:none}
+@media(prefers-reduced-motion:reduce){.stage img,.zw,.nx.pul,.end a.go{animation:none}}
+.qbx{margin:22px 0 28px}.qbx a{display:block;box-sizing:border-box;background:#2f7d4f;color:#fff;font-size:19px;font-weight:800;line-height:1.4;padding:16px;border-radius:20px;text-align:center;text-decoration:none}
+</style></head><body>
+<header><button class="bk" id="hBack">← もどる</button><b>入力を動画で見る</b><a class="hm" href="index.html#home">🏠 ホーム</a></header>
+<main>
+<h1>紙の処方箋｜既存の患者さんの「新規」入力</h1>
+<p class="lead">実際の画面の写真で、順に見ていきます。患者さんは、テスト用の「あおい 太郎」です。</p>
+<nav class="chs" id="chs" aria-label="チャプター"></nav>
+<section class="anim">
+<div class="slide"><div class="sh"><span class="st" id="st"></span><b id="t"></b></div>
+<div class="sbox"><div class="stage" id="stage"></div>
+<div class="talk" id="talk"><div class="av" id="av"><svg viewBox="0 0 100 112" aria-hidden="true">
+<path d="M12 112 q0-40 38-40 q38 0 38 40z" fill="#2f8f83"/><path d="M38 74 l12 16 l12-16z" fill="#fff"/><path d="M50 90 v22" stroke="#246f66" stroke-width="2"/>
+<rect x="60" y="92" width="20" height="10" rx="2" fill="#fff"/><text x="70" y="100" text-anchor="middle" font-size="7" font-weight="700" fill="#1f4e8c">事務</text>
+<circle cx="50" cy="44" r="27" fill="#f8dcc2"/>
+<path d="M22 46 q-4-34 28-34 q32 0 28 34 q-6-16-16-20 q-14 12-40 20z" fill="#6b4a3a"/><path d="M58 18 q8 2 12 10" stroke="#a89488" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="76" cy="20" r="9" fill="#6b4a3a"/>
+<circle cx="39" cy="47" r="7.5" fill="none" stroke="#7a5a3a" stroke-width="2"/><circle cx="61" cy="47" r="7.5" fill="none" stroke="#7a5a3a" stroke-width="2"/><path d="M46.5 47 h7" stroke="#7a5a3a" stroke-width="2"/>
+<circle cx="39" cy="48" r="2.2" fill="#333"/><circle cx="61" cy="48" r="2.2" fill="#333"/>
+<circle cx="31" cy="57" r="3.5" fill="#f4a9a0" opacity=".6"/><circle cx="69" cy="57" r="3.5" fill="#f4a9a0" opacity=".6"/>
+<path class="mc" d="M43 60 q7 6 14 0" stroke="#a0524a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<ellipse class="mo" cx="50" cy="61.5" rx="5" ry="3.6" fill="#a0524a"/>
+</svg><span>ベテラン事務</span></div><div class="bub"><p id="d"></p></div></div></div></div>
+<p class="memo" id="m"></p>
+<div class="ctl"><button id="pv" aria-label="前の場面">◀</button><button class="pl" id="pl">一時停止</button><button id="nxs" aria-label="次の場面">▶</button><button class="vo" id="vo" aria-pressed="false">🔇 音なし</button></div>
+<div class="dots" id="dots"></div>
+<p class="navh" id="navh">▼ 次へ進むときは、この赤いボタンを押してください</p>
+<button class="nx" id="nx">次へ ▶</button>
+<div class="end" id="end"><button id="again">もう一度見る</button><a class="go" href="index.html#ps1">入力のページへもどる</a></div>
+</section>
+<div class="note">赤い枠は、見てほしい所です。写真を押すと、元の大きさで見られます（横に動かせます）。</div>
+<div class="qbx"><a data-qb="レセコン入力の動画">💬 このページのご意見・質問・まちがいの訂正</a></div>
+</main>
+<dialog id="lb"><button class="cl" id="lbc">✕ とじる</button><span class="hint">横に動かして見られます</span><img alt=""></dialog>
+<div id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+// [写真, 題, 説明（画面）, 読み上げ（なければ説明）, 確認待ち]
+const S=[
+ [null,'紙の処方箋・既存の患者さんの新規入力','','こんにちは。今日は、紙の処方箋で、来たことのある患者さんの処方を、新しく入れる流れを、いっしょに見ていきましょうね。'],
+ ['a1_02s','検索条件の欄に名前を入れる','名前はカタカナで、苗字と名前の間にスペース。生年月日でも探せます。新患さんのときは F5「患者登録」ですが、今回は使いません。','既存の患者さんは、最初の画面の、赤い枠の「検索条件」の欄に、名前を入れて探します。名前はカタカナで、苗字と名前の間にスペースを入れてね。生年月日でも探せますよ。'],
+ ['a1_02','「保」の欄が「複」なら、保険が複数','','患者さんの行が出てきました。赤い枠の「保」の欄に「複」と出ているのは、保険を複数持っている患者さん。このときは、次に、保険を選ぶ画面が出ます。'],
+ ['a1_03s','処方箋と照らし合わせて、保険を選ぶ','入力のあと、資格確認で確認するとなおよい。','保険を選ぶ画面です。処方箋と照らし合わせて、合っている保険を選んでね。処方箋の保険が、レセコンにある保険とちがったら、患者訂正から、別保険登録で、処方箋を見ながら登録します。入れたあとに、資格確認で確認すると、なおよしですよ。',
+  [{b:'処方箋の保険が、レセコンにある保険とちがったら\n→ 患者訂正 → 別保険登録で、処方箋を見ながら登録',x:250,y:160,w:470,p:[338,72]},{f:[308,26,368,72]}]],
+ ['a1_04s','患者さんの基本画面 → F1「新規」','保険を選んだあと（保険が1つなら、患者さんを選んだあと）に出ます。','保険を選んだあと、保険が1つの人なら患者さんを選んだあとに、この患者さんの基本画面が出ます。ここが、基本の画面ですよ。新しく入れるときは、赤い枠の、F1「新規」を押します。',
+  [{b:'ここが基本の画面',x:120,y:190,w:320}]],
+ ['a1_05','医療機関・保険医・診療科の小窓','','医療機関、保険医、診療科を入れる小窓が出ました。医療機関の欄は、まだ空っぽですね。'],
+ ['a1_06','空欄のまま Enter で、リストが出る','コード「1」は谷川整形外科だけ。','医療機関の入れ方は2つ。1つ目、空欄のままエンターで、全部のリストが出ます。2つ目、読み仮名をカタカナ2文字、たとえば「ミサ」と入れてエンターで、しぼりこめます。コード「1」は特別で、谷川整形外科だけですよ。',
+  [{b:'① 空欄で Enter\n→ 全部のリスト',x:400,y:90,w:300},{b:'② カナ2文字＋Enter\n→ しぼりこみ\n（例：ミサ）',x:400,y:210,w:300}]],
+ ['a1_07','医療機関を選ぶと、医師名・診療科も入る','医師名がちがうとき：マスタで医療機関・医師を登録してから、入れなおす（別の動画で説明します）。','医療機関を選ぶと、基本は、保険医と診療科も入ります。でも、医師名がちがうことがあるの。若先生に変わっていたり、大きい病院はよく変わります。処方箋で、医師名と診療科を、ちゃんと確認してね。',
+  [{b:'処方箋で\n医師名・診療科\nを確認！',x:440,y:150,w:150,p:[350,160]}],'dr'],
+ ['a1_08','処方入力の画面に戻る','','処方入力の画面に戻りました。赤い枠の3行に、医療機関、診療科、保険医が入っています。'],
+ ['rx','処方箋を見て、薬の入れ方をえらぶ','一般名 →「/」から入力。商品名 →「/」なしで、商品名のカナから入力してリストを出す。','次は薬です。処方箋の薬の書き方を見てね。一般名で書いてあれば、スラッシュから入れます。商品名で書いてあれば、スラッシュなしで、商品名のカナから入れて、リストを出します。'],
+ ['a1_09','一般名なので「/ｴﾙﾃﾞ」','','この処方箋は一般名なので、「スラッシュ エルデ」と、スラッシュから入れます。',null,'rp1'],
+ ['a1_10s','薬品検索：行を見て、合った薬を選ぶ','ジェネリック希望 →「後」に●、「推」に★の薬。先発希望 → エディロール。','薬品検索の画面です。行を見て、合った薬を選びます。ジェネリック希望なら、列を見てね。後発品に黒丸、推奨品に星がついている薬を選びます。先発希望なら、エディロールを選びます。'],
+ ['a1_11s','一般名になっているかを見る','','薬が入りました。大事なのは、赤い枠の下の行が「一般名」になっていること。ここを、しっかり見てね。'],
+ ['a1_12','用法を入れる','1日1回 →「.1」／2回 →「.2」／3回 →「.3」。「.」だけでも検索できます。','次の行は用法です。飲み方が1日1回なら「ドット いち」、2回なら「ドット に」、3回なら「ドット さん」。「ドット」だけでも検索できて、いろいろな用法が出てきますよ。',null,'rp1'],
+ ['a1_13','用法の一覧','','用法の一覧が出ました。「内服 分1 朝食後服用」などが並んでいますね。処方箋に合ったものを選びます。'],
+ ['a1_14','用法が入った → この薬の入力は完結','「数」の欄の 35 は、日数（35日分）です。','用法が入りましたね。薬と用法で、この薬のレセ入力は完結です。'],
+ ['a1_15','ほかの薬も、処方箋にそって入れる','','ほかの薬も、処方箋にそって入れていきます。赤い枠が、2つ目の薬です。',null,'rp2'],
+ ['ps4_01','湿布：薬を入れて、用法は「.ﾁｮ」','湿布は外用なので、用法は「.ﾁｮ」（チョウフ＝貼付のチョ）。','次は湿布。スラッシュ ケトプ、のように薬を入れるところまでは、いっしょです。湿布は外用なので、用法は「ドット チョ」。貼付、チョウフのチョですよ。',null,'rp3'],
+ ['ps4_03t','湿布の用法を選ぶ','写真：ﾁｮ02 外用 1日1回 患部に貼付（006）','用法の一覧から、合ったものを選びます。赤い枠のように、1日1回、患部に貼付、が入りました。'],
+ ['ps4_04','Insert キーで、空の行を作る','基本は、用法の上に入れます。','ここからが湿布のポイント。インサートキーを押して、空の行を作ります。基本は、用法の上に入れますよ。'],
+ ['ps4_05','空の行に「ｼｯﾌﾟ」と入れて Enter','','空の行に「シップ」と入れて、エンター。'],
+ ['ps4_06','湿布の入力フォームが出る','1行目＝1日の枚数／2行目＝日数','湿布の入力フォームが出てきました。1行目に1日の枚数、2行目に、何日分かを入れます。'],
+ ['ps4_08','湿布の行ができたら、完了','写真：「◆湿布薬：1日1枚、14日分」','確定すると、湿布薬の行ができます。これで、湿布の入力は完了です。'],
+ ['a1_16','「処方せん枚数」の小窓','','薬を全部入れると、「処方せん枚数」の小窓が出ます。ふつうは「1」のままですよ。'],
+ ['a1_17u','指導料の小窓','手帳を出した → 手帳あり／出していない → 手帳なし。前回調剤日から3か月以上 → 3月外。','指導料の小窓です。お薬手帳を出していれば「手帳あり」、なければ「手帳なし」。前回調剤日から3か月以上たっていれば「3月外」です。写真では3月内が選ばれていますが、この場合は、3月外が正解ですよ。',
+  [{f:[17,100,138,120]},{b:'この場合は\n「3月外」が正解',x:180,y:178,w:150,p:[120,118]}]],
+ ['a1_18t','調剤録：選定療養が0円か、必ず確認','','最後に、調剤録の画面。ここでは、赤い枠の「選定療養」が、0円になっているかを、必ず確認してね。これで、入力の流れはおしまいです。おつかれさまでした。',
+  [{b:'選定療養が 0円か、\n必ず確認！',x:330,y:330,w:220,p:[640,470]}]],
+];
+const BB={a1_02s:[.25,.56,.44,.59],a1_02:[.29,.32,.83,.99],a1_04s:[0,.35,0,.95],a1_08:[0,.98,.78,.94],a1_09:[0,.99,.56,.97],a1_10s:[.01,.98,.21,.48],a1_11s:[.01,.98,.73,.93],a1_12:[.01,.44,.7,.94],a1_13:[.01,.97,.12,.18],a1_14:[.01,.71,.68,.92],a1_15:[.01,.98,.57,.94],a1_16:[.08,.97,.22,.83],a1_17u:[.03,.75,.24,.85],a1_18t:[.55,.86,.8,1],ps4_01:[.03,.44,.45,.91],ps4_03t:[0,.72,.8,.92],ps4_04:[.03,.43,.45,.91],ps4_08:[.03,.43,.45,.91]};
+let zt=null,tk=null;
+function talk(n){const a=$('av');clearTimeout(tk);a.classList.add('on');tk=setTimeout(function w(){if(voice&&SS&&SS.speaking){tk=setTimeout(w,300);return}a.classList.remove('on')},Math.min(9000,n*150))}
+function zcalc(k){const st=$('stage'),zw=st.querySelector('.zw'),im=zw&&zw.querySelector('img'),b=BB[k];if(!im||!b)return null;
+ const sr=zw.getBoundingClientRect(),ir=im.getBoundingClientRect(),sw=sr.width,sh=sr.height;
+ const ix=ir.left-sr.left,iy=ir.top-sr.top,iw=ir.width,ih=ir.height;
+ const bw=Math.max((b[1]-b[0])*iw,1),bh=Math.max((b[3]-b[2])*ih,1);
+ const sc=Math.max(1,Math.min(1.6,.88*sw/bw,.82*sh/bh));if(sc<1.1)return null;
+ const px=ix+(b[0]+b[1])/2*iw,py=iy+(b[2]+b[3])/2*ih;
+ let tx=sw/2-sc*px,ty=sh/2-sc*py;
+ tx=Math.min(-sc*ix,Math.max(sw-sc*(ix+iw),tx));if(ih*sc>sh)ty=Math.min(-sc*iy,Math.max(sh-sc*(iy+ih),ty));else ty=sh/2-sc*(iy+ih/2);
+ return {sc,tx,ty}}
+function tbH(){return $('talk').offsetHeight-14}
+function setTb(){$('stage').style.setProperty('--tb',tbH()+'px')}
+function fitImg(im){const st=$('stage'),sw=st.clientWidth,nw=im.naturalWidth,nh=im.naturalHeight,rt=rtH(),mh=Math.min(innerHeight*.5,460)-rt*.4;let dw=sw,dh=sw*nh/nw;if(dh>mh){dh=mh;dw=dh*nw/nh}const iw=im.parentNode;iw.style.width=dw+'px';iw.style.height=dh+'px';st.style.height=Math.max(rt+dh+tbH()+6,rt+tbH()+120)+'px'}
+function placeOv(im,ov,sc){if(!ov)return;const iw=im.parentNode,nw=im.naturalWidth,nh=im.naturalHeight,W=parseFloat(iw.style.width),H=parseFloat(iw.style.height),k=W/nw;
+ const fs=Math.max(12,Math.min(19,$('stage').clientWidth*.03))/sc;
+ const d=document.createElement('div');d.className='ovl';d.style.cssText='left:0;top:0;width:100%;height:100%';iw.appendChild(d);
+ const ar=[],bs=[];
+ ov.forEach(o=>{const e=document.createElement('div');if(o.f){e.className='fr';e.style.cssText=`left:${o.f[0]/nw*100}%;top:${o.f[1]/nh*100}%;width:${(o.f[2]-o.f[0])/nw*100}%;height:${(o.f[3]-o.f[1])/nh*100}%`;d.appendChild(e)}else{e.className='bb';e.textContent=o.b;e.style.cssText=`left:${o.x/nw*100}%;top:${o.y/nh*100}%;max-width:${Math.max(o.w/nw*100,30)}%;font-size:${fs}px`;d.appendChild(e);
+  let L=e.offsetLeft,T=e.offsetTop;if(L+e.offsetWidth>W-2){L=Math.max(2,W-2-e.offsetWidth);e.style.left=L+'px'}
+  bs.forEach(q=>{if(L<q.offsetLeft+q.offsetWidth&&L+e.offsetWidth>q.offsetLeft&&T<q.offsetTop+q.offsetHeight&&T+e.offsetHeight>q.offsetTop){T=q.offsetTop+q.offsetHeight+4;e.style.top=T+'px'}});
+  if(T+e.offsetHeight>H-2){T=Math.max(2,H-2-e.offsetHeight);e.style.top=T+'px'}bs.push(e);
+  if(o.p)ar.push([e,o.p[0]*k,o.p[1]*k])}});
+ if(ar.length){let g='';ar.forEach(([e,x,y])=>{const L=e.offsetLeft,T=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;const inX=x>=L&&x<=L+w;const sx=inX?x:(x<L?L:L+w),sy=inX?(y<T?T:T+h):Math.max(T+6,Math.min(T+h-6,y));g+=`<line x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" stroke="#e0452e" stroke-width="${3/sc}" stroke-linecap="round" marker-end="url(#ah)"/>`});
+  d.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0452e"/></marker></defs>${g}</svg>`)}
+}
+function RXM(k){const h=x=>x===k?' hl':'';return `<div class="rxm" id="rxm"><div class="h"><b>処方箋（例）</b><span>患者：あおい 太郎</span><span class="${h('dr')}">医療機関：谷川整形外科クリニック　保険医：谷川 浩隆</span></div><div class="l${h('rp1')}">Rp1【般】エルデカルシトールカプセル0.75μg　1カプセル　分1 朝食後　35日分</div><div class="l${h('rp2')}">Rp2【般】バゼドキシフェン錠20mg　1錠　分1 朝食後　35日分</div><div class="l${h('rp3')}">Rp3【般】ケトプロフェンテープ40mg　14枚　1日1回 患部に貼付</div></div>`}
+function rtH(){const r=$('rxm');return r?r.offsetHeight:0}
+const RXSVG=`<svg class="rxs" viewBox="0 0 360 220" role="img" aria-label="処方箋の薬の書き方の例">
+<rect width="360" height="220" fill="#fdf8ee"/>
+<g transform="translate(10,14)"><rect width="164" height="120" rx="6" fill="#fff" stroke="#8a97ab" stroke-width="1.5"/><text x="82" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1f4e8c">処方箋（一般名）</text><path d="M8 26h148" stroke="#d5dbe6"/>
+<text x="10" y="50" font-size="13" font-weight="700" fill="#1d2433">Rp</text><text x="10" y="72" font-size="10.5" fill="#1d2433">【般】エルデカルシトール</text><text x="10" y="88" font-size="10.5" fill="#1d2433">カプセル0.75μg</text>
+<rect x="6" y="60" width="152" height="34" rx="4" fill="none" stroke="#e40012" stroke-width="2"/></g>
+<g transform="translate(186,14)"><rect width="164" height="120" rx="6" fill="#fff" stroke="#8a97ab" stroke-width="1.5"/><text x="82" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1f4e8c">処方箋（商品名）</text><path d="M8 26h148" stroke="#d5dbe6"/>
+<text x="10" y="50" font-size="13" font-weight="700" fill="#1d2433">Rp</text><text x="10" y="72" font-size="10.5" fill="#1d2433">エディロール</text><text x="10" y="88" font-size="10.5" fill="#1d2433">カプセル0.75μg</text>
+<rect x="6" y="60" width="152" height="34" rx="4" fill="none" stroke="#e40012" stroke-width="2"/></g>
+<g transform="translate(10,144)"><rect width="164" height="64" rx="10" fill="#e8f1ff" stroke="#1f4e8c" stroke-width="2"/><text x="82" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">「/」から入れる</text><text x="82" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">例：/ｴﾙﾃﾞ</text></g>
+<g transform="translate(186,144)"><rect width="164" height="64" rx="10" fill="#eaf7ee" stroke="#2e9e57" stroke-width="2"/><text x="82" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e6b3a">「/」なしで、商品名の</text><text x="82" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e6b3a">カナから入れる</text><text x="82" y="56" text-anchor="middle" font-size="11" fill="#1d2433">→ リストから選ぶ</text></g>
+</svg>`;
+const N=S.length;
+let cur=0,playing=true,tm=null,voice=false,vgen=0;
+const SS=window.speechSynthesis;
+try{voice=!!SS&&localStorage.getItem('uk-voice')==='1'}catch(e){}
+function jv(){if(!SS)return null;const vs=SS.getVoices().filter(v=>/^ja/i.test(v.lang));return vs.find(v=>/Kyoko|Otoya|Google|Nanami|Haruka/i.test(v.name))||vs[0]||null}
+function say(t){if(!voice||!SS)return;SS.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[→↓▼]/g,'、').replace(/[／（）()「」]/g,'、'));u.lang='ja-JP';u.rate=1.05;const v=jv();if(v)u.voice=v;SS.speak(u)}
+function vstop(){vgen++;if(SS)SS.cancel()}
+function vt(fn,ms){const g=++vgen;const go=()=>{if(g!==vgen)return;if(voice&&SS&&(SS.speaking||SS.pending))setTimeout(go,300);else fn()};return setTimeout(go,ms)}
+function vbtn(){const b=$('vo');b.classList.toggle('on',voice);b.setAttribute('aria-pressed',voice);b.textContent=voice?'🔊 音あり':'🔇 音なし'}
+const toast=t=>{const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2400)};
+$('dots').innerHTML=S.map(()=>'<i></i>').join('');
+const CH=[[0,'はじめに'],[1,'患者さんを呼び出す'],[5,'医療機関・医師を入れる'],[9,'薬を入れる'],[13,'用法を入れる'],[17,'湿布の入れ方'],[23,'最後の確認']];
+const chOf=i=>{let c=0;CH.forEach((x,k)=>{if(i>=x[0])c=k});return c};
+$('chs').innerHTML=CH.map((x,k)=>`<button type="button" data-i="${x[0]}"><b>${k+1}</b>${x[1]}</button>`).join('');
+[...$('chs').children].forEach(b=>b.onclick=()=>{vstop();show(+b.dataset.i)});
+function show(i){
+ cur=Math.max(0,Math.min(N-1,i));clearTimeout(tm);
+ const s=S[cur];
+ clearTimeout(zt);$('stage').style.height='';$('stage').innerHTML=s[0]==='rx'?RXSVG:s[0]?(s[5]?RXM(s[5]):'')+`<div class="zw"><div class="iw"><img src="img/${s[0]}.jpg" alt="${s[1]}の画面"></div></div><button class="zm">🔍 元の大きさで見る</button>`:`<div class="title"><div><small>レセコン入力</small><b>紙の処方箋<br>既存の患者さんの「新規」入力</b></div></div>`;
+ {const c=chOf(cur);$('st').textContent=`${c+1}章・${cur+1} / ${N}`;[...$('chs').children].forEach((b,k)=>{b.classList.toggle('cur',k===c);if(k===c&&b.scrollIntoView&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-8})}$('t').textContent=s[1];$('d').textContent=s[3];talk(s[3].length);setTb();$('stage').style.setProperty('--rt',rtH()+'px');const mm=!!s[2];$('m').textContent=mm?s[2]:'';$('m').style.display=mm?'block':'none';
+ if(s[0]&&s[0]!=='rx'){const im=$('stage').querySelector('img'),k=s[0],ov=s[4],go=()=>{fitImg(im);const z=zcalc(k);placeOv(im,ov,z?z.sc:1);if(z)zt=setTimeout(()=>{const zw=$('stage').querySelector('.zw');if(zw)zw.style.transform=`translate(${z.tx}px,${z.ty}px) scale(${z.sc})`},1600)};if(im.complete)go();else im.onload=go}
+ [...$('dots').children].forEach((e,k)=>e.classList.toggle('cur',k===cur));
+ const last=cur===N-1;
+ $('nx').style.display=last?'none':'block';$('end').classList.toggle('show',last);
+ $('navh').classList.toggle('show',!playing&&!last);$('nx').classList.toggle('pul',!playing&&!last);
+ $('pl').textContent=playing?'一時停止':'再生';
+ say(s[3]);
+ if(playing){const ms=s[0]?8000:4500;tm=vt(()=>{if(cur<N-1)show(cur+1);else{playing=false;$('pl').textContent='もう一度見る';say('もう一度見るか、入力のページへもどるを、押してください。')}},ms)}
+}
+function pause(){playing=false;clearTimeout(tm);vstop();clearTimeout(tk);$('av').classList.remove('on');$('pl').textContent='再生';if(cur<N-1){$('navh').classList.add('show');$('nx').classList.add('pul')}}
+$('pv').onclick=()=>show(cur-1);
+$('nxs').onclick=()=>show(cur+1);
+$('nx').onclick=()=>show(cur+1);
+$('pl').onclick=()=>{if($('pl').textContent==='もう一度見る'){playing=true;show(0);return}if(playing)pause();else{playing=true;show(cur)}};
+$('again').onclick=()=>{playing=true;show(0)};
+$('vo').onclick=()=>{if(!SS){toast('この機械では、読み上げが使えません');return}voice=!voice;try{localStorage.setItem('uk-voice',voice?'1':'0')}catch(e){}vbtn();if(voice){const s=S[cur];say(s[3])}else SS.cancel()};
+$('stage').addEventListener('click',e=>{const im=$('stage').querySelector('img');if(!im)return;pause();const d=$('lb');d.querySelector('img').src=im.src;d.showModal()});
+$('lbc').onclick=()=>$('lb').close();
+$('hBack').onclick=()=>{location.href=(()=>{let h='ps1';try{const n=JSON.parse(sessionStorage.getItem('aoiNav')||'[]');if(n.length)h=n[n.length-1]}catch(e){}return 'index.html#'+h})()};
+vbtn();show(0);
+}
+</script>
+<script src="qbox.js"></script><script src="log.js"></script><script>logOpen('紙の処方箋の新規入力（動画）')</script><script>qboxSync()</script>
+</body></html>

@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あおい薬局 事務マニュアル（仮案）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;font-size:18px;line-height:1.75;color:#1d2433;background:#f3f6fa;word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+header{background:#1f4e8c;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header b{font-size:18px}
+header .home{margin-left:auto;background:#fff;color:#1f4e8c;border:0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:14px}
+.badge{display:inline-block;background:#ffd84d;color:#5a4300;font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700}
+#q{width:100%;font-size:18px;padding:13px 14px;border:2px solid #b8c6da;border-radius:12px;margin:10px 0}
+.card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.1);text-decoration:none;color:inherit;cursor:pointer}
+.card .ic{font-size:30px;flex:none}
+.card b{display:block;font-size:19px}
+.card small{color:#55627a;font-size:14px;line-height:1.4;display:block}
+.card.star{border:2px solid #7aa7e8;background:#e8f1ff}
+.tag{font-size:12px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;font-weight:700}
+.tag.ok{background:#d8f3dc;color:#1b6b34}.tag.claude{background:#e4defa;color:#4b2fa0}.tag.draft{background:#fff1c2;color:#7a5a00}.tag.prep{background:#e5e8ee;color:#4a5568}
+h1{font-size:23px;margin:6px 0 4px}h2{font-size:19px;margin:22px 0 6px;color:#1f4e8c;border-left:6px solid #1f4e8c;padding-left:10px}
+.sub{color:#55627a;font-size:15px;margin-bottom:10px}
+.back{background:none;border:0;color:#1f4e8c;font-size:16px;font-weight:700;padding:4px 0;cursor:pointer}
+.step{background:#fff;border-radius:14px;padding:12px 14px 12px 64px;margin:10px 0;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.step .n{position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:#1f4e8c;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:19px}
+.step p{margin:2px 0 0;font-size:16.5px;color:#33405a}
+.row{display:flex;gap:10px;background:#fff;border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.row .lb{flex:none;font-weight:700;min-width:34px;text-align:center}
+.row.g{border-left:6px solid #2e9e57}.row.o{border-left:6px solid #e8821a}
+.note{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:16.5px}
+.note.i{background:#e8f1ff;border-left:6px solid #4a86d8}
+.note.y{background:#fff8d9;border-left:6px solid #f0c400}
+.note.w{background:#ffe9e6;border-left:6px solid #e0452e}
+.note.d{background:#f1f1f1;border:2px dashed #aaa;color:#555}
+ul.l{background:#fff;border-radius:12px;padding:10px 12px 10px 32px;margin:10px 0}
+ul.l li{margin:5px 0;font-size:16.5px}
+.q{background:#fff;border:2px dashed #b8b8b8;border-radius:12px;padding:10px 14px;margin:18px 0}
+.q b{color:#777}.q li{font-size:15px;color:#555}
+.warnbar{background:#fff1c2;border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0;color:#7a5a00}
+.shot{display:block;width:100%;border-radius:10px;margin-top:10px;border:1px solid #d5dbe6;cursor:zoom-in}
+.step .tapnote{font-size:12px;color:#888}
+#lb{border:0;padding:0;max-width:100vw;max-height:100vh;background:#000}#lb img{max-width:100vw;max-height:100vh;display:block}
+#lb::backdrop{background:rgba(0,0,0,.85)}
+
+.chips{position:sticky;top:58px;z-index:4;background:#f3f6fa;margin:-14px -14px 10px;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;justify-content:space-between;border-bottom:1px solid #d5dbe6}
+.chips a{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #b8c6da;color:#1f4e8c;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px}
+.chips a.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
+.goal{background:#e8f1ff;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:17px;display:flex;gap:10px}
+.qcard{background:#1f4e8c;color:#fff;border-radius:14px;padding:14px 16px;margin:16px 0 0;position:relative}
+.qcard b{display:block;font-size:20px;line-height:1.5}.qcard small{display:block;opacity:.85;font-size:14px;margin-top:2px}
+.qcard::after{content:"";position:absolute;left:34px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#1f4e8c}
+.ans{margin:18px 0 6px;display:flex;flex-direction:column;gap:8px}
+.ac{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);text-decoration:none;color:inherit}
+.ac .t{flex:none;width:78px;text-align:center;font-weight:700;font-size:14px;border-radius:8px;padding:5px 6px;line-height:1.3}
+.ac.g .t{background:#d8f3dc;color:#1b6b34}.ac.o .t{background:#ffe3c2;color:#9a4a00}.ac.b .t{background:#dbe8fb;color:#1f4e8c}
+.ac b{display:block;font-size:18px;line-height:1.5}.ac p{margin:3px 0 0;font-size:15.5px;color:#44506a}
+.ac .go{margin-left:auto;align-self:center;color:#1f4e8c;font-weight:700;font-size:22px}
+.dobox{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dobox>b{display:block;margin-bottom:4px;color:#1f4e8c}
+.dobox ul{list-style:none;margin:0;padding:0}.dobox li{padding:6px 0 6px 26px;position:relative;font-size:16.5px;border-top:1px dashed #e1e6ef}
+.dobox li:first-child{border-top:0}.dobox li::before{content:"✔";position:absolute;left:2px;color:#2e9e57;font-weight:700}
+.pn{display:flex;gap:10px;margin:22px 0 8px}
+.pn a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;background:#1f4e8c;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.pn a.pv{background:#fff;color:#1f4e8c;border:2px solid #1f4e8c}
+.hide{display:none!important}
+a.il{color:#1f4e8c;font-weight:700;text-decoration:underline}
+h2.grp{font-size:20px;margin:22px 0 8px;padding:6px 10px;border-left:6px solid #1f4e8c;background:#eef3fa}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid #c9d3e3;box-shadow:0 -2px 6px rgba(0,0,0,.08);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:8px}
+nav.bar button,nav.bar a{flex:1;border:0;border-radius:12px;background:#eef3fa;color:#1f4e8c;font-weight:700;font-size:15px;padding:7px 4px;line-height:1.3;cursor:pointer;font-family:inherit}
+nav.bar button span,nav.bar a span{display:block;font-size:22px;line-height:1.1}
+nav.bar button.hm{background:#1f4e8c;color:#fff;flex:1.4}
+nav.bar a.qb{background:#fff4d6;color:#7a5200;text-decoration:none;text-align:center}
+.qbx{margin:18px 0 6px;text-align:center}.qbx a{display:block;box-sizing:border-box;text-decoration:none;line-height:1.4;border:2px solid #e0b84a;background:#fff4d6;color:#7a5200;font-weight:700;font-size:16px;border-radius:12px;padding:12px 16px;font-family:inherit;cursor:pointer;width:100%}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;background:#123a6b;color:#fff;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;text-align:center;display:none}
+kbd{display:inline-block;font-family:inherit;font-weight:700;font-size:.9em;background:#1f2937;color:#fff;border-radius:7px;padding:0 8px;margin:0 2px;line-height:1.55;box-shadow:0 2px 0 #000}
+.mainp{font-size:20px;font-weight:700;line-height:1.6;margin:12px 0 8px}
+.fp{margin:8px 0;font-size:16.5px}.smallp{margin:4px 0 8px;font-size:14px;color:#55627a}
+.subh{font-size:19px;font-weight:700;margin:22px 0 6px;padding-left:10px;border-left:5px solid #1f4e8c}
+.cap{font-size:13px;color:#55627a;margin:3px 0 4px}
+.mini{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:19px}
+.mn{flex:none;width:34px;height:34px;border-radius:50%;background:#1f4e8c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.flw{margin:10px 0}.fi{display:flex;gap:10px;margin:8px 0;font-size:16.5px}.fi>div{flex:1;min-width:0}
+.fn{flex:none;width:26px;height:26px;border-radius:50%;background:#1f4e8c;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.brx{border:2.5px solid #d5dbe6;border-radius:14px;overflow:hidden;margin:12px 0;background:#fff}
+.brx .lab{padding:7px 14px;font-weight:700;font-size:19px}.brx .bd{padding:6px 14px 12px}
+.brx.yes{border-color:#7fc7b4}.brx.yes .lab{background:#cfeee4;color:#166b5c}
+.brx.no{border-color:#efb86a}.brx.no .lab{background:#ffe3bd;color:#b45309}
+.pairx{display:grid;gap:8px;margin:10px 0}.pairx div{border:1.5px solid #d5dbe6;border-radius:12px;padding:8px 12px;background:#fff;font-size:16.5px}
+.pairx b.pt{display:block;color:#1f4e8c;margin-bottom:2px}
+.one{margin:18px 0 4px;padding:14px;border-radius:14px;background:#123a6b;color:#fff;font-size:19px;font-weight:700;line-height:1.5}.one span{display:block;font-size:13px;color:#ffd75e;margin-bottom:2px;letter-spacing:.08em}
+
+
+:root{--bg:#fff8ec;--ink:#2b2418;--ac:#2f7d4f;--ac2:#e6f3ea;--line:#ecdcc0;--r:22px;--sh:0 3px 10px rgba(120,80,0,.14)}
+body{background:var(--bg);color:var(--ink);font-size:20px;line-height:1.7;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{background:var(--ac)}header b{font-size:19px}header .home{color:var(--ac);font-size:16px;padding:8px 16px}
+.badge{background:#ffe9a8;color:#6b4e00;font-size:13px;padding:3px 10px}
+#q{font-size:20px;border:2px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card{border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card b{font-size:20px}.card small{font-size:15px;color:#6a5a3c}
+.card.star{border:3px solid #9bd0ac;background:var(--ac2)}
+#cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cats .card{flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding:16px 14px;min-height:150px;border:3px solid var(--ac2)}
+#cats .card .ic{font-size:44px;line-height:1}#cats .card b{font-size:19px}#cats .card small{font-size:14px}
+h1{font-size:27px;line-height:1.35;color:var(--ac)}
+h2{font-size:22px;color:var(--ac);border-left-color:var(--ac)}
+.sub{font-size:16.5px;color:#6a5a3c}
+.back{color:var(--ac);font-size:18px}
+.step{border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px 14px 68px}
+.step .n{background:var(--ac);width:40px;height:40px;font-size:19px}.step b{font-size:20px}.step p{font-size:18px;color:#4a3f2a}
+.row{border-radius:18px;box-shadow:var(--sh)}
+.note{font-size:18px;border-radius:18px}
+ul.l{border-radius:18px;box-shadow:var(--sh)}ul.l li{font-size:18px}
+.q{border-color:#cdb98f;border-radius:18px}.q li{font-size:16px}
+.warnbar{background:#fff3c4;border:2px solid #e6b800;color:#5a4300;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.5}
+.shot{border-radius:14px;border-color:var(--line)}
+.chips{background:var(--bg);border-bottom-color:var(--line)}
+.chips a{color:var(--ac);border-color:#b9dcc4;width:36px;height:36px;font-size:16px}.chips a.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.goal{background:var(--ac2);border-left:6px solid var(--ac);border-radius:18px;font-size:18px;font-weight:700}
+.qcard{background:var(--ac);border-radius:var(--r)}.qcard::after{border-top-color:var(--ac)}
+.ac{border-radius:18px;box-shadow:var(--sh)}.ac b{font-size:19px}.ac p{font-size:16.5px}.ac .go{color:var(--ac)}.ac.b .t{background:var(--ac2);color:var(--ac)}
+.dobox{border-radius:18px;box-shadow:var(--sh)}.dobox>b{color:var(--ac)}.dobox li{font-size:18px}
+.pn a{background:var(--ac);border-radius:16px;font-size:17px;padding:15px 8px}.pn a.pv{color:var(--ac);border-color:var(--ac)}
+a.il{color:var(--ac)}
+h2.grp{border-left-color:var(--ac);background:var(--ac2);font-size:21px;border-radius:0 14px 14px 0}
+.mainp{font-size:21px}.fp{font-size:18px}.smallp{font-size:15px}.cap{font-size:14px}
+.subh{font-size:21px;border-left-color:var(--ac)}.mini{font-size:20px}.mn,.fn{background:var(--ac)}.mn{width:38px;height:38px}
+.fi{font-size:18px}.fn{width:30px;height:30px;font-size:16px}
+.pairx div{font-size:18px;border-color:var(--line);border-radius:16px}.pairx b.pt{color:var(--ac)}
+.brx{border-radius:18px}.brx .lab{font-size:20px}
+.one{background:#1f5a38;border-radius:18px;font-size:20px}
+nav.bar{background:#fff;border-top:3px solid var(--ac);box-shadow:none;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+nav.bar button,nav.bar a{border-radius:16px;background:var(--ac2);color:var(--ac);font-size:15px;padding:9px 2px}
+nav.bar button span,nav.bar a span{font-size:28px;line-height:1.1}
+nav.bar button.hm{background:var(--ac);color:#fff;flex:1}
+nav.bar a.qb{background:#ffe3a3;color:#6b4300}
+nav.bar{gap:4px;padding-left:6px;padding-right:6px}
+nav.bar button,nav.bar a{min-width:0;font-size:13px;padding:8px 1px;line-height:1.2;white-space:nowrap}
+details.ckl{margin:18px 0 8px;border:2px solid var(--line);border-radius:var(--r);background:#fff;padding:0 12px}
+details.ckl summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 2px}
+details.ckl[open]{padding-bottom:10px}
+.qbx{margin:22px 0 8px}.qbx a{border:0;background:var(--ac);color:#fff;font-size:21px;font-weight:800;padding:18px 16px;border-radius:var(--r);box-shadow:var(--sh)}
+#toast{bottom:calc(112px + env(safe-area-inset-bottom));background:#1f5a38;border-radius:16px;font-size:17px}
+
+/* 処方箋マップ（mapページ） */
+.mapx{--mred:#dc2626;--mblue:#1765a5;--mgreen:#166b5c;--morange:#b45309;--mpurple:#6d3fa0;--mgray:#64748b;--mmuted:#5a6d7a}
+.mapx button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.mp-hint{margin:10px 4px 8px;text-align:center;font-size:21px}.mp-hint strong{color:var(--mred);font-size:23px}
+.mp-stagebox{background:#fff;border:2px solid var(--line);border-radius:var(--r);overflow:auto;-webkit-overflow-scrolling:touch}
+.mp-stage{position:relative;width:100%}.mp-stage.big{width:210%}
+.mp-stage img{display:block;width:100%}
+.mapx .mp-hs{position:absolute;border:0;border-radius:6px;background:transparent;padding:0;-webkit-tap-highlight-color:transparent}
+.mp-hs::before{content:"";position:absolute;inset:-9px}
+.mp-hs b{display:none}
+.mapx .mp-hs.on{background:rgba(47,125,79,.22);box-shadow:0 0 0 3px var(--ac)}
+.mp-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.mapx .mp-tools button{min-height:60px;border-radius:16px;background:#fff;border:2px solid var(--ac);color:var(--ac);font-weight:800;font-size:18px}
+.mp-pop-bg{position:fixed;inset:0;background:rgba(10,30,45,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}.mp-pop-bg.on{opacity:1;pointer-events:auto}
+.mp-pop{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:620px;margin:auto;height:94vh;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);transform:translateY(104%);transition:transform .25s;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.mp-pop.on{transform:none}
+.mp-pop-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.mapx #mpback,.mapx #mpovback{background:var(--ac2);color:var(--ac);border-radius:14px;min-height:48px;padding:0 16px;font-weight:800;font-size:17px}
+.mp-cnt{color:var(--mmuted);font-weight:800}
+.mp-pop-body{flex:1;overflow:auto;padding:12px 14px 14px}
+.mp-ph{display:flex;align-items:center;gap:12px}.mp-ph .mp-num{flex:none;background:var(--mred);color:#fff;min-width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.mp-ph h2{margin:0;font-size:24px;line-height:1.3;border:0;padding:0}
+.mp-crop{display:block;max-width:100%;max-height:118px;width:auto;margin:10px auto;border-radius:10px;border:2px solid #f0b4b4}
+.mp-lead{word-break:auto-phrase;text-wrap:balance;font-size:21px;font-weight:800;line-height:1.5;margin:6px 0 12px;white-space:pre-line;text-align:center}
+.mp-cases{display:grid;gap:10px}
+.mp-case{display:grid;grid-template-columns:104px 1fr;align-items:stretch;border-radius:14px;overflow:hidden;border:2.5px solid var(--line);background:#fff}
+.mp-case .mp-lab{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;font-weight:800;font-size:19px;line-height:1.35}
+.mp-case.yes{border-color:#7fc7b4}.mp-case.yes .mp-lab{background:#cfeee4;color:var(--mgreen)}
+.mp-case.no{border-color:#efb86a}.mp-case.no .mp-lab{background:#ffe3bd;color:var(--morange)}
+.mp-case.none{border-color:var(--line)}.mp-case.none .mp-lab{background:#f1ebe0;color:var(--ink)}
+.mp-case .mp-cb{padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.mp-case .mp-say{font-size:18px;margin:0;line-height:1.55}
+.mapx .mp-go{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;min-height:54px;padding:6px 12px;background:var(--ac);color:#fff;border-radius:12px;font-weight:800;font-size:17px;line-height:1.35;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.mp-go span:first-child{text-wrap:balance;word-break:auto-phrase}
+.mp-pop-nav{display:flex;gap:10px;padding:8px 12px;background:#fff;border-top:1px solid var(--line)}
+.mapx .mp-pop-nav button{flex:1;min-height:52px;border-radius:14px;background:var(--ac2);color:var(--ac);font-weight:800;font-size:18px}.mapx .mp-pop-nav button:disabled{opacity:.3}
+.mp-ov{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;display:none}.mp-ov.on{display:block}
+.mp-ov-bar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 10px}
+.mp-ov-bar strong{font-size:18px;line-height:1.35}.mp-ov-body{max-width:620px;margin:auto;padding:14px 14px 60px;font-size:18px;line-height:1.75}
+.mp-menu{display:grid;gap:9px;margin-top:8px}
+.mapx .mp-mi{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--c);border-radius:12px;min-height:58px;padding:8px 12px;font-weight:800;font-size:17px;line-height:1.45}
+.mp-mi.blue{--c:var(--mblue)}.mp-mi.green{--c:var(--mgreen)}.mp-mi.purple{--c:var(--mpurple)}.mp-mi.red{--c:var(--mred)}.mp-mi.gray{--c:var(--mgray)}
+.mp-ov-body h3{font-size:18px;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(--ac)}
+.mp-ov-body .mp-bullet{position:relative;padding-left:20px;margin:7px 0}.mp-ov-body .mp-bullet::before{content:"";position:absolute;left:4px;top:.8em;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.mp-ov-body .mp-bullet.mp-important{background:#fff1f1;border-left:5px solid var(--mred);padding:8px 10px 8px 22px;border-radius:6px}.mp-ov-body .mp-bullet.mp-important::before{left:8px}
+.mp-ov-body aside{background:#fff8e1;border:1px solid #f0dca0;border-left:6px solid #edaa28;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:16px}
+.mp-ov-body .mp-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0;background:var(--ac2);border-radius:12px;padding:10px}
+.mp-ov-body .mp-step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}.mp-ov-body .mp-step p{margin:0}
+.mp-ov-body .mp-term{font-weight:800;background:linear-gradient(transparent 62%,#ffe58a 62%)}
+.mp-ov-body .mp-source-block{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:12px 0}
+.mp-ov-body .mp-pend{background:#fff8e1;border:1px solid #f0dca0;border-radius:12px;padding:6px 14px}.mp-ov-body .mp-note{font-size:15px;color:var(--mmuted)}
+.tblw{margin:10px 0;max-width:100%;overflow-x:auto}
+.tblx{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:15px;line-height:1.5}
+.tblx th,.tblx td{border:1.5px solid var(--line);padding:6px 5px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:normal}
+.tblx th{background:var(--ac2);color:var(--ac);font-weight:800}
+
+.vids{display:grid;gap:10px;margin-bottom:6px}.vids .card{display:flex;align-items:center;gap:12px}.vids .ic{font-size:30px}
+.bf{margin:8px 0 18px}
+.bf-ov{display:flex;align-items:stretch;gap:4px;margin:6px 0 14px}
+.bf-ov .o{flex:1;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:8px 4px;text-align:center;font-size:13px;font-weight:700;line-height:1.3;border-top:5px solid}
+.bf-ov .o i{display:block;font-style:normal;font-size:24px}.bf-ov .o b{display:block;font-size:12px;color:#fff;width:20px;height:20px;line-height:20px;border-radius:50%;margin:2px auto}
+.bf-ov>span{align-self:center;color:#9aa7b8;font-size:20px;font-weight:700}
+.o1{border-color:#2f7de1}.o1 b{background:#2f7de1}.o2{border-color:#e08a1e}.o2 b{background:#e08a1e}.o3{border-color:#2e9e57}.o3 b{background:#2e9e57}.o4{border-color:#8a4fd1}.o4 b{background:#8a4fd1}
+.bs{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:12px 14px 14px;margin:12px 0;border-left:7px solid}
+.bs.c1{border-color:#2f7de1}.bs.c2{border-color:#e08a1e}.bs.c3{border-color:#2e9e57}.bs.c4{border-color:#8a4fd1}
+.bs h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:19px;line-height:1.35}
+.bs h3 b{flex:0 0 auto;width:32px;height:32px;line-height:32px;border-radius:50%;color:#fff;text-align:center;font-size:18px}
+.bs h3 i{margin-left:auto;font-style:normal;font-size:26px}
+.c1 h3 b{background:#2f7de1}.c2 h3 b{background:#e08a1e}.c3 h3 b{background:#2e9e57}.c4 h3 b{background:#8a4fd1}
+.bs ul,.bs ol{margin:4px 0 8px;padding-left:1.3em;font-size:17px;line-height:1.6}.bs li{margin:3px 0}.bs li small{display:block;color:#b3261e;font-weight:700;font-size:15px}
+.bs strong{background:linear-gradient(transparent 60%,#fff0a8 60%)}
+.bs .pre{margin:0 0 4px;font-size:15px;font-weight:700;color:#2e7d4f}
+.bx{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}.bx span{font-size:20px;font-weight:700;color:#6b778a}
+.who{background:#eef3fa;border:2px solid #b9c8de;border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px}.who.ph{background:#fdecea;border-color:#f0a59d}.who.ok{background:#e6f6ec;border-color:#8fd1a7}
+.tip{background:#fff8e1;border-radius:10px;padding:8px 10px;font-size:15px;margin-top:8px}
+.br2{display:flex;gap:8px;margin:10px 0}.bc{flex:1;border-radius:12px;padding:8px;text-align:center;font-size:14.5px;line-height:1.4}
+.bc.e{background:#eaf2ff}.bc.p{background:#f4efe6}.bh{font-weight:700;font-size:15.5px;margin-bottom:6px;padding:4px;border-radius:8px;color:#fff}.bc.e .bh{background:#2f7de1}.bc.p .bh{background:#8a6d3b}
+.bc .st{background:#fff;border-radius:8px;padding:6px 4px;box-shadow:0 1px 2px rgba(0,0,0,.1)}.bc .st.ok{border:2px solid #2e9e57;font-weight:700}.bc .st.warn{border:2px solid #e40012;font-weight:700;color:#b3261e}.bc .ar{color:#8a97ab;font-weight:700}
+.last{background:#f3ecfb;border-radius:12px;padding:10px 12px;font-size:16.5px;line-height:1.6}.last b{display:inline-block;background:#8a4fd1;color:#fff;border-radius:6px;padding:0 8px;margin-right:6px;font-size:14px}
+.bf a{color:#1f4e8c;font-weight:700;text-decoration:underline;text-underline-offset:3px}.bs li small.lk{color:#1d2433;font-weight:400}.lkp{margin:8px 0 0;font-size:15.5px}
+.bend{text-align:center;color:#5b6678;font-size:15px;margin:14px 0 4px}
+.rel{margin:18px 0 8px;background:#eef4f0;border-radius:16px;padding:10px 10px 12px}
+.relh{font-weight:700;font-size:15px;color:#2e7d4f;margin:0 4px 8px}
+.relg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.relc{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:12px 10px;min-height:64px;text-decoration:none;color:#1d2433;box-shadow:0 1px 3px rgba(0,0,0,.12);border-left:5px solid #2e7d4f}
+.relc:active{transform:scale(.98)}
+.goal>div{min-width:0;overflow-wrap:anywhere}.relc{min-width:0}.relc b{min-width:0;overflow-wrap:anywhere}.relc .ri{font-size:22px;flex:0 0 auto}.relc b{flex:1;font-size:15px;line-height:1.35}.relc .ra{color:#2e7d4f;font-size:22px;font-weight:700}
+.o5{border-color:#1797a6}.o5 b{background:#1797a6}.o6{border-color:#d6457a}.o6 b{background:#d6457a}
+.bs.c5{border-color:#1797a6}.bs.c6{border-color:#d6457a}.c5 h3 b{background:#1797a6}.c6 h3 b{background:#d6457a}
+.bf-ov.six{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;row-gap:8px}.bf-ov.six>span{justify-self:center}
+.kon{background:#f4f6fa;border-radius:12px;padding:8px 10px 10px;margin-top:8px}.kon>b{display:block;font-size:14px;color:#5b6678;margin-bottom:6px}
+.kon div{display:flex;flex-wrap:wrap;gap:7px}.kon a{background:#fff;border:1.5px solid #b9c8de;border-radius:18px;padding:6px 12px;font-size:15px;line-height:1.35;text-decoration:none}
+.kon a.pr{color:#6b6b6b;border-style:dashed}
+.bc .st a{display:block;padding:3px 0}
+.ibs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ib{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #9bd0ac;border-radius:14px;padding:9px;text-decoration:none;color:#1d2433;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ib svg{flex:none;width:42px;height:42px}
+.jmp{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.jmp button{border:1.5px solid #9bd0ac;background:#fff;color:#2e7d4f;border-radius:18px;padding:8px 13px;font-size:15px;font-weight:700}
+h2.grp{scroll-margin-top:70px}
+</style></head><body>
+<header><b>📘 あおい薬局 事務マニュアル</b><button class="home" onclick="location.hash='home'">ホーム</button></header>
+<main id="app"></main><dialog id="lb" onclick="this.close()"><img alt=""></dialog>
+<nav class="bar"><button onclick="goBack()"><span>←</span>もどる</button><button class="hm" onclick="location.hash='home'"><span>🏠</span>ホーム</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>↑</span>上へ</button><button class="sr" onclick="location.hash='search'"><span>🔍</span>さがす</button><a class="qb" data-qb=""><span>💬</span>質問<br>ボックス</a></nav><div id="toast"></div>
+<script src="qbox.js"></script><script src="log.js"></script>
+<script>
+const D={};
+const P=(id,cat,title,sub,status,blocks)=>{D[id]={id,cat,title,sub,status,blocks}};
+P('map',11,'処方箋マップ','処方箋の赤い枠をタップ','draft',[['map']]);
+P('f0',11,'基本の流れ（受付から入力まで）','4つのステップで、流れをつかむ','claude',[
+ ['html',`<div class="bf">
+<div class="bf-ov"><div class="o o1"><i>📥</i><b>1</b>受け取りに行く</div><span>›</span><div class="o o2"><i>🔍</i><b>2</b>内容を確認</div><span>›</span><div class="o o3"><i>💳</i><b>3</b>マイナ・電子の確認</div><span>›</span><div class="o o4"><i>⌨️</i><b>4</b>レセコン入力</div></div>
+
+<section class="bs c1"><h3><b>1</b>処方箋を受け取りに行く<i>📥</i></h3>
+<ul><li>あおい薬局では、処方箋を<strong>受け取りに行きます</strong>。</li>
+<li>忙しくなければ、基本は受付で<strong>待つことはしません</strong>。</li>
+<li>受け取るときに、<a href="#r3">お薬手帳</a>を持っているかも聞きます。</li>
+<li><a href="#r9">混雑しているとき</a>は、取り違えに気をつけます。</li></ul>
+<div class="bx"><div class="who">事務が入力中</div><span>→</span><div class="who ph">薬剤師が取りに行く</div></div></section>
+
+<section class="bs c2"><h3><b>2</b>処方箋の内容を確認する<i>🔍</i></h3>
+<ol class="ck"><li><strong>まず<a href="#r1">処方日</a></strong>：有効期限内か（4日以内）を見る。<small>切れていたら、患者さんに説明して、薬剤師に相談する。</small></li>
+<li><a href="#r4">処方箋の種類</a>など、<strong>各項目</strong>をチェックする。</li>
+<li><a href="#r5">公費</a>（<a href="#rf">こどもの福祉医療</a>）・<a href="#r6">自賠・自費</a>・<a href="#rw">労災</a>・<a href="#r8">学校のけが</a>に気づいたら、それぞれの対応をする。</li>
+<li><a href="#pz3">備考欄</a>も見る。</li>
+<li><a href="#pz4">一包化・粉・混合</a>に気づいたら、なるべく早く薬剤師に伝える。</li></ol>
+<div class="tip">💡 どこを見るかは、<a href="#map">処方箋マップ</a>で、処方箋の絵で見られます。</div></section>
+
+<section class="bs c3"><h3><b>3</b>マイナカード・資格確認書／電子処方箋かを確認<i>💳</i></h3>
+<p class="pre">受付できる処方箋とわかったら</p>
+<ul><li><strong>電子処方箋かどうか</strong>を確認する。</li>
+<li><a href="#r2">マイナカードか資格確認書</a>を持っているか、患者さんに聞く。</li>
+<li>自分でマイナ受付ができない人は、<a href="#r10">職員が代行</a>できる。</li></ul>
+<div class="bx"><div class="who">マイナカードあり</div><span>→</span><div class="who ok">マイナ受付をお願いする</div></div>
+<div class="tip">💡 電子処方箋の人は、マイナカードを持っていることが多いです。</div></section>
+
+<section class="bs c4"><h3><b>4</b>レセコン入力<i>⌨️</i></h3>
+<ul><li>患者名や生年月日で、<strong>患者さんを呼び出してから</strong>、入力を始める。</li>
+<li>呼び出せないときは新患です（<a href="#r7">新患か既存か</a>）。先に<strong>ジェネリック希望</strong>を聞いてから、<strong>問診票</strong>を渡して記入してもらいます。</li>
+<li>いまは電子処方箋が多いので、レセコンは<strong>ふだん「引換番号あり」</strong>（電子処方箋あり）になっています。</li></ul>
+<div class="br2"><div class="bc e"><div class="bh">電子処方箋</div><div class="st">そのまま</div><div class="ar">↓</div><div class="st">QR・引換番号で読む</div><div class="ar">↓</div><div class="st ok">指示書が<br>自動で出る</div></div>
+<div class="bc p"><div class="bh">電子以外（紙）</div><div class="st warn">「なし」に変える</div><div class="ar">↓</div><div class="st">QRを読む か<br>手打ちで患者検索</div><div class="ar">↓</div><div class="st">指示書は出ない<br>→ <strong>コピーをとる</strong></div></div></div>
+<div class="last"><b>さいごに</b>薬局の決まりごとにしたがって、処方箋に<strong>○・×・メーカー名</strong>などを鉛筆で書き、<strong>調剤室へ回す</strong>。</div>
+<p class="lkp">くわしくは → <a href="#x0">入力の分け方</a></p></section>
+<p class="bend">このあとの調剤・鑑査・お渡しは、薬剤師の仕事です。</p>
+</div>`]]);
+P('f1',11,'入力の流れ（6つのステップ）','6つのステップで、流れをつかむ','claude',[
+ ['html',`<div class="bf">
+<div class="bf-ov six"><div class="o o1"><i>👀</i><b>1</b>3つを見る</div><span>›</span><div class="o o2"><i>🙋</i><b>2</b>呼び出す</div><span>›</span><div class="o o3"><i>💳</i><b>3</b>保険・公費</div><div class="o o4"><i>✏️</i><b>4</b>書きこむ</div><span>›</span><div class="o o5"><i>💊</i><b>5</b>薬・用法</div><span>›</span><div class="o o6"><i>✅</i><b>6</b>確定・確認</div></div>
+
+<section class="bs c1"><h3><b>1</b>入力の前に、3つを見る<i>👀</i></h3>
+<ol class="ck"><li><strong>電子処方箋か</strong>、それ以外か。（<a href="#x0">入力の分け方</a>）</li>
+<li><strong>新患か、既存か</strong>。新患は、<a href="#r7">問診票とジェネリック希望</a>を先に。</li>
+<li><strong><a href="#e30">Do処方</a>か、新規の処方か</strong>。新規は、<a href="#n2">病院・医師の登録</a>があるかも見る。</li></ol>
+<div class="br2"><div class="bc e"><div class="bh">電子処方箋</div><div class="st">「引換番号あり」</div><div class="ar">↓</div><div class="st"><a href="#x1">既存の患者さん</a><a href="#x2">新患さん</a></div></div>
+<div class="bc p"><div class="bh">電子以外（紙）</div><div class="st warn">「引換番号なし」<br>＋コピーをとる</div><div class="ar">↓</div><div class="st"><a href="#x3">既存の患者さん</a><a href="#x4">新患さん</a></div></div></div></section>
+
+<section class="bs c2"><h3><b>2</b>患者さんを呼び出す<i>🙋</i></h3>
+<ul><li><strong>QRがある</strong>：QRを読む。</li>
+<li><strong>QRがない</strong>：名前か生年月日で<a href="#e2">呼び出す</a>。電子処方箋は、そのあと引換番号を入れる。</li>
+<li><strong>新患</strong>：<kbd>F5</kbd>「<a href="#e2">患者登録</a>」。QRがあれば、読むと登録画面に進む。</li></ul>
+<div class="kon"><b>こんなときは</b><div><a href="#e6">QRが読めない</a><a href="#e7">電子処方箋を取得できない</a><a href="#e3">引換番号が複数ある</a><a href="#e8">混んでいるので保留したい</a></div></div></section>
+
+<section class="bs c3"><h3><b>3</b>保険・公費を合わせる<i>💳</i></h3>
+<ul><li>保険を選ぶ画面が出たら、処方箋と照らして、<a href="#dn1">合う保険を選ぶ</a>。</li>
+<li>合う枠がなければ、<a href="#e12">別保険登録</a>で枠を増やす。</li>
+<li><a href="#k0">公費</a>は、自動で入る。<kbd>Enter</kbd> で確定していく。</li></ul>
+<div class="kon"><b>保険を使わないとき・学校のけが</b><div><a href="#o3">自費</a><a href="#o2">自賠責</a><a href="#o4">労災</a><a href="#o1">学校のけが</a></div></div>
+<div class="kon"><b>公費の上限など</b><div><a href="#k4">こども福祉（0円）</a><a href="#k5">こども福祉以外の上限</a><a href="#k6">病院の支払い額を入れる</a><a class="pr" href="#k7">生活保護（準備中）</a></div></div></section>
+
+<section class="bs c4"><h3><b>4</b>処方箋に、鉛筆で書きこむ<i>✏️</i></h3>
+<ul><li>患者コメントを見て、原本に<a href="#e10">書きこむ</a>。</li></ul>
+<div class="bx"><div class="who ok">ジェネリック希望 ○</div><div class="who ph">先発希望 ×</div><div class="who"><a href="#g12">複数採用の薬</a>：メーカー名</div></div>
+<div class="last">書いたら、すぐ<strong>調剤室へ回す</strong>。</div></section>
+
+<section class="bs c5"><h3><b>5</b>医療機関・薬・用法を入れる<i>💊</i></h3>
+<ul><li><strong>医療機関</strong>：空欄で <kbd>Enter</kbd> か、カナでしぼって選ぶ。</li>
+<li><strong>医師・診療科</strong>：変わっていることがある。処方箋で必ず確認する。</li>
+<li><strong><a href="#dn2">薬</a>＋<a href="#e26">用法</a></strong>で、入力は完結。一般名処方は「/」から入れる。</li>
+<li>入れたら、一般名になっているかを見て、<a href="#dn3">画面と見比べる</a>。</li></ul>
+<div class="kon"><b>こんなときは</b><div><a href="#pz2">リフィル</a><a href="#e25">一包化</a><a href="#ps4">湿布</a><a href="#n9">漸減・隔日</a><a href="#ps3">診療科が複数</a><a href="#ps2">医療機関が複数</a><a href="#e5">例外・特殊な処方</a><a href="#e4">紙の処方箋の順番</a></div></div>
+<p class="lkp">くわしくは → <a href="#x5">処方の入力から印刷まで</a></p></section>
+
+<section class="bs c6"><h3><b>6</b>確定して、確認する<i>✅</i></h3>
+<ol class="ck"><li><kbd>F12</kbd> で確定する。</li>
+<li><strong><a href="#dn4">監査の画面</a></strong>：他科重複と禁忌は、<strong>その場で薬剤師に確認</strong>。</li>
+<li><strong><a href="#e14">処方せん枚数</a></strong>：基本は「1」。</li>
+<li><strong><a href="#dn5">先発品の理由</a></strong>：画面が出たら選ぶ。</li>
+<li><strong><a href="#dn6">指導料</a></strong>：上の3つから選ぶ。</li>
+<li><strong><a href="#dn7">料金</a></strong>：保険外と選定療養が0円かを見る。</li>
+<li>処方箋と入力が合っているか、最後に見比べて、<a href="#dn9">確定・印刷</a>。</li></ol>
+<div class="last"><b>さいごに</b>印刷物を確認して、<strong>薬剤師へ回す</strong>。</div>
+<div class="kon"><b>こんなときは</b><div><a href="#n1">入力を直したい・消したい</a><a href="#dn8">印刷物を出しなおしたい</a><a href="#tk1">電子処方箋を取り消したい</a></div></div></section>
+</div>`]]);
+P('r1',11,'処方日','処方箋を受け取ったら','ok',[
+ ['goal','処方箋を受け取ったら、まず「期限が切れていないか」を見ます。期限は、処方日から4日以内です。'],
+ ['ask','期限内（4日以内）ですか？','処方日（交付年月日）を見て確認します'],
+ ['a',[['はい','g','次の確認へ進む','','r2'],
+       ['いいえ（切れている）','o','患者さんに説明して、薬剤師に相談する','有効期限が切れていることを、患者さんに説明します。']]]]);
+P('r2',11,'マイナカード・資格確認書','処方箋を受け取ったら','ok',[
+ ['goal','保険の確認に使うものを持っているか見ます。電子処方箋かどうかも一緒に確認。'],
+ ['n','i','電子処方箋の場合は、マイナカードを持っている可能性が高いです。'],
+ ['ask','マイナカードか資格確認書を持っていますか？'],
+ ['a',[['マイナカードあり','g','マイナ受付をお願いする','','r3'],
+       ['資格確認書あり','g','資格確認書を確認する','新患の場合はお預かりします。','r3'],
+       ['どちらもなし','o','下の質問をする','']]],
+ ['ask','「クリニックでは、マイナカードまたは資格確認書を提出しましたか？」','どちらもないときに聞きます'],
+ ['a',[['提出した','g','次の確認へ進む','','r3'],
+       ['わからない','o','クリニックへ電話で確認する','自費処方箋以外のとき。クリニックの対応に従います。']]],
+ ['n','y','資格確認書の撮影・保存は「入力のとき」に行います。返却の方法は ⑧「証類の記録・返却」を見てください。']]);
+P('r3',11,'お薬手帳','処方箋を受け取ったら','ok',[
+ ['ask','お薬手帳を持ってきていますか？'],
+ ['a',[['持っている','g','預かる','','r4']]]]);
+P('r4',11,'処方箋の種類','処方箋を受け取ったら','ok',[
+ ['goal','処方箋の「種類」で、このあとの進み方が変わります。'],
+ ['ask','どの種類ですか？','保険／福祉（こどもを含む）／公費／生保／自賠責／自費'],
+ ['a',[['保険・生保','g','⑦ 患者検索へ進む','','r7'],
+       ['福祉・公費','b','⑤ 受給者証の確認へ進む','','r5'],
+       ['自賠責・自費','o','⑥ 内容の確認へ進む','','r6']]],
+ ['do','気をつけること',[
+  '学校・登下校中のけがが考えられるときは、受付で「学校の保険（災害共済給付）を使うか」を確認します。福祉番号が書いてあっても確認！',
+  '保険と福祉・公費を併用していて、処方箋が1枚のときは薬剤師に確認します。',
+  '生活保護で当薬局が初めての人は、調剤券かオンライン資格確認で、調剤に必要な情報を確認します。確認できないときは担当の福祉事務所へ連絡し、調剤券の発行・情報登録について確認します。']],
+ ['links',[['k1','📖 公費ってなに？（やさしい説明）']]]]);
+P('r5',11,'受給者証（公費）','福祉・公費の処方箋','ok',[
+ ['goal','福祉・公費の人は、受給者証を見て制度の情報を確認します。'],
+ ['ask','受給者証を持ってきていますか？'],
+ ['a',[['ある','g','持っている → お預かりする','特定疾患・自立支援の人は、上限管理票も一緒に確認します。'],
+       ['ない・利用歴あり','b','持っていないが、当薬局で使ったことがある → 登録情報を確認','当薬局で同じ制度を使ったことがある人。登録情報を見て、変更・更新がないか患者さんに聞きます。なければそのまま受付を進める。あれば下の手順へ。'],
+       ['初めて・変更','o','初めて、または変更・更新がある → 下の手順','当薬局で初めて、または変更・更新があるとき。']]],
+ ['h','初めて／変更・更新があるときの手順'],
+ ['s','受給者証の持参をお願いする',''],
+ ['s','持ってくるのが難しいとき','患者さんの了承を得て、処方元やこれまで使っていた薬局などに情報を確認します。'],
+ ['s','登録に必要な情報を確認する','制度名／公費負担者番号・受給者番号／有効期間／自己負担上限額 など。'],
+ ['s','適用できるか確認が取れないとき','発行元の担当窓口に問い合わせます。'],
+ ['s','記録して、入力する人に引き継ぐ','確認先と確認した内容を記録します。'],
+ ['n','y','自立支援医療の人は、当薬局の登録・変更手続きの状況も確認します。'],
+ ['h','受付ですること（あおい薬局）'],
+ ['do','受給者証をお預かりしたら',['レセコンで撮影する。撮影できなければコピーする','コピーするときは「控えを頂いても宜しいですか？」と一声かける','国の公費なら、上限管理票を確認する','自立支援で初めての方は、指定薬局を確認する','福祉医療（あじさい色・緑色）なら、松本市民か確認する','自立支援の確認・上限管理票の受け取りは、すべて事務がやる']],
+ ['n','i','こんなときは注意：生活保護の調剤券がない人／薬局の指定がちがう人／県外の人が受給者証を出してきた。転居・薬局変更・知らずに出している場合もあるので、患者さんに聞き取りしてから対応します。わからなければ薬剤師へ。'],
+ ['links',[['rf','👶 小児の福祉医療（こども）'],['k1','📖 公費ってなに？（やさしい説明）'],['k2','🖼 受給者証・上限管理票の見本'],['k3','🖼 松本市の福祉医療費受給者証']]]]);
+P('rf',11,'小児の福祉医療（こども）','福祉の受給者証を持っている子ども','claude',[
+ ['goal','こどもの福祉医療の処方箋を受け取ったときに、受付ですることです。'],
+ ['h','松本市の受給者証'],
+ ['pair',[['あじさい色','18歳の年度末まで。窓口は0円。'],['緑色','18歳の年度末より後。窓口でいったん払って、後日振込。レセプトごとに500円を引きます。']]],
+ ['n','y','窓口0円は、松本市だけです。ほかの市町村は、0円のところも、500円のところもあります。'],
+ ['h','受付ですること'],
+ ['s','受給者証を確認して、お預かりする',''],
+ ['s','レセコンで撮影する','撮影できなければコピーします。コピーのときは「控えを頂いても宜しいですか？」と一声かけます。'],
+ ['s','松本市民か確認する','あじさい色と緑色で、受付ですることは特に変わりません。'],
+ ['s','はじめての方なら、入力が合っているか確認する',''],
+ ['h','学校のけがに注意'],
+ ['do','こんなときは聞く',['18歳以下なのに、福祉の公費番号がない','昼の時間に、運動着の子どもを連れた親や、先生っぽい人が来た']],
+ ['n','i','学校のけがなら、福祉は使わず、3割（未就学児は2割）をもらいます。「申請しない」と言われたら、そのまま福祉でやります。'],
+ ['h','入力のとき（こども福祉・0円）'],
+ ['s','患者情報メンテナンスの「保険1」タブを開く',''],
+ ['s','「1ヶ月の上限設定を行う」に ✔、金額は 0、上限管理は「レセプト」','やらないと、窓口負担が出てしまいます。'],
+ ['n','y','この「0円・レセプトごと」の設定は、児童福祉（18歳の年度末まで）だけです。18歳をこえた人には使いません。'],
+ ['links',[['r5','受給者証（公費）']]]]);
+P('r6',11,'自賠・自費','交通事故・自費の処方箋','ok',[
+ ['goal','いちばん大事なのは、公費番号も保険番号もない（＝自費の処方箋）ことを確かめることです。'],
+ ['ask','「自費ですが、事故ですか？ 労災ですか？」','患者さんに聞いて、自賠・労災・ただの自費に分けます'],
+ ['a',[['自賠（事故）','b','このページの下「自賠の予定」へ',''],['労災（仕事中のけが）','b','労災（仕事中のけが）へ','','rw'],['ただの自費','g','自費のコード「00」で枠を作る','薬の紛失など。特にほかにすることはありません。']]],
+ ['h','自賠の予定（事故だが、まだ決まっていない）'],
+ ['s','自費の枠を作って、自費で入力','自費のコード「00」で枠を作ります。新患なら患者登録、既存の患者さんなら別保険登録で枠を増やします。'],
+ ['s','説明する','「今回は自費です。保険会社の支払いが決まれば返金になるので、領収書をなくさず取っておいてください」。クレジットは使えません。'],
+ ['h','次に来局したとき、自賠が確定していたら'],
+ ['n','w','**確定したことを、しっかり確認してからやります。**前の分まで変わります。まだ決まっていないときは、自費のままにします。'],
+ ['s','相手側の保険会社と担当者名を聞く','聞いたことは、患者コメントに控えます。'],
+ ['s','患者訂正で、自費「00」→ 自賠「97」に変える',''],
+ ['s','前回自費で入れた分も、処方訂正で変える',''],
+ ['s','前回払ってもらった分を返金する','以後は、自賠の枠で入力・請求します。'],
+ ['n','i','はじめから自賠が決まっている人：保険会社と担当者名を聞いて、自賠（97）で枠を作って入力します。'],
+ ['h','ほかの自費のとき'],
+ ['do','交通事故のほかの第三者行為（けんか・暴行など）',['クリニックでどう支払ったか、患者さんに聞く','クリニックで自費だったら、自費で対応する','わからないことは、クリニックに聞く']],
+ ['links',[['o3','自費の入力'],['o2','自賠責の入力'],['rw','労災（仕事中のけが）'],['e12','別保険登録']]]]);
+P('rw',11,'労災（仕事中のけが）','保険番号がない処方箋で、労災の予定のとき','claude',[
+ ['goal','公費番号も保険番号もない処方箋は「自費」です。「自費ですが、事故ですか？ 労災ですか？」と聞いて、労災の予定なら、このページの流れです。'],
+ ['h','はじめて来たとき（労災の予定）'],
+ ['s','自費の枠を作る','自費のコード「00」で枠を作ります。新患なら患者登録、既存の患者さんなら別保険登録で、保険の枠を増やします。'],
+ ['s','自費で入力して、払ってもらう','クレジットは使えません。'],
+ ['s','領収書のことを説明する','「次回、返金になるかもしれないので、領収書をなくさず取っておいてください」と伝えます。'],
+ ['h','次に来局したとき、労災が確定していたら（2つに分かれる）'],
+ ['n','w','**確定したことを、しっかり確認してからやります。**前の分まで変わります。まだ決まっていないときは、自費のままにします。'],
+ ['pair',[['通常の労災','様式が決まっていて、窓口は1つ。ネット請求もできます。'],['公務労災','公務員のけが。勤め先ごとに窓口が別々。紙の書類で請求します（様式は勤め先から本人へ渡されます。電子は不可）。']]],
+ ['h','通常の労災'],
+ ['s','自費の枠を、労災に変える','前回作った自費の保険枠を選んでから「患者訂正」。保険種別を労災（コード96）に変えます。'],
+ ['s','過去の処方も変える','保険種別を変えてから、「処方訂正」で過去の処方を労災に変えます。'],
+ ['s','返金する','過去に払ってもらった分を返金します。'],
+ ['s','様式の提出をお願いする','以後は、労災のコードで入力します。'],
+ ['h','公務労災'],
+ ['s','はじめに説明する','公務労災とわかったら、「返金まで時間がかかります」と伝えます。'],
+ ['s','自費の枠を、労災に変える','流れは通常の労災と同じです。請求は紙ですが、ログを残すため、レセコンも労災と同じ処理をします。ただし、レセコンでは請求しません。'],
+ ['s','支払いは、基本10割を窓口で','認定のあとも、基本は10割を窓口で払ってもらいます（患者さんから求められるまでは、一時保留はしません）。基本は、治療が終わってから一括で請求・返金します。'],
+ ['n','i','長く治療が必要な人や、患者さんから求めがあり、公務労災の書類ができていれば、その都度、または月ごとにまとめて返金します。'],
+ ['s','返金のやり方は、様式で選べる','受領委任（薬局から患者さんへ返金）か、本人が基金へ請求するかです。'],
+ ['s','メモしておく','認定された傷病名と、治ゆ日をメモしておきます。'],
+ ['n','y','労災・公務労災の返金は、基本的にクリニックの方針に合わせます。']]);
+P('r7',11,'新患か既存か','受付・患者対応','ok',[
+ ['goal','患者さんを検索して、新患か既存患者かを確認します。'],
+ ['s','患者検索をする','処方箋のQRコード、または生年月日・氏名で検索します。'],
+ ['ask','見つかりましたか？'],
+ ['a',[['既存患者','g','レセコン入力へ進む','該当患者のウィンドウから入力へ進みます。'],
+       ['新患','o','下の手順で受付する','']]],
+ ['h','新患のとき'],
+ ['s','マイナ受付の状況を確認','未実施ならお願いする。すでに実施済みなら重複してお願いしない（カードを持ってきていなくても、クリニックで受付済みなら省略）。'],
+ ['s','先に、ジェネリック（後発品）の希望を聞く',''],
+ ['n','y','お薬手帳で他の薬局での後発品の使用を確認し、使っていれば後発品をすすめます。AG（オーソライズドジェネリック）と先発医薬品について説明できるようにします。先発品を希望されたら、選定療養費制度も説明できるようにしておきます。'],
+ ['s','問診票の記入をお願いする','資格確認書で受付する場合も同じです。'],
+ ['s','確認できたら、レセコン入力へ進む',''],
+ ['h','そのあと'],
+ ['do','自分が入力する人でないとき',['確認した患者さんの希望を、入力者と調剤室にすぐ伝える','例：「先発希望ですが、AGはOKです」']],
+ ['do','預かったものを返す',['資格確認書・受給者証・上限管理票などは、必要な入力・記録を済ませて返却','返却忘れに注意！']]]);
+P('r8',11,'受け取るときの注意・学校のけが','受付・患者対応','ok',[
+ ['goal','受付で気をつけることのまとめです。'],
+ ['h','薬剤師への連絡・処方箋の扱い'],
+ ['do','',['普段あまり処方されない薬が書いてあったら、気づいた時点ですぐ薬剤師に伝える（特に内科・皮膚科）','処方箋をコピーしたら、原本を調剤室へ回す。コピーは入力に使う']],
+ ['h','学校・登下校中のけが（学校の保険＝災害共済給付）'],
+ ['n','w','学校の保険を使うときは「健康保険」を使い、福祉医療は使いません。'],
+ ['do','受付で確認すること',['処方箋に、福祉番号が載っていることがある。まず患者さんに確認する。学校のけがなら、病院に電話して「福祉番号が載っていますが、使わなくていいですか？」と確認する','福祉医療で会計した後に、学校の保険への変更を申し出られることもある','学校のある時間の来局、学校帰りの服装、教員の付き添いなどのときは、こう聞く：「今回のけがは、学校の保険（災害共済給付）を使いますか？」','使う場合：クリニックで説明・手続きが済んでいるか、学校へ出す書類があるかを確認','申請するかどうかは、親御さんしだい。「使わない」「学校のけがではない」と言われたら、そのまま福祉で入力する']],
+ ['s','別保険登録で、福祉を入れずに入力','3割（未就学児は2割）をお支払いいただきます。薬局から返金はしません。くわしくは「[[o1|学校のけがの入力]]」へ。'],
+ ['s','学校の用紙「調剤報酬明細書（別紙3(7)）」を確認','学校からもらって、持ってきてもらうように伝えます。事務が手書きして、はんこを押して渡します。患者さんが、まちがえてクリニック用の様式を持ってくることがあります。そのときは「様式がちがいます」と伝えます。写真は「[[o1|学校のけがの入力]]」にあります。'],
+ ['s','完成予定日を伝える','後日、薬局へ受け取りに来てもらうよう案内します。'],
+ ['s','完成した書類を渡す','学校へ提出してもらいます。'],
+ ['n','d','**確認待ち**\nすでに福祉医療で会計した後に、学校の保険へ変更するときの、直し方と精算のしかた。'],
+ ['h','持ってきてもらうもの'],
+ ['do','',['手帳を車などに置いてあるときは、できるだけ取りに行ってもらう','特定疾患・自立支援の人は、上限管理票の持参も確認','注射薬が処方されているときは、保冷バッグの有無も確認。忘れていたら、できるだけ取りに行ってもらう']],
+ ['h','証類の記録・返却'],
+ ['do','',['資格確認書・福祉医療費受給者証などは、新患や変更・更新のときなど必要なときに、入力のときにレセコンのカメラで撮影・保存、またはコピーで控えを取ってから返却','資格確認書・受給者証・上限管理票などは、受け取った人が責任をもって返却','状況によって他の人に返却を頼んでもよいが、頼んだことを忘れない']]]);
+P('r9',11,'混雑しているとき','受付・患者対応','ok',[
+ ['goal','取り違えを防ぐための2つのルールです。'],
+ ['a',[['ルール1','b','手帳に処方箋を挟む','複数の処方箋と手帳を預かったら、それぞれの手帳に対応する処方箋を挟んで、取り違えを防ぎます。'],
+       ['ルール2','b','受付順が上から分かるように重ねる','複数の処方箋を預かったら、患者さんごとに混ざらないよう注意して、受付順が上から分かるように重ねます。']]]]);
+P('r10',11,'マイナ受付の代行','受付・患者対応','ok',[
+ ['goal','骨折や視力などの事情で、自分でマイナ受付ができない人のとき。職員がマイナカードを借りて代行できます。'],
+ ['s','説明して、同意をもらう','受付を代行することを患者さんに説明して、同意を得てから操作します。'],
+ ['s','「職員用ボタン」を選ぶ','スタート画面から選びます。'],
+ ['s','職員用パスコードを入力',''],
+ ['s','マイナカードを読み込ませる',''],
+ ['s','「すべてに同意」を選ぶ','']]);
+P('e10',11,'処方箋への書きこみ（ジェネリック・先発・メーカー）','患者コメントを見て、原本に〇・✕・メーカーを書く','ok',[
+ ['goal','処方箋を受け取り、レセコンで患者さんを検索したあとに、まずやることです。「ジェネリックか先発か」と「どのメーカーか」を確認して、処方箋の原本に鉛筆で書き、すぐ調剤室へ回します。'],
+ ['n','i','この情報は、患者さんの入力画面を開かないとわかりません。薬剤師さんでも、画面を見ないとわからないので、事務が確認して書き込みます。'],
+ ['h','① 既存の患者さんの場合'],
+ ['s','患者さんの入力画面（処方入力）まで出す','入力画面を出したところで、その患者さんの希望を確認します。'],
+ ['extraimg','赤い枠の中を見ます（画面は見本の患者さん）',['merfin_comment']],
+ ['n','i','見るのは、画面右側の「患者コメント」の欄だけです。'],
+ ['do','患者コメントの見かた',['「ジェネリック〇」＝ジェネリック希望','「ジェネリック×　AG〇」＝ジェネリックは希望しないが、オーソライズドジェネリック（AG）ならよい','「〇〇メーカー希望」など＝メーカーの希望','先発希望のとき＝「先発希望」と書いてある、または「ジェネリック×　AG×」と書いてある（どちらの書き方もあります）']],
+ ['s','ジェネリック希望か、先発希望かを確認する','患者コメントを見ます。ジェネリック希望なら〇、先発希望なら✕を、原本に書きます。'],
+ ['s','メーカーを書く薬があるか確認する','薬によっては、同じ薬でも、薬局が複数のメーカーを採用しています。「[[g12|複数のメーカーを採用している薬のリスト]]」にある薬が処方されていたら、使うメーカーを、原本に書きます。'],
+ ['h','② 新しい患者さん（新患）の場合'],
+ ['s','新患とわかったら、その場で問診票を渡す','受付して、患者さんを検索して、新患だとわかった瞬間に、問診票を持っていき、記入してもらいます。'],
+ ['s','先に、ジェネリック希望の有無を聞く','問診票を渡すときに、ジェネリックを希望するかを、先に聞きます。'],
+ ['n','i','聞くときに、「[[g2|選定療養費]]」の説明もします。個人の希望で[[g10|先発品]]を選ぶと、今の国の制度で、先発品と[[g11|ジェネリック]]の値段の差の半分くらいを、保険とは別に自己負担してもらいます。さらに「[[g1|AG（オーソライズドジェネリック）]]」もすすめます。先発品とほとんど同じ中身のジェネリックなので、特別の料金はかからないはずです（AGがある薬のとき）。'],
+ ['s','希望を聞いたら、原本に〇か✕をつけて、調剤室へ回す','ジェネリック希望なら〇、希望しない（先発希望）なら✕を、原本につけます。すぐに調剤室へ回します。'],
+ ['n','y','新患さんの受付では、患者コメントは入力しません。ジェネリック希望は、薬剤師が薬歴を書くときに書きます。'],
+ ['n','i','それ以外で必要なとき（例：入力ミスがあって、次回返金がある）は、事務も書いてよいです。'],
+ ['h','③ 原本への書き込み'],
+ ['n','i','電子処方箋は、指示書が出たあとに、処方箋の原本へ書きます。電子処方箋ではない（紙の）ときは、まず原本をコピー機でコピーします。'],
+ ['extraimg','実際の書き込みの例',['rx_pencil']],
+ ['do','原本に鉛筆で書くこと',['ジェネリック希望 → 〇','先発希望 → ✕','複数のメーカーを採用している薬 → 選んだメーカー名の頭文字、またはカタカナ（くわしくは「[[g12|複数のメーカーを採用している薬のリスト]]」）','第一三共エスファ（DSEP）→ 「D」']],
+ ['s','原本を、すぐ調剤室へ回す','薬剤師が原本を見て調剤（薬を拾う）します。急いで回します。'],
+ ['links',[['dn0','電子処方箋の入力手順'],['e4','紙の処方箋｜確認の順番']]]]);
+P('e11',11,'レセ摘要の入力','説明書にもとづく（画像待ち）','draft',[
+ ['goal','レセプトの「摘要」の欄に、書く内容を入れます。'],
+ ['n','y','新しいレセプト摘要を入れるときは、薬剤師に確認してから入れます。'],
+ ['h','① 手で入れる（F7）'],
+ ['s','F7（レセ摘要）を押す','処方の入力画面（明細入力）で、F7を押します。「レセプト摘要入力」の画面が出ます。'],
+ ['s','摘要の欄に、文章を入力する','全角38文字までです。'],
+ ['s','登録してある文章は、コードで呼び出す','コードを入れると、登録してある文章（雛形）が出ます。コードが空白のときは、摘要の欄へ進みます。'],
+ ['do','キー操作',['Insert：行を足す（いまいる行のすぐ上に入ります）','Ctrl＋Delete：行を消す']],
+ ['n','i','時間外と、同じ日の2回目の受付の摘要は、システムが自動で入れます。手で入れません。'],
+ ['n','d','【画像待ち】F7を押したところ、レセプト摘要入力の画面、コードを入れたところ。'],
+ ['h','② 自動で入れる仕組み'],
+ ['n','i','薬や患者さんに、あらかじめ摘要を設定しておくと、処方を確定したときに自動で入る機能です。いまは使っていません。くわしくは、[[rs1|レセ摘要の自動登録]]のページへ。'],
+ ['links',[['rs1','レセ摘要の自動登録（仮置き）'],['d7','調剤済み処方箋の見直し']]]]);
+P('rs1',11,'レセ摘要の自動登録','いまは使っていない。これから使うかもしれない（仮置き）','draft',[
+ ['goal','薬や患者さんに、あらかじめ摘要の文章を設定しておくと、処方を確定（F12）したときに、自動でレセプトの摘要に入る仕組みです。'],
+ ['n','d','あおい薬局では、いまは使っていません。知らなかっただけで、これから使うかもしれないので、仮置きしています。使うと決まったら、確定します。'],
+ ['n','y','手順は、メルフィンの説明書（2008〜2011年版）の内容です。いまの画面と合っているかは、確認待ちです。'],
+ ['n','i','新しいレセプト摘要を入れるときは、薬剤師に確認してから入れます。入れるものは、基本、医師に確認してOKが出たものだけです。'],
+ ['h','準備：入れたい文章を登録する'],
+ ['n','i','「レセプト備考雛形メンテ」で、文章とコードを登録します。自動で入れる文章も、F7で手で入れる登録文も、ここに登録します。'],
+ ['h','やりかたA：薬に登録する'],
+ ['n','i','「この薬を入力したら、この摘要が入る」という決めかたです。'],
+ ['s','「薬品情報メンテ」の「その他」のページを開く',''],
+ ['s','「レセプト摘要」の欄で、Enterを押す','登録した文章の一覧が出ます。'],
+ ['s','入れたい文章を選ぶ',''],
+ ['s','次の3つから、1つを選ぶ','「なし」：自動では入りません。「全患者」：その薬を入力した人には、全員入ります。「患者指定」：あらかじめ指定した患者さんにだけ入ります。'],
+ ['h','やりかたB：患者さんに登録する'],
+ ['n','i','「この患者さんには、毎回この摘要を入れる」という決めかたです。'],
+ ['s','「患者情報メンテ」の「保険2」のページを開く',''],
+ ['s','次のどちらかを設定する','「自動登録する」にチェックして、摘要のコードを入れます（一覧から選ぶこともできます）。または、「薬品メンテの患者指定を有効にする」にチェックします。'],
+ ['h','「患者指定」の考えかた'],
+ ['n','i','薬と患者さんの、両方の設定がそろったときだけ入ります。'],
+ ['l',['薬のほう：「患者指定」にしておく','患者さんのほう：「薬品メンテの患者指定を有効にする」にチェックしておく']],
+ ['h','入ったあとの見かた・直しかた'],
+ ['l',['自動で入った摘要は、調剤録の画面で赤く表示されます。','直したり消したりするときは、調剤録の画面で「レセプト摘要入力」を開いて行います。']],
+ ['n','w','明細入力の画面に戻って直すと、確定のときに、また自動で入ってしまいます。'],
+ ['h','同じ文章が重なるときのきまり'],
+ ['l',['患者さんに登録した摘要：同じ月の同じレセプトに、同じ文章がすでにあれば、入りません。','薬に登録した摘要：同じ月の同じレセプトに、同じ文章があっても、調剤日が違えば入ります。']],
+ ['n','d','【画像待ち】レセプト備考雛形メンテの画面、薬品情報メンテ「その他」ページ、患者情報メンテ「保険2」ページ、調剤録の画面（赤く表示された摘要）。'],
+ ['h','元の説明書'],
+ ['l',['メルフィン説明書「02_窓口処理編」の「レセプト摘要の自動登録」（明細入力画面）','メルフィン説明書「06_メンテ編」の薬品情報メンテ（項目22 レセプト摘要）']],
+ Q(['疑問1：自動登録を使うことにするか。（使うと決まったら、確定する）','疑問2：使うなら、どの薬・どの患者さんに設定するか。だれが設定するか。']),
+ ['links',[['e11','レセ摘要の入力（手で入れる）'],['d7','調剤済み処方箋の見直し']]]]);
+
+P('sk1',11,'資格確認の画面（差異確認）','マイナカードで受付が済んでいる新患さんのとき','draft',[
+ ['goal','マイナカードの受付（同意）が済んでいる新患さんでは、**資格確認の画面**（患者情報一覧ともいう）が、自動で出ます。画面の名前は「オンライン資格情報差異確認画面」です。メルフィンの内容と、資格確認でとった内容を見くらべて、反映します。'],
+ ['n','i','資格確認は、基本は、時間があるときに、あとでします。ただし、ケースバイケースです。'],
+ ['n','i','資格確認ボタンは、**必要なときに押します。**新患さんで、すぐ押すこともあれば、既存の患者さんで、あとで押すこともあります。決まった場面は、ありません。'],
+ ['n','y','マイナ受付が済んだ新患さんは、資格確認ボタンを押さなくても、**資格確認の画面が、自動で出ます。**'],
+ ['h','やること'],
+ ['fl',['**資格確認の画面**が出る。\n左が「Melphin登録情報」、右が「オンライン資格確認取得情報」です。\n上のボタンは、{{ESC}} 閉じる／{{F1}} 別保険登録／{{F3}} 保険訂正。',['img',['sk1_a'],'資格確認の画面。赤い枠は、{{F1}} 別保険登録と {{F3}} 保険訂正のボタン。（名前・番号は、ぼかしてあります）'],'{{F1}} 別保険登録 か {{F3}} 保険訂正 を押す。\n**「選択」の欄がある画面**が出ます。','**違いがある項目すべてに、チェックが自動で入っています。**\n入れたくない項目は、手でチェックを外す。',['img',['sk1_b'],'「選択」の欄がある画面。赤い枠は、赤字の3行のチェックと、{{F12}} 確定。（名前・番号は、ぼかしてあります）'],'**赤字の3行**は、ふだんは、チェックを**外す**。\n・保険有効開始年月日\n・高額療養費の現物給付適用区分\n・高額有効開始年月日','赤字3行より**上の項目**（保険者番号〜郵便番号など）に違いがあるときは、チェックを**付けたまま**反映する。','確定する。\n{{F3}} 保険訂正で直したときは、確定すると、**入力ページ**に戻ります。']],
+ ['n','w','**赤字の3行のチェックは、ふだんは外します。**（くわしい決まりは、確認待ち）'],
+ ['h','理由・例外'],
+ ['l',['赤字の3行は、「区分」の話です。所得区分と同じで、所得によって区分が変わります。','上の項目に違いがあるときは、チェックを付けたまま反映します。（例外があるかは、確認待ち）','別保険登録（{{F1}}）か、保険訂正（{{F3}}）か。別保険にする必要があるか、保険訂正で済むかは、状況しだいです。使い分けの決まりは、確認待ちです。']],
+ ['n','d','**確認待ち**\n前月と今月で区分が変わったときの返戻。（[[sk2|区分が変わったときの返戻]]へ）'],
+ ['links',[['sk2','区分が変わったときの返戻（確認待ち）'],['de3','QRコードがある｜新患さん'],['de4','QRコードがない｜新患さん'],['dn1','1　保険を選ぶ画面（保険を複数持つ人）']]]]);
+P('sk2',11,'区分が変わったときの返戻（確認待ち）','前月と今月で区分が変わったとき','draft',[
+ ['goal','前月と今月で、「区分」が変わっているとき、返戻になる可能性がある、と聞いています。くわしいことは、まだ分かっていません。'],
+ ['n','d','**確認待ち**\nくわしいことは、まだ分かっていません。どの時点で変更を反映するのかも、不明です。'],
+ ['n','i','資格確認の画面の赤字3行も、「区分」の話です。（[[sk1|資格確認の画面（差異確認）]]）'],
+ Q(['疑問1：前月と今月で区分が変わると、どんなときに返戻になるのか。','疑問2：どの時点で、変更をレセコンに反映するのか。','疑問3：資格確認の画面で、赤字3行のチェックをふだん外していて、問題はないのか。','疑問4：返戻になったとき、どう直すのか。']),
+ ['links',[['sk1','資格確認の画面（差異確認）'],['n4','返戻・再請求・月遅れ処理']]]]);
+
+P('kb1',11,'18歳をこえた人の公費（公費21と仮定）','「一般の公費21（自立支援）」と仮定した話。基本だけ','draft',[
+ ['goal','18歳年度末をこえた人の公費の入れ方です。公費は細かいので、基本の部分だけを、先に置いています。'],
+ ['n','d','**仮置きです。**「一般の公費21（自立支援）」と仮定した話です。本当の公費の種類は、確認待ちです。'],
+ ['n','w','18歳をこえた人には、こども福祉の「**0円・レセプトごと**」の設定は、使いません。（[[k4|こども福祉（0円）の入力]]は、児童福祉だけ）'],
+ ['fl',['「患者情報メンテナンス」の**「基本」タブ**を開く。','公費の欄（第一公費など）に、**負担者番号**と**受給者番号**を入れる。\n入れる場所は、ほかの公費と同じです。',['img',['kb1_a'],'「基本」タブ。赤い枠は、第一公費の行（負担者番号・受給者番号・公費種別・上限）。※この写真は、乳幼児等の公費の例です。公費21の画面では、ありません。（名前・番号は、ぼかしてあります）'],'同じ行の横にある**「上限」**に、受給者証に書いてある**月の上限額**を、そのとおりに入れる。','**上限管理票**の薬局の欄は、**事務が書く**。']],
+ ['n','d','**写真待ち**\n公費21（自立支援）で「上限」を使って入力したあとの画面。（上の写真は、乳幼児等の公費の例です）'],
+ ['h','理由・例外'],
+ ['n','i','**松本市の特例：**国保で、自立支援のときは、窓口の支払いが**自動で0円**になる設定が、レセコンに組み込まれています。'],
+ Q(['疑問1：本当の公費の種類は何か。（「公費21」と仮定した話）','疑問2：国保で自立支援のときは窓口が自動で0円。社保（国保以外）のときは、どうなるか。']),
+ ['links',[['k5','公費の上限（こども福祉以外）'],['k6','上限の入れ方（病院の支払い額）'],['k4','福祉医療｜こども福祉（0円）の入力'],['k3','見本｜福祉医療費受給者証と松本市の制度'],['k0','公費の入力']]]]);
+
+P('e12',11,'別保険登録','聞き取りにもとづく（一部は画像待ち・聞き取り中）','draft',[
+ ['goal','今ある保険を残したまま、別の保険を追加で登録する操作です。'],
+ ['n','y','わからない点は、確認待ちにしています。'],
+ ['s','F7「別保険登録」をクリックする','薬歴選択の画面の、F7ボタンです。'],
+ ['extraimg','薬歴選択の画面です。赤い枠が、F7「別保険登録」',['merfin_yakureki']],
+ ['s','ウィンドウの左上が「別保険登録」になっているのを確認する','そのあとで、別保険を登録していきます。'],
+ ['extraimg','赤い枠が、左上の「別保険登録」です',['merfin_betsu_hoken']],
+ ['s','資格確認書や受給者証を見ながら登録する','見ながら、保険の内容を入れます。'],
+ ['n','w','「保険訂正」と間違えないようにします。くわしくは、下の「保険訂正のときの注意」を見てください。'],
+ ['h','ほかの場面でも出てきます'],
+ ['n','i','別保険登録や保険の変更は、薬歴選択の画面のほかにも、いろいろな場面で出てきます。'],
+ ['s','紙の処方箋のQRコードを読み込んだとき','同じ患者さんなのに、該当する保険がないと、「別保険登録」の画面が自動で出ます。'],
+ ['n','d','【画像待ち】この画面の写真を、あとで入れます。'],
+ ['s','入力の途中で、保険を切りかえるとき','患者訂正［F5］→「保険変更」を選びます。保険を複数持っている患者さんだけ使えます。'],
+ ['n','d','【画像待ち】この画面の写真を、あとで入れます。'],
+ ['s','「Do」や「訂正」で、別の保険のときの薬歴を選んだとき','「保険変更」の確認が出ます。'],
+ ['n','d','【画像待ち】この画面の写真を、あとで入れます。'],
+ ['h','保険訂正のときの注意'],
+ ['n','w','保険訂正は、気をつけて使います。公費を追加するだけなら、今ある保険番号を消さなくてもかまいません。国保や社保の患者さんが、急に自費・自賠になったときは、保険訂正ではなく、**別保険登録で枠を増やします。**保険訂正で直すと、全部のレセプトに反映されてしまいます。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：保険変更で公費が変わったとき、明細入力の「公費適用区分」を、どう直すのか。']],
+ ['links',[['o2','自賠責の入力'],['o3','自費の入力'],['e2','患者さんの呼び出し・新規登録'],['e19','資格確認の差異を反映する']]]]);
+P('e13',11,'監査表示（注意が出たとき）','聞き取りにもとづく','draft',[
+ ['goal','処方を入れてF12で確定したあと、注意があるときだけ出る画面です。なければ出ません。'],
+ ['n','y','事務さんに聞いて確定する予定です。'],
+ ['s','処方を入力して、F12で確定する','注意があれば、そのあと「監査表示」の画面が出ます。'],
+ ['extraimg','監査表示の画面です。赤い枠が、✕と「確認」ボタンです',['merfin_jun1']],
+ ['s','出た内容を見る','この例は、用法の欄に✕が出ています。処方の書き方と、添付文書の用法が違っていた例です。'],
+ ['s','他科重複と禁忌だけ、その場で薬剤師に確認してもらう','ほかの注意（用法など）は、事務で進めてよいです。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問：「確認」ボタンは、いつ押すのか。']],
+ ['links',[['e14','処方せん枚数'],['e15','後発品を調剤しない理由'],['e16','指導料の選択']]]]);
+P('e14',11,'処方せん枚数（受付番号自動採番）','聞き取りにもとづく','draft',[
+ ['goal','処方せんの枚数を入れる小さな画面です。'],
+ ['n','i','処方せん枚数（「受付番号自動採番」の小窓）は、基本「1」のままです。'],
+ ['n','i','例外：同じ病院で、診療科が2つあるときは、自動で「2」になります。事務が直す必要はありません。→ [[ps3|同じ病院で、診療科が複数あるとき]]'],
+ ['n','i','受付番号は、自動でつきます。自分で入れなくて大丈夫です。'],
+ ['extraimg','「処方せん枚数」の画面です。赤い枠が、枚数を入れるところです',['merfin_jun2']],
+ ['s','枚数が「1枚」になっているのを確認して、確定する','画面の下に「確定［F12］」があります。'],
+ ['links',[['e31','同じ病院から、処方箋が複数あるとき'],['e13','監査表示'],['e15','後発品を調剤しない理由']]]]);
+P('e15',11,'後発品を調剤しない理由','聞き取りにもとづく','draft',[
+ ['goal','後発品（ジェネリック）を選ばなかったときに、理由を選ぶ画面です。'],
+ ['n','y','出てくるときの細かい条件は、まだ確認できていません。'],
+ ['h','出てくるとき'],
+ ['l',['一般名処方で、後発品を選ばなかったとき','カタカナで薬を検索して入力したら、先発品だったとき','ジェネリックがない薬だったとき']],
+ ['s','理由を選ぶ','選ぶのは、その時々の状況しだいです。'],
+ ['n','i','「その他」は、基本、選びません。「後発品後続品なし」は、基本「保険薬局の備蓄」で済ませているので、あまり使いません。（まれに使うことがあるかもしれない）'],
+ ['extraimg','理由の選択画面です。赤い枠が、4つの選択肢です（患者の意向／保険薬局の備蓄／後発品後続品なし／その他）',['merfin_jun3']],
+ ['s','「確定［F12］」を押す','あとの画面で、「後発品後続品未調剤理由：患者の意向」のような行が、処方内容に入っています。（この例は「患者の意向」）'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：4つの選択肢の使い分けの決まり。','疑問2：入った行（8.0004）が、レセプトにどう出るか。']],
+ ['links',[['e10','処方箋への書きこみ（ジェネリック・先発・メーカー）'],['e16','指導料の選択']]]]);
+P('e16',11,'指導料の選択（服薬管理指導料）','聞き取りにもとづく','draft',[
+ ['goal','服薬管理指導料の種類を選ぶ画面です。事務が選びます。'],
+ ['n','i','選ぶのは**事務**です。前回の来局は、画面の**右側（過去処方情報）**を見ます。手帳がなければ「手帳なし」、あれば「手帳あり」。3ヶ月以内なら「3月内」、そうでなければ「3月外」。基本は、「3ヶ月以内に来局あり、手帳あり」のとおりに選びます。'],
+ ['extraimg','指導料の画面です。赤い枠が、選ぶところと「前回調剤日」です',['merfin_jun4']],
+ ['s','「前回調剤日」を見る','画面の右側に出ています。'],
+ ['s','前回から3か月以内かどうかを確認する','3か月以内か、3か月より前かで、選ぶものが変わります。'],
+ ['s','処方箋に合わせて選ぶ','画面の右側（過去処方情報）を見て、手帳の有無（「手帳なし／手帳あり」）と、3ヶ月以内か（「3月内／3月外」）で選びます。'],
+ ['s','「確定［F12］」を押す','確定のあと、次の画面へ進みます。'],
+ ['n','i','「当月未算定」と出ても、基本は無視します。チェックしません。くわしくは「入院・退院時の処方箋の注意」を見てください。'],
+ ['n','i','「服薬管理指導料」のチェックは、いつも付いたままで大丈夫です。'],
+ ['links',[['e31','同じ病院から、処方箋が複数あるとき'],['e32','在宅・居宅訪問指導の入力のしかた'],['e33','入院・退院時の処方箋の注意（保留）'],['e14','処方せん枚数'],['e15','後発品を調剤しない理由'],['e13','監査表示']]]]);
+P('e17',11,'選定療養費（先発品を選んだとき）','聞き取りにもとづく','draft',[
+ ['goal','後発品がある先発品を入れたとき、「選定療養費」が出るかどうかを、画面で確認して間違えないようにするページです。'],
+ ['n','y','わからない項目は、確認待ちにしています。'],
+ ['h','長期収載品（ちょうきしゅうさいひん）とは？'],
+ ['n','i','同じ成分のジェネリック（後発品）がある、先発品のことです。'],
+ ['n','y','2024年10月から、患者さんが希望して長期収載品を選ぶと、いつもの自己負担（1〜3割）とは別に、「特別の料金（選定療養費）」がかかるようになりました。'],
+ ['l',['特別の料金は、先発品とジェネリックの値段の差の「2分の1」です。（2026年6月から。それまでは4分の1でした）','例：先発品が1錠100円、ジェネリックが1錠60円なら、差の40円の半分の20円が、特別の料金です。','ジェネリックが何種類かあるときは、いちばん高いジェネリックとの差で計算します。','特別の料金には、消費税がかかります。']],
+ ['h','特別の料金がかからないとき'],
+ ['l',['医師が、医療上の必要があると判断したとき','薬局に、ジェネリックの在庫がないとき（流通の問題など）']],
+ ['n','y','画面の「医必」「在無」の選びかたと、関係していると思われます。（未確認）'],
+ ['n','i','2026年6月から、計算が「4分の1」から「2分の1」に変わりました。いまのメルフィンの画面は、新しい計算になっています。'],
+ ['h','画面での見かた'],
+ ['n','w','間違えやすいところです。最後の画面の「選定療養」の金額を、必ず気にして見ます。'],
+ ['s','後発品がある先発品を入力する','入力すると、「長」の列に ● がつきます。'],
+ ['extraimg','赤い枠が、●と「理由」の欄です。理由が空欄のままだと、選定療養費が出ます',['merfin_sen1']],
+ ['h','選定療養費が出る・出ない'],
+ ['l',['「理由」が空欄 → 選定療養費が出る','「変」を「患希」にする → 選定療養費が出る','「理由」を「在無」にする → 薬局の事情になり、選定療養費は出ない（0円）']],
+ ['s','「理由」を選ぶ場合','「理由」の欄のドロップダウンから選びます。'],
+ ['extraimg','「理由」のドロップダウンです（医必／薬必／在無）',['merfin_sen2']],
+ ['l',['医必：医師が必須としたもの。処方箋の左の「後発品変更不可」にチェックがついています','薬必：使わない（無視してよい）','在無：薬局の事情。選ぶと選定療養費は出ません']],
+ ['extraimg','「在無」を選んだところです',['merfin_sen3']],
+ ['s','患者さんが先発品を希望したとき','「理由」は空欄のまま、「変」を「患希」にします。'],
+ ['extraimg','「変」のドロップダウンです（後不・剤不・規不・患希）',['merfin_sen4']],
+ ['extraimg','「変」を「患希」にしたところです',['merfin_sen5']],
+ ['s','最後の画面で、「選定療養」の金額を見る','金額は自動で計算されるので、計算は気にしなくて大丈夫です。0円か、金額が出ているかを見ます。'],
+ ['extraimg','「在無」にしたとき：選定療養は0円です。赤い枠が選定療養と合計請求額です',['merfin_sen6']],
+ ['extraimg','「患希」にしたとき：選定療養が308円になっています',['merfin_sen7']],
+ ['n','i','見たあと、特別にすることはありません。間違えやすいところなので、気にして見ておく、ということです。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：「変」の「後不」「剤不」「規不」の意味と、使い分け。（確認待ち）','疑問2：「在無」を選んでよい場面の、くわしい決まり。']],
+ ['links',[['e15','後発品を調剤しない理由'],['e16','指導料の選択'],['e10','処方箋への書きこみ（ジェネリック・先発・メーカー）']]]]);
+P('e18',11,'資格確認（オンライン資格確認のしかた）','聞き取りにもとづく','draft',[
+ ['goal','患者さんの資格を、オンラインで確認する操作です。事務も薬剤師も、どちらもやります。'],
+ ['n','y','わからない点は、疑問として残しています。'],
+ ['n','i','やるタイミング（処方入力の前か、あとか）は、状況によって変わります。'],
+ ['s','患者さんを検索する','名前や生年月日で検索します。'],
+ ['s','患者さんを選択する','選ぶと、最初の画面（薬歴選択）が出ます。'],
+ ['s','「資格確認」ボタンをクリックする','最初の画面（薬歴選択）の、左上の患者情報のところにあります。'],
+ ['extraimg','最初の画面（薬歴選択）です。赤い枠が「資格確認」ボタンです',['merfin_sk0']],
+ ['s','小さなウィンドウが出たら「はい」で進む','何種類か出ますが、「はい」を押して進みます。'],
+ ['extraimg','① 当月すでに資格確認をしているとき：「はい」',['merfin_sk2']],
+ ['extraimg','② 時間をあけて再度確認するか聞かれたとき：「はい」',['merfin_sk3']],
+ ['extraimg','③ 限度額適用認定証の情報の開示に同意するか聞かれたとき：「はい」',['merfin_sk4']],
+ ['extraimg','④ 資格確認の要求を送信したとき：「OK」',['merfin_sk5']],
+ ['s','資格確認に成功すると、「差異確認画面」が出る','メルフィンの登録情報と、オンライン資格確認の情報を比べて、違うところを教えてくれます。つづきは、次のページです。'],
+ ['links',[['e19','資格確認の差異を反映する']]],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：「時間をあけて再度確認してください」と出たとき、どのくらい待ってやり直すのか。それでもだめなときは、どうするのか。','疑問2：「限度額適用認定証関連情報の開示に同意されていますか？」は、必ず「はい」でいいのか。患者さんに聞く場面はあるのか。']]]);
+P('e19',11,'資格確認の差異を反映する','聞き取りにもとづく','draft',[
+ ['goal','資格確認で見つかった「メルフィンにない情報」を、メルフィンに入れる操作です。'],
+ ['n','y','チェックの入れ方などは、事務さんに確認して確定する予定です。'],
+ ['n','i','差異がないときは、文字が赤くなりません。'],
+ ['extraimg','差異確認画面です。左がメルフィン、右がオンライン資格確認の情報。違うところは赤い字です。赤い枠が、赤字の項目と「F3 保険訂正」です',['merfin_sk6']],
+ ['s','「F3 保険訂正」をクリックする','画面の上にあるボタンです。'],
+ ['s','入れたい項目に、チェックを入れる','メルフィンにない情報を、自動で入力できる画面になります。'],
+ ['extraimg','赤い枠が、チェックを入れる列と「F5 一括チェック」「F12 確定」です',['merfin_sk7']],
+ ['l',['「F5 一括チェック」を使ってもよい','一括チェックのあと、個別にチェックを外して訂正することもある','チェックがあっても、入れないパターンがある。区分や上限に関するところは、基本は入れないことが多い（事務さんに確認予定）']],
+ ['s','「F12 確定」を押して、小さなウィンドウで「はい」','「チェックした情報を、メルフィンの内容に反映します。よろしいですか？」と出ます。'],
+ ['extraimg','確認のウィンドウです。赤い枠が「はい」です',['merfin_sk8']],
+ ['s','患者情報メンテナンスで、変更したところを確認する','変更した箇所だけ、見れば大丈夫です。'],
+ ['extraimg','患者情報メンテナンスの画面です。赤い枠が、「保険2」のタブです',['merfin_sk9']],
+ ['extraimg','「保険2」のタブです。赤い枠が、高額療養費の現物給付の設定です',['merfin_sk10']],
+ ['s','確認できたら、「確定（F12）」を押す','ここで確定するまでは、メルフィンに反映されません。'],
+ ['n','w','確定するまで反映されません。確認だけして閉じると、反映されないまま終わります。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：差異画面の「F1 別保険登録」は、どんなときに使うのか。（別保険登録のページとつなげてあります）','疑問2：チェックを入れない項目の、くわしい決まり。（区分や上限に関するところは、基本は入れないことが多い。確認待ち）','疑問3：氏名や住所など、メルフィンとオンライン資格確認で違っていたとき、どちらが正しいものとして進めるのか。']],
+ ['links',[['e12','別保険登録'],['e18','資格確認（オンライン資格確認のしかた）']]]]);
+P('e20',11,'合成薬品指示（レセコン入力）','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','別々に入力した「同じ薬」を、レセプト上で1つにまとめるときの入力です。'],
+ ['n','y','これは、メルフィンの説明書（2008〜2011年版）の内容をもとにした下書きです。いまの画面と合っているか、あおい薬局で実際に使っているかは、確認待ちです。'],
+ ['h','どんなときに使うか（説明書の例）'],
+ ['l',['例1：「内服 分3 毎食後」と「内服 分1 寝る前」を入れた → 「内服 分4 毎食後・寝る前」の1つにまとまる','例2：アイスデン錠を、同じ用法・同じ日数で「1錠」と「2錠」に分けて入れた → 「3錠」の1つにまとまる']],
+ ['n','i','調剤録（明細つき）でも、同じ薬は合成されて印字されます。'],
+ ['h','入力のしかた（説明書より）'],
+ ['s','合成したい薬を、別々の剤として入力する','まとめたい剤ごとに、入力します。'],
+ ['s','合成したい剤ごとに、「同一薬品合成用指導コード」を入れる','薬の行のあとに、指導コードを入力します。コードの番号は、あおい薬局の設定を見ないとわかりません。（確認待ち）'],
+ ['s','確定して、まとまっているか確認する','レセプトイメージで、1つの剤にまとまっていればOKです。'],
+ ['h','合成できる条件（説明書より）'],
+ ['l',['調剤数・薬品コード・公費適用区分が、同じであること（規格量が違っていてもよい）','用法の「送信用用法」が、同じであること（「なし」どうしは対象外）','合成したあとの用法（例：朝昼夜）も、登録してあること']],
+ ['n','w','同じ剤の中に、合成できない薬がまじっていると、合成されません。'],
+ ['n','w','「漸減療法コード」「分割調剤コード」と、同時には入れられません。'],
+ ['h','事前の設定（説明書より）'],
+ ['n','i','「同一薬品合成用指導コード」は、あらかじめ「指導メンテ」と「システム情報メンテ」に登録しておくものです。薬局の設定なので、普段の入力では触りません。（あおい薬局で登録済みかは確認待ち）'],
+ ['n','d','【画像待ち】入力の画面と、合成されたレセプトイメージの写真を、あとで入れます。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：あおい薬局で、この「合成」を実際に使っているか。使うのはどんな処方のときか。','疑問2：合成用の指導コードは、登録されているか。入れるときの名前とコードは何か。','疑問3：合成したあとの用法が登録されていないとき、どうするのか。','疑問4：合成されたかどうかは、どの画面で確認するのか。']],
+ ['links',[['e5','例外入力・特殊な処方']]]]);
+P('e21',11,'注射のレセコン入力','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','注射を、レセコンに入力するときの、数字の入れ方です。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまの画面・あおい薬局のやり方と合っているかは、確認待ちです。'],
+ ['do','入れ方（説明書より）',['分量：処方の「全量」を入れる','数：「1」が自動で出る。変えられない','注射と材料は、同じ剤に入れてよい。用法は、注射の用法でも入れられる']],
+ ['n','i','外用や内滴も、同じです。分量は全量、数は「1」です。屯服だけは違って、分量は「1回量」、数は「服用回数」を入れます。'],
+ ['n','d','【画像待ち】入力画面の写真を、あとで入れます。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：注射の用法コードは、あおい薬局では何を使っているか。','疑問2：保冷が必要な注射の、受付での確認。','疑問3：事務さんが、注射でよく間違えるところ。']],
+ ['links',[['e5','例外・特殊な処方'],['e28','軟膏、水剤のレセコン入力']]]]);
+P('e22',11,'メトトレキサートのレセコン入力','枠だけ作成（中身はこれから）','draft',[
+ ['goal','メトトレキサートを、レセコンに入力する方法のページです。'],
+ ['n','y','枠だけ作ってあります。手順は、まだ入っていません。聞き取って作ります。'],
+ ['h','これから聞くこと'],
+ ['q',['入力の手順','画面の写真','間違えやすいところ','わからないこと（事務さんに確認）']]]);
+P('e23',11,'QRコード読み込みの注意（未登録の薬）','聞き取りにもとづく','draft',[
+ ['goal','QRコードを読み込んだ直後に、「？ミトウロク」と出る薬があるときの注意です。'],
+ ['n','y','わからない点は、疑問として残しています。'],
+ ['s','QRコードを読み込んだ直後の画面を見る','処方の内容が入力された画面が出ます。'],
+ ['extraimg','読み込み直後の画面です。赤い枠が、「？ミトウロク」の行です',['merfin_qr1']],
+ ['n','w','薬局のレセコンと、クリニック・病院のレセコンで、薬のコードが合わないときに、「？ミトウロク（未登録）」と出ます。この状態で実行しても、薬剤選択の画面には進みません。'],
+ ['s','「？ミトウロク」の行を見つけたら、入れ直す','「一般名処方の入力」のページの手順で、その薬だけ入れ直します。'],
+ ['links',[['e24','一般名処方の入力（未登録の薬を入れ直す）']]],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：「？ミトウロク」が出る原因のくわしい説明。','疑問2：一般名処方ではなく、商品名の処方で未登録になったときは、どうするのか。']]]);
+P('e24',11,'一般名処方の入力（未登録の薬を入れ直す）','聞き取りにもとづく','draft',[
+ ['goal','「？ミトウロク」になった薬を消して、薬局で採用している薬で入れ直す方法です。一般名処方のときの入力です。'],
+ ['n','y','わからない点は、疑問として残しています。'],
+ ['s','「？ミトウロク」の行にカーソルを持っていく','直すのは、その薬だけです。'],
+ ['extraimg','赤い枠が、「？ミトウロク」の行です',['merfin_qr2']],
+ ['s','Ctrl ＋ Delete で、その薬の処方を削除する','該当の薬だけが消えます。ほかの薬は消えません。'],
+ ['s','追加したい行の下に、カーソルを持っていく','消した薬のあとに入れたい場所です。'],
+ ['s','Insert キーで、行を追加する','新しい行ができます。'],
+ ['s','「/」と、薬の名前の最初の文字を打って、検索画面を出す','例：ニフェジピンなら、「/ニフ」と打ちます。'],
+ ['s','薬局で採用している薬を選んで、入力する','検索画面に出た薬のうち、薬局で採用しているものを選びます。（この例なら、薬局で採用しているニフェジピン）'],
+ ['n','i','キーの操作をまとめると：Ctrl＋Delete（その薬を削除）→ Insert（行を追加）→「/ニフ」など（検索画面）→ 採用している薬を選ぶ、です。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：検索画面で、規格や剤形が複数あるとき、どれを選ぶのか。','疑問2：薬局で採用している薬が、検索画面に出ないとき、どうするのか。','疑問3：入れ直したあとに、ほかに確認することはあるか。']],
+ ['links',[['e23','QRコード読み込みの注意（未登録の薬）']]]]);
+P('e25',11,'一包化','パーツ（枠だけ）・確認待ちが多い','draft',[
+ ['goal','一包化（いっぽうか）のときの入れ方です。いまは**枠だけ**です。確定したことだけ、先に書いています。'],
+ ['n','i','一包化は、**薬のコードの後ろ**に、制御コード（**8.4004**）を入れます。'],
+ ['n','i','「一包化算定解除」や「1ドーズ指定／解除」も、**1つのレセプトに、何個もコードを入れる**ことがあります。'],
+ ['n','d','**確認待ち**\n一包化には、**複数のパターン**があります。**わからないもの**もあります。\n・パターンの一覧\n・コードの一覧（いつ、どのコードを入れるか）\nどちらも、まだ書けていません。'],
+ ['n','d','**写真待ち**\n入力画面の写真は、まだありません。'],
+ ['sh','説明書では、こう書いてある（あおい薬局のやり方かは確認待ち）'],
+ ['n','d','メルフィンの説明書（2008〜2011年版）の内容です。確認待ちです。\n・8.4004：一包化算定\n・8.4103：一包化薬解除（一包化にしないとき）\n・制御コードは、用法より前に入れる（浸煎薬・湯薬の例の説明より）。一包化の8.4004にも当てはまるかは、確認待ち。\n・調剤日数がちがう剤を、まとめて一包化したときは、薬袋が別々に出ることがある。説明書の例では、同じ薬が2枚の薬袋に分かれていた。\n・「一包化は、2010年3月までは調剤料、4月からは加算料として算定する」とある。いまの算定は、確認待ち。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：一包化のパターンは、何種類あるか。それぞれ、どのコードを入れるか。','疑問2：一包化の指示は、誰が・いつ決めるのか。','疑問3：薬袋が別々に出たときの扱い。','疑問4：「一包化算定解除」「1ドーズ指定／解除」を、どんなときに入れるか。']],
+ ['links',[['e5','例外・特殊な処方'],['e29','散剤のレセコン入力'],['n9','漸減・隔日']]]]);
+P('e26',11,'用法のレセコン入力','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','用法（朝食後・分3など）を、レセコンに入れる方法です。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。確認待ちです。'],
+ ['do','入れ方（説明書より）',['用法コードは、ピリオド「.」から始まる','例：「.3」と入れて Enter を押すと、「分3」の用法の候補が出る','内服以外（注射・内滴など）の用法コードは、「.9」から始まるものがある']],
+ ['n','i','内服の入力のじゅんばんは、「薬品コード → 分量 → 用法コード → 調剤日数」です。Enter で次の欄に進みます。'],
+ ['n','i','同じ用法・同じ日数の薬は、システムが自動でまとめてくれます。処方箋のとおりの順番に入力して大丈夫です。'],
+ ['h','マスタにない用法のとき'],
+ ['n','i','用法が登録されていないときは、「マスタ登録」の画面が出ます。用法メンテで、用法を登録します。'],
+ ['n','d','用法を新しく登録するのは、事務の仕事です。登録のしかたは、別ページ「薬品・用法の新規登録」に入れます。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：あおい薬局でよく使う用法コードの一覧。','疑問2：QR読み込みのとき、用法が合わなかったら、どうするか。']],
+ ['links',[['n7','薬品・用法の新規登録'],['e5','例外・特殊な処方']]]]);
+P('e27',11,'粉砕のレセコン入力','説明書の内容にもとづく下書き（確認待ち）','prep',[]);
+P('e28',11,'軟膏、水剤のレセコン入力','説明書の内容にもとづく下書き（確認待ち）','prep',[]);
+P('e29',11,'散剤のレセコン入力','説明書の内容にもとづく下書き（確認待ち）','prep',[]);
+P('n1',11,'入力した処方の訂正・削除','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','入力した処方を直すとき、消すときのページです。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまの画面と合っているかは、確認待ちです。'],
+ ['h','「処理区分」の選びかた'],
+ ['n','i','患者さんを選んで、薬歴があるときに、次の5つから選びます。薬歴がない患者さんは、「新規」だけです。'],
+ ['l',['DO：以前と同じ処方のとき（新しい処方として登録される）','新規：まったく新しい処方のとき','訂正：以前の処方の内容を直すとき（新しい処方は登録されない）','削除：以前の処方を消すとき','検索：以前の処方に、コメントを入れたいとき']],
+ ['h','訂正するとき'],
+ ['s','「訂正」を選ぶ','患者さんを選んだあとです。'],
+ ['s','直したい処方の行を選んで、Enter を押す','↑↓で、1行ずつ動きます。Page Up / Page Down で、1処方ずつ動きます。'],
+ ['s','内容を直して、F12 で確定する',''],
+ ['h','削除するとき'],
+ ['s','「削除」を選ぶ','患者さんを選んだあとです。'],
+ ['s','消す処方の行を選んで、Enter を押す',''],
+ ['s','消す処方であることを確認して、F12 で確定する',''],
+ ['n','w','「DO」と「訂正」を間違えないようにします。「訂正」は、以前の処方そのものを直します。'],
+ ['n','w','月の途中で患者情報（保険など）を変えたときは、その月の処方を必ず訂正します。直さないと、レセプトが正しく作られず、返戻になることがあります。（説明書より）'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：どんなときに「訂正」を使い、どんなときに「削除」を使うか。','疑問2：会計を済ませたあとに訂正するときの決まり（領収書の出し直しなど）。','疑問3：画面の写真。（画像待ち）']],
+ ['links',[['e30','Do処方のレセコン入力'],['n3','患者情報の訂正・削除・別保険'],['n4','返戻・再請求・月遅れ処理']]]]);
+P('n2',11,'医療機関・保険医（先生）の新規登録','パーツ（下書き）・確認待ちあり','draft',[
+ ['goal','新しい病院・クリニックや、新しい先生（保険医）を、レセコンに登録する方法です。'],
+ ['n','i','登録は、**事務がやります。**'],
+ ['n','i','**順番**：医療機関がないと、医師（保険医）は登録できません。**まず医療機関**を登録します。医療機関があれば、**医師を、読み仮名で**登録します。'],
+ ['sh','画面を開く'],
+ ['n','i','登録の画面は、**「医療機関情報メンテナンス」**です。入り口は、**医療機関リストの画面から {{F5}}「メンテ起動」**。**よく使うのは、これだけ**です。ほかの画面（入力画面以外）からも入れますが、**ほぼ使いません。**'],
+ ['n','i','画面の左上で「登録／訂正／削除」を選びます。その横で、「保険医情報」か「医療機関情報」を選びます。（写真）'],
+ ['sh','1　医療機関を登録する'],
+ ['n','i','医療機関情報に入れる所：ヨミガナ／名称／略称／医療分類（病院・診療所・歯科）／都道府県コード（長野は20）／点数表コード（医科は1）／医療機関コード（7桁）。入れたら {{F12}} で確定。'],
+ ['n','i','**リストのコードは、自動では付きません。**事務が、**自分で探して、決めます。**'],
+ ['l',['コードは、**カタカナ2文字（読み仮名）＋数字2桁**。','数字は、**01から順に**、空いている番号を探す。（「00」があるかは、確認待ち）','探して「登録がない」と出たら、**そのコードを、新しく作る**。']],
+ ['sh','2　保険医（先生）を登録する'],
+ ['fl',['**医療機関コード**を入れる。（例：谷川整形外科は「1」）','**保険医コード**、**ヨミガナ**、**氏名**、**氏名（QR用）**を入れる。','{{F12}} 確定。']],
+ ['n','i','保険医コードも、**カタカナ2文字＋数字2桁**。**01から順に、空きを探します。**'],
+ ['n','i','すでにあるコードを入れると、「入力されたコードはすでに登録されています」と出ます。そのときは、次の番号にします。（写真では、「ﾀﾆ01」がだめで、「ﾀﾆ03」にしていました）'],
+ ['n','i','「省略時診療科」は、**特に決まりはありません。**'],
+ ['n','i','写真の「谷川 だ〜ん」は、テスト用の名前です。'],
+ ['n','d','**確認待ち（元の説明書の内容）**\n説明書では、メニューは F4（メンテ）→「メンテ1」→「3医療機関メンテ」。診療科は、F10 で画面を切りかえて登録する。処方入力の途中でも、「窓口メンテ」から登録できる。\nあおい薬局の画面と同じかは、確認待ちです。'],
+ ['sh','写真で見る流れ'],
+ ['fl',["医療機関リストの画面。", ["img", ["n2_01"], "赤い枠は {{F5}} メンテ起動。"], "「医療機関情報メンテナンス」の画面。", ["img", ["n2_02"], "左上で、「登録／訂正／削除」を選びます。赤い枠は、その選ぶ所と、「保険医情報／医療機関情報」の選ぶ所です。"], "「医療機関情報」を選ぶ。", ["img", ["n2_03"], "赤い枠は、「登録」と「医療機関情報」です。"], "医療機関の情報を入れる。", ["img", ["n2_04"], "赤い枠は、医療機関コード、ヨミガナ・名称・略称、下の医療機関コード、{{F12}} 確定です。"], "「保険医情報」を選ぶ。", ["img", ["n2_05"], "赤い枠は、「登録」と「保険医情報」です。"], "保険医コードを入れる。", ["img", ["n2_06"], "すでにあるコード「ﾀﾆ01」を入れると、「入力されたコードはすでに登録されています」と出ます。赤い枠は、コードと、エラーの窓です。"], "コードを「ﾀﾆ03」にして、先へ進む。", ["img", ["n2_07"], "省略時診療科の一覧が出ています。赤い枠は、保険医コードと、省略時診療科の欄です。"], "入れ終わったところ。", ["img", ["n2_08"], "赤い枠は、保険医コード、ヨミガナ・氏名・氏名（QR用）、省略時診療科、{{F12}} 確定です。（「谷川 だ〜ん」は、テスト用の名前です）"]]],
+ ['links',[['ps1','紙の処方箋｜既存の患者さんの「新規」入力'],['e2','患者さんの呼び出し・新規登録'],['n7','薬品・用法の新規登録']]]]);
+P('n3',11,'患者情報の訂正・削除・別保険','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','登録してある患者さんの情報を、直す・消す・別の保険を足す、ときのページです。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまの画面と合っているかは、確認待ちです。'],
+ ['s','患者情報メンテを開く','F4（メンテ）→「メンテ2（患者・保険情報）」→「1患者情報メンテ」。'],
+ ['h','直すとき（訂正）'],
+ ['n','i','「処理区分」を「訂正」にして、直す患者さんを選びます。'],
+ ['n','w','月の途中で患者情報を変えたときは、その月の処方を必ず訂正します。直さないと、レセプトが正しく作られず、返戻になることがあります。'],
+ ['h','消すとき（削除）'],
+ ['n','w','一度消すと、患者情報は完全に消えて、もとに戻せません。よく確認してからやります。'],
+ ['l',['薬歴がない患者さん：「はい」を押すと消える','薬歴がある患者さん：入力されている薬歴をすべて消さないと、患者情報は消せない']],
+ ['h','別の保険を足すとき（別保険登録）'],
+ ['n','i','保険がちがう処方箋を持ってこられたときに使います。例：主保険が、国保から社保に変わったとき（説明書の例）。'],
+ ['n','i','別保険を登録した患者さんを、処方入力で選ぶと、「どの保険を使うか」の選択画面が出ます。処方箋の保険と見比べて、合う保険を選んで、F12 で確定します。'],
+ ['n','i','介護保険の情報を持っている患者さんのときは、「介護保険情報をコピーしますか」という確認が出ます。（説明書より）'],
+ ['n','i','「患者仮登録（F6）」は、あおい薬局では使いません。新しい患者さんは、**F5「患者登録」**で登録します。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：患者情報の訂正は、どんなときに、どこからやるか。','疑問2：患者さんを削除することはあるか。']],
+ ['links',[['e12','別保険登録'],['i2','保険・公費・氏名が変わったとき'],['n1','入力した処方の訂正・削除']]]]);
+P('n4',11,'返戻・再請求・月遅れ処理','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','前の月以前のレセプトが返ってきたとき、もう一度請求するためのページです。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまの画面と合っているか、あおい薬局で誰がやるかは、確認待ちです。'],
+ ['n','i','再請求がない月は、やらなくて大丈夫です。'],
+ ['s','該当の処方を、「処方せん入力」で訂正する','保険の誤りなど、返戻の原因を直します。'],
+ ['s','訂正した処方の、請求月を、今月に変える','「月初処理」の「レセプト請求年月変更」を使います。患者さんを呼び出して、再請求する年月に変えて、F12 を押します。返戻のときは、返戻のチェックも入れます。'],
+ ['s','「レセプト請求年月変更リスト」を印刷して、確認する','全員の変更が終わったあと、F8 で印刷画面を出して、変えた患者さんの一覧を見ます。'],
+ ['n','w','複数の保険を持っている患者さんは、保険ごとに処理します。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：返戻があったときの、あおい薬局の流れ（誰が受け取り、誰が直すか）。','疑問2：返戻の履歴の登録のしかた。','疑問3：いまのメニュー名。（説明書と名前が違うかもしれません）']],
+ ['links',[['d6','月次レセプト作成'],['n1','入力した処方の訂正・削除']]]]);
+P('n6',9,'メルフィンのヘルプの引きかた','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','操作で困ったとき、メルフィンの中の説明（オンラインヘルプ）を見る方法です。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまのメルフィンで使えるかは、確認待ちです。'],
+ ['s','「処方せん入力」の画面で、Alt ＋ F1 を押す','「処方せん入力」「投薬指導」「レセプト電算」の画面から、ヘルプが開けます。'],
+ ['n','i','開いた場所に合わせた説明が出ます。目次から探すことも、文字で探すこともできます。'],
+ ['n','w','「患者訂正メニュー」や「窓口メンテナンスメニュー」などを開いているときは、ヘルプは開きません。'],
+ ['n','d','【確認待ち】いまのメルフィンでも、Alt ＋ F1 で開くかを確認します。'],
+ ['links',[['xo1','入力・機器で止まったときの引き継ぎ']]]]);
+P('n7',11,'薬品・用法の新規登録','説明書の内容にもとづく下書き（確認待ち）','draft',[
+ ['goal','新しい薬や用法を、メルフィンに登録するときのページです。事務もやる仕事です。'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容にもとづく下書きです。いまの画面と合っているか、あおい薬局のやり方はどうかは、確認待ちです。'],
+ ['h','薬品の登録'],
+ ['n','i','変わるときは、「マザーマスタ」という、薬の大もとのリストから選んで登録します。必要な項目は、マザーマスタから自動で入ります。'],
+ ['s','「薬品情報メンテ」を開く','F4（メンテ）→「メンテ1（薬品・用法・医療機関情報）」→「1薬品情報メンテ」。「処理区分」は「登録」。'],
+ ['s','薬のヨミガナの頭2〜3文字を入れて、F6（マザー検索）を押す','Enter は押しません。'],
+ ['s','出てきた薬が合っていれば、Enter を押して、F12 で確定する',''],
+ ['n','i','処方を入力している途中でも、「窓口メンテ」から登録できます。画面は同じです。'],
+ ['h','用法の登録'],
+ ['s','「用法メンテ」を開く','F4（メンテ）→「メンテ1」→「2用法メンテ」。「処理区分」は「登録」。'],
+ ['s','用法コードを入れる','コードは必ずピリオド「.」で始めて、ピリオドを合わせて5文字以内。薬局の中で、桁数をそろえます。例：「.3」で分3。'],
+ ['n','w','説明書によると「.1」と「.11」は、違うコードです。入力するときに間違えやすいので、桁数をそろえます。'],
+ ['n','d','名前や詳細の入れ方、「送信用用法」の選び方は、ここでは書いていません。確認待ちです。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：薬品の登録は、どんなときに、どの方法（メンテか、窓口メンテか）でやるか。','疑問2：薬価改定のときの、マザーマスタを読み込む作業は、誰がやるか。','疑問3：登録したあと、確認することはあるか。','疑問4：画面の写真。（画像待ち）']],
+ ['links',[['e26','用法のレセコン入力'],['n2','新しい医療機関・医師・診療科の登録']]]]);
+P('n9',11,'漸減・隔日','パーツ（下書き）・説明書の内容は確認待ち','draft',[
+ ['goal','お薬の量を「だんだん減らす（漸減）」、または「1日おきに飲む（隔日）」処方の入れ方です。いまは**下書き**です。'],
+ ['n','i','漸減・隔日は、**日数を分けて、剤を分けて**入れます。'],
+ ['n','i','そのとき、**「剤別剤調剤料（非）算定」**のような制御コードを使っていました。'],
+ ['n','d','**確認待ち**\nコードの名前は、はっきりしていません。正しい名前とコード番号は、まだです。'],
+ ['n','d','**確認待ち**\nプレドニンのやり方（下の説明書の例）が、あおい薬局と同じかは、まだ確定していません。'],
+ ['n','d','**確認待ち：隔日（1日おき）**\nあおい薬局では、どう入れているか。まだ書けていません。'],
+ ['n','d','**写真待ち**\nあおい薬局のレセコンの、本当の入力画面。（プレドニンなどの実例を、ぼかして）\n説明書の画面の写真（付録-55〜57ページ、窓口処理編の印刷104〜105ページ）は、まだ入れていません。'],
+ ['sh','説明書では、こう書いてある（あおい薬局のやり方かは確認待ち）'],
+ ['p','メルフィンの説明書（2008〜2011年版）の、付録8「漸減療法及び隔日交互服用の自動算定方法」の例です。'],
+ ['n','d','**説明書の例（付録8）**\n処方：①オイグルコン1錠 1日3回 7日／②プレドニン5mg 3錠 1日3回 2日／③プレドニン5mg 1錠 1日2回 2日（②のあと③）\n入力：①はいつもどおり。②に「8.5004 剤別剤調剤料算定」と「セ0001 ◆◆漸減療法◆◆」。③に「8.5005 剤別剤調剤料非算定」と「セ0001」。\nポイント：漸減の用法は、「非算定」を入れていない剤の用法で判断される。画面の点数表示は目安で、漸減・非算定を考慮しない。'],
+ ['n','d','**説明書の別の方法：調剤料を手入力する**（窓口処理編 印刷105ページ）\n例：プレドニン錠5mgを、4日目までは1日3錠（分3 毎食後）、5日目以降は1日2錠（分2 朝昼食後）。\n1剤目の用法の「分量」欄に、調剤点数「39」を入れて Enter。2剤目には、「剤別剤調剤料非算定」の制御コードを入れる。\n注意（説明書）：レセプト電算で請求するときは、「調剤料手入力」は使わない。\nあおい薬局は電子レセプトを送っています。どちらの方法か、両方か、確認待ちです。'],
+ ['n','d','**説明書：画面の点数表示**\n明細入力画面の点数表示は、漸減療法・薬品別剤調剤料・非算定コードを考慮しない。表示は目安。'],
+ ['n','d','**確認待ち**\n隔日交互の例（ワーファリン錠1mg 2錠の日と3錠の日を交互に。①②の両方に専用コード、②に「(交互に服用)」と非算定）、レセプト摘要（F7）に飲む順番を書く、設定の確認（システム情報メンテ・指導メンテ・制御情報メンテ）、日計の集計。\n説明書の付録8には、隔日交互の入力例が見つかっていません。確認待ちです。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：あおい薬局は、「8.5004／8.5005とセ0001」の方法か、調剤点数を入れる方法か。','疑問2：「8.5004」を、1つ目の剤に、毎回入れているか。','疑問3：隔日（1日おき）は、どう入れているか。','疑問4：「セ0001 漸減療法」の指導コードを、入れているか。','疑問5：「漸増」（だんだん増やす）は、漸減と同じ入力でよいか。','疑問6：レセプト摘要に書く文章の決まりはあるか。','疑問7：漸減・隔日の入力は、事務が入れてよいか。薬剤師の確認はいつか。']],
+ ['links',[['e5','例外・特殊な処方'],['n1','処方の訂正・削除'],['e25','一包化']]]]);
+P('tk1',11,'電子処方箋を取り消したいとき','パーツ（下書き）・起きたことと、直し方','draft',[
+ ['goal','電子処方箋を取り消したいときの、**正しい順番**です。順番をまちがえると、取り消せなくなります。'],
+ ['n','w','**やってはいけないこと**\n「電子処方調剤情報登録」のあとに、**先に患者さんの枠を削除する**こと。\n先に、F10「取消」をします。'],
+ ['sh','正しい順番'],
+ ['fl',['「電子処方調剤情報登録」の画面で、**F10「取消」**。→ 電子処方調剤情報が「**未登録**」の状態に戻ります。','**処方削除**をします。','**F1「切替」**を押します。','**F6「電子処方箋取消」**を押します。']],
+ ['n','i','この順番は、聞き取りで確認しました。「本来なら」の手順です。'],
+ ['n','d','**写真待ち**\nF10「取消」の画面、F1「切替」のあとの画面、F6「電子処方箋取消」の画面。写真は、まだありません。'],
+ ['sh','もし、先に枠を消してしまったら（起きたこと）'],
+ ['n','i','起きたこと：新患の電子処方箋を入力して確定 → F2「窓口日次処理」→「電子処方調剤情報登録」をした → 数時間後、処方削除 → F4「メンテナンス」→「患者メンテ」で、患者さんの枠を削除した。'],
+ ['l',['F6「電子処方箋取消」をしようとすると、エラー「調剤情報が登録済みです。取消できません。」が出た。','枠を作り直して読み込もうとすると、「前の登録情報が残っている」とポップアップが出て、読み込めなかった。','枠を消したとき、電子処方調剤情報の登録済みの情報も一緒に消えた。「登録済み」の一覧から、その患者さんの名前がなくなり、「登録」→「未登録」に戻せなくなった。']],
+ ['sh','実際にやった直し方'],['n','d','実際にやった方法です。いつでも使えるかは、確認待ち。'],
+ ['fl',['同じ患者さんの枠を、**新しく作る**。','**紙の処方箋として**入力して、確定する。','**電子処方調剤情報登録**をし直す。','**F10「取消」**で、「未登録」の状態に持っていく。','**処方削除**をする。','電子処方箋の番号が使えるようになる。**QR読み込み → 処方入力 → 確定 → 電子処方調剤情報登録**で、元に戻る。']],
+ ['n','d','**まだ書けていない所**\n・どんなときに、取り消すのか。（きっかけ：仮登録から、マイナカードの資格確認で読み込めるかを、確かめたくなった）\n・取り消しは、事務がやってよいか。薬剤師への報告は、いるか。\n・この直し方は、いつでも使えるのか。\nどれも、確認が、まだです。'],
+ ['links',[['n1','入力した処方の訂正・削除'],['dn0','電子処方箋の入力手順']]]]);
+P('ps1',11,'紙の処方箋｜既存の患者さんの「新規」入力','パーツ（下書き）・確認待ちあり','draft',[
+ ['goal','紙の処方箋で、既存の患者さんの処方を入れるときの、はじめの流れです。写真は、テスト用の患者さん「あおい 太郎」です。'],
+ ['links',[['nyuryoku_a1.html','▶ この流れを動画（写真の紙芝居）で見る']]],
+ ['n','i','紙の処方箋でも、**薬も用法も、電子のときと同じ入れ方**です。QRがあるかないかで、はじめの流れがちがいます。→ [[x3|紙の処方箋｜既存の患者さん]]'],
+ ['sh','1　患者選択の最初の画面'],
+ ['n','i','新しい患者さんを登録するときは、**{{F5}}「患者登録」**を押します。**一番よく使います。**'],
+ ['n','i','写真A1-1では、最初の画面の {{F1}} は「機能切替」、{{F5}} は「患者登録」、{{F6}} は「患者仮登録」です。**「患者仮登録」は、あおい薬局では使いません。**'],
+ ['sh','2　保険を選ぶ画面'],
+ ['n','i','「保険を選ぶ画面」は、**保険をたくさん登録してある人にしか、出ません。**'],
+ ['n','i','**「自費」**は、**保険を使わないとき**に使います。'],
+ ['sh','3　医療機関を入れる'],
+ ['fl',['医療機関の欄を**空欄のまま {{Enter}}**。→ リストが出ます。','リストから、医療機関を選びます。','**読み仮名を、カタカナ2文字**（例：**ミサ**）入れると、絞れます。**これをよく使います。**']],
+ ['n','i','コード「**1**」は**特殊**で、**谷川整形外科だけ**です。ほかの医療機関は、読み仮名（カタカナ2文字）で探します。'],
+ ['n','d','**確認待ち（元の説明書の内容）**\n説明書では、患者を選んだあと「処理選択」が出る（DO／新規／訂正／削除／検索）。新患のときは「新規」だけ。「新規」を選ぶと、医療機関・保険医・診療科の入力画面が出る。\nあおい薬局の画面と同じかは、確認待ちです。'],
+ ['sh','写真で見る流れ（A1の18枚）'],
+ ['n','i','写真に写っている順番に並べました。患者さんは、テスト用の「あおい 太郎」です。赤い枠は、見てほしい所です。'],
+ ['fl',["最初の画面（患者選択）。", ["img", ["a1_01"], "赤い枠は {{F5}} 患者登録。{{F6}} 患者仮登録は、使いません。"], "名前を入れて、患者さんを探す。", ["img", ["a1_02"], "患者さんの行が出ています。赤い枠は「保」の欄で、「複」と出ています。"], "保険を選ぶ画面（保険をたくさん登録してある人だけ）。", ["img", ["a1_03"], "左が保険、右が「自費」です。赤い枠は、「自費」と {{F12}} 確定。（保険者番号は、ぼかしてあります）"], "薬歴選択の画面。", ["img", ["a1_04s"], "赤い枠は {{F1}} 新規。"], "医療機関・保険医・診療科の入力の小窓。", ["img", ["a1_05"], "赤い枠は、医療機関の欄です。まだ空欄です。"], "医療機関を、空欄のまま {{Enter}}。", ["img", ["a1_06"], "リストが出ます。赤い枠は、コード「1」の谷川整形外科です。"], "医療機関・保険医・診療科を入れる。", ["img", ["a1_07"], "赤い枠は、医療機関（1）・保険医（ﾀﾆ01）・診療科（11）です。"], "処方入力の画面に戻る。", ["img", ["a1_08"], "赤い枠は、医療機関（+1）・診療科（++11）・保険医（..ﾀﾆ01）の3行です。（保険者番号は、ぼかしてあります）"], "薬の欄に、「/ｴﾙﾃﾞ」のように入れる。", ["img", ["a1_09"], "入力欄だけを、大きくした写真です。"], "薬品検索の画面。", ["img", ["a1_10"], "赤い枠は、選んでいる行です。"], "薬を選ぶ。", ["img", ["a1_11"], "赤い枠は、いま入れた薬の行です。"], "次の行に「.1」と入れる。（用法）", ["img", ["a1_12"], "赤い枠は、「.1」と入れている行です。薬の分量は「1」になっています。"], "用法の一覧。", ["img", ["a1_13"], "「内服 分1 朝食後服用」などが並んでいます。赤い枠は、いちばん上の行です。"], "用法を選ぶ。", ["img", ["a1_14"], "赤い枠の行の「数」の欄に、35 と出ています。「数」は日数です。35なら、35日分です。"], "ほかの薬も、同じように入れる。", ["img", ["a1_15"], "薬を2つ入れたところです。赤い枠は、2つ目の薬です。"], "「処方せん枚数」の小窓。", ["img", ["a1_16"], "3つ目に湿布を入れたあとの画面です。小窓には「1」と出ています。（湿布の入れ方は → [[ps4|湿布の入れ方]]）"], "指導料の小窓。", ["img", ["a1_17v"], "赤い枠は、「前回調剤日」と「3月外」です。前回調剤日から3か月以上たっていたら、「3月外」を選びます。"], "調剤録の表示の画面。", ["img", ["a1_18s"], "赤い枠は、保険外・選定療養・合計請求額です。保険外と選定療養が0円か見ます。（保険者番号と患者コメントは、ぼかしてあります）"]]],
+ ['n','d','**確認待ち**\n・どのキーを押すと、どの小窓（処方せん枚数・指導料）が出るか。\n・「分量」に入っている「1」の、くわしい意味。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：医療機関のリストに、まだない医療機関のときは、どうするか。（→ [[n2|医療機関・保険医（先生）の新規登録]]）']],
+ ['links',[['x3','紙の処方箋｜既存の患者さん'],['n2','医療機関・保険医（先生）の新規登録'],['ps2','複数の医療機関のレセ入力'],['ps3','同じ病院で、診療科が複数あるとき']]]]);
+P('ps2',11,'複数の医療機関のレセ入力','パーツ（下書き）・確認待ちあり','draft',[
+ ['goal','同じ日に、別の医療機関の処方箋が、2枚以上来たときの入れ方です。'],
+ ['n','i','1枚目を入れたあと、**同じ患者さんを呼ぶ**と、右上に**赤い字「同日受付済」**が出ます。これは、**2枚目を入れる合図**として見ています。'],
+ ['n','i','「**基本料・服薬管理指導料**」の小窓（基本料が「通常算定（100分の80）」のもの）は、**勝手に出ます。選ぶのは、人間（事務）**です。'],
+ ['n','i','**同じ医療機関**で診療科が分かれているときは、**どちらの科から入れてもよい**です。→ [[ps3|同じ病院で、診療科が複数あるとき]]'],
+ ['n','i','**服薬管理指導料の小窓**は、**事務が選びます**。前回の来局は、画面の**右側（過去処方情報）**を見ます。\n・手帳がなければ「手帳なし」、あれば「手帳あり」。\n・3ヶ月以内に来ていたら「3月内」、来ていなければ「3月外」。\n・基本は、「3ヶ月以内に来局あり、手帳あり」のとおりに選びます。'],
+ ['n','d','**確認待ち**\n・**別の医療機関**のときの、入れる順番。\n・「基本料・服薬管理指導料」の小窓のうち、**基本料の小窓**で、何を選ぶか。\n・「同日受付済」が出ないとき。'],
+ ['n','d','**確認待ち（元の説明書の内容）**\n説明書では、同じ医療機関で、同じ日の2枚目以降は、調剤基本料を「算定なし」にする。別ページ [[e31|同じ病院から、処方箋が複数あるとき]] に書いてあります。\n「別の医療機関」のときの扱いは、説明書では、見つけていません（未確認）。'],
+ ['sh','写真で見る流れ（A2）'],
+ ['n','i','患者さんは、テスト用の「あおい 太郎」です。'],
+ ['fl',["同じ日の2枚目を入れるとき。", ["img", ["a2_01"], "右上に、赤字「同日受付済」（谷川整形外科クリニック）が出ています。赤い枠は、それと、医療機関の入力の小窓です。"], "「基本料・服薬管理指導料」の小窓。", ["img", ["a2_02"], "基本料は「通常算定（100分の80）」で、「他医療機関あり」と出ています。選ぶのは、人間（事務）です。赤い枠は、その3か所です。"], "入力欄は、こうなる。", ["img", ["a2_03"], "1行目は「8.1053 通常基本料（100分の80）」です。赤い枠は、その行と、医療機関（+ﾐｻ00）・診療科（++01）・保険医（..ｺﾊ01）の3行です。"], "2枚目の画面。", ["img", ["a2_04"], "基本料は「通常基本料(100分の80)」で、70点です。赤い枠は、基本料の欄です。（保険者番号は、ぼかしてあります）"], "薬歴選択の画面。", ["img", ["a2_06"], "来局一覧です。同じ日（08/12/05）の2枚が、並んでいます。赤い枠は、三沢医院と谷川整形外科の行です。"], "一般名処方の理由の小窓。", ["img", ["a2_07"], "2枚目（三沢医院・内科）の入力中に出ました。「患者の意向／保険薬局の備蓄／後発品後続品なし／その他」の4つです。→ [[e15|後発品を調剤しない理由]]"]]],
+ ['links',[['ps3','同じ病院で、診療科が複数あるとき'],['e31','同じ病院から、処方箋が複数あるとき'],['e16','指導料の選択']]]]);
+P('ps3',11,'同じ病院で、診療科が複数あるとき','パーツ（下書き）・確認待ちあり','draft',[
+ ['goal','同じ病院で、診療科が2つ以上あるときの入れ方です。写真は、信州大学医学部附属病院の、整形外科と内科です。患者さんは、テスト用の「あおい 太郎」です。'],
+ ['sh','入れ方'],
+ ['n','i','次の流れで入れます。'],
+ ['fl',['**診療科**を、「**++**」で入れる。（一覧から選ぶ）','**保険医**を、「**..**」で入れる。（一覧から選ぶ）','**薬**を入れる。','**次の診療科**も、同じように入れる。']],
+ ['n','i','薬は、診療科ごとに分かれて並びます。'],
+ ['sh','処方せん枚数'],
+ ['n','i','処方せん枚数の小窓（「受付番号自動採番」）は、診療科が2つのとき、**自動で「2」**になります。**事務が直す必要はありません。**ふだんは「1」です。→ [[e14|処方せん枚数]]'],
+ ['sh','写真でわかること'],
+ ['n','i','来局一覧では、同じ病院・同じ日は**1行**になります。診療科と保険医は「複数あり」と出ます。'],
+ ['n','i','**服薬管理指導料の小窓**は、**事務が選びます**。前回の来局は、画面の**右側（過去処方情報）**を見ます。\n・手帳がなければ「手帳なし」、あれば「手帳あり」。\n・3ヶ月以内に来ていたら「3月内」、来ていなければ「3月外」。\n・基本は、「3ヶ月以内に来局あり、手帳あり」のとおりに選びます。'],
+ ['n','d','**確認待ち**\n・調剤録の画面の、レセプト摘要「一包化指示あり…」の意味。（レセプト摘要の話は、別の機会に、ちゃんとやる。今は放置）\n・別の医療機関のときの、入れる順番。'],
+ ['sh','写真で見る流れ（A3）'],
+ ['n','i','患者さんは、テスト用の「あおい 太郎」です。保険者番号と患者特記は、ぼかしてあります。'],
+ ['fl',["診療科を「++」、保険医を「..」で入れる。", ["img", ["a3_01"], "1つ目の診療科（++11 整形外科・..ｱｵ01 青木 幹昌）と薬まで入れて、次の行に「++」と打っています。赤い枠は、診療科まわりの3行と、「++」の行です。"], "「++」のあとに、診療科の一覧が出る。", ["img", ["a3_02"], "赤い枠は、整形外科（11）です。"], "次の診療科を入れる。", ["img", ["a3_03"], "「++01 内科」を入れて、保険医の行（..ｵ）を打っているところです。赤い枠は、その2行です。"], "「..」のあとに、保険医の一覧が出る。", ["img", ["a3_04"], "赤い枠は、いちばん上の行です。"], "内科の薬を入れる。", ["img", ["a3_05"], "赤い枠は、内科の、診療科・保険医・薬（オルメサルタン）です。"], "処方せん枚数の小窓。", ["img", ["a3_06"], "「2」と出ています。診療科が2つのときは、自動で「2」です。赤い枠は、小窓です。"], "服薬管理指導料の小窓。", ["img", ["a3_07v"], "赤い枠は、「前回調剤日」と「3月外」です。前回調剤日から3か月以上たっていたら、「3月外」を選びます。"], "調剤録の表示の画面。", ["img", ["a3_08"], "診療科名・保険医氏名が「*複数*」です。レセプト摘要に「12/05 一包化指示あり。その場で被包より取り出し／時点毎分包」と出ています。赤い枠は、その2か所です。（摘要の意味は、確認待ち）"], "薬歴選択の画面。", ["img", ["a3_09"], "同じ病院・同じ日は、来局一覧で1行です。診療科名・保険医氏名は「※複数あり」です。赤い枠は、その2か所です。"]]],
+ ['links',[['ps2','複数の医療機関のレセ入力'],['e14','処方せん枚数'],['e16','指導料の選択']]]]);
+P('ps4',11,'湿布の入れ方','パーツ（下書き）','draft',[
+ ['goal','湿布の処方を入れるときの方法です。'],
+ ['n','i','湿布のときは、**いつも「ｼｯﾌﾟ01」**を入れます。'],
+ ['n','i','入れる理由：湿布は、**1日の使用枚数を入れないと、日数が割り出せない**からです。例：1日1枚で、14枚なら、14日分になります。'],
+ ['sh','入れ方'],
+ ['fl',['**「ｼｯﾌﾟ01」**を入れる。（基本は、用法の上に入れる）→ 小窓「ブランクモディファイ文字列入力」が出る。','小窓の**1行目**に、**1日の枚数**。**2行目**に、**日数**を入れる。','{{F12}} 確定。→ 「◆湿布薬：1日1枚、14日分」の行ができる。','用法は、「**.ﾁｮ**」と入れると、一覧が出る。']],
+ ['n','i','写真では、用法は「ﾁｮ02　外用　1日1回　患部に貼付（006）」を選んでいました。（写真に写っていること）'],
+ ['n','i','**入れる順番は、好きでよい**です。（先に全部入れてから、行をあけて「ｼｯﾌﾟ」と打つ。最初から「ｼｯﾌﾟ」を入れる。どちらでもよい）ただし、**基本は、用法の上に入れます。これは、注意です。**'],
+ ['sh','写真で見る流れ'],
+ ['n','i','患者さんは、テスト用の「あおい 太郎」です。薬は、湿布（ケトプロフェンテープ）です。'],
+ ['fl',["薬と用法を入れる。用法の行に「.ﾁｮ」と入れる。", ["img", ["ps4_01"], "赤い枠は、「.ﾁｮ」と入れている行です。"], "用法の一覧。", ["img", ["ps4_02"], "外用の用法が並んでいます。赤い枠は、「1日1回 患部に貼付（006）」の行です。"], "用法を選ぶ。", ["img", ["ps4_03t"], "赤い枠は、「ﾁｮ02 外用 1日1回 患部に貼付（006）」です。"], "用法の上に、空の行をあける。", ["img", ["ps4_04"], "赤い枠は、あけた空の行です。"], "空の行に、「ｼｯﾌﾟ」と入れる。", ["img", ["ps4_05"], "赤い枠は、「ｼｯﾌﾟ」と入れている行です。"], "小窓「ブランクモディファイ文字列入力」が出る。", ["img", ["ps4_06"], "赤い枠は、1行目と2行目の入力欄です。"], "1行目に「1」、2行目に「14」を入れる。", ["img", ["ps4_07"], "1行目＝1日の枚数、2行目＝日数です。"], "{{F12}} で確定する。", ["img", ["ps4_08"], "「◆湿布薬：1日1枚、14日分」の行ができました。赤い枠が、その行です。"]]],
+ ['links',[['n7','薬品・用法の新規登録'],['e26','用法のレセコン入力']]]]);
+P('n10',11,'帳票の再印刷（出し直し）','説明書（2008〜2011年版）の内容・確認待ち','draft',[
+ ['goal','入力のあと、自動で出る帳票（調剤録・領収証・薬袋ラベルなど）を、もう一度出したいときの方法です。'],
+ ['n','y','これは下書きです。だれがやる仕事か、どの帳票を出し直すことがあるかは「確認待ち」です。領収証は患者さんの会計にかかわるので、事務が出し直してよいかも確認が必要です。'],
+ ['h','ふだんの流れ'],
+ ['n','i','処方箋の入力が終わって F12 を押すと、窓口の帳票が自動で出ます。どの帳票を出すか、どのプリンターに出すかは、システムの設定で決まっています。'],
+ ['h','方法① 入力中の患者さんだけ、出す帳票を選びなおす'],
+ ['s','調剤録の画面で Ctrl＋F8 を押す','「指定患者印刷制御」です。「帳票発行指示」の画面が出ます。'],
+ ['s','出したい帳票にチェックを入れる','帳票名のところで Space を押すとチェックが入ります（もう一度押すと外れます）。矢印キーでプリンターを選べます。'],
+ ['s','F12 で決める','チェックした帳票が出ます。'],
+ ['n','i','明細入力の画面で Ctrl＋F8 を押すと、「指定帳票即時発行」になります（説明書）。同じ画面ですが、出る場所が少し違うので、あとで画面で確認します。'],
+ ['h','方法② 出す前に、見てから出す（プレビュー）'],
+ ['l',['Shift＋F8 で「印刷プレビュー」','見られるもの：調剤録、領収証、服薬カード、薬歴簿、薬品名ラベル','「帳票発行指示」で出力しない設定にしてある帳票は、プレビューに出ません']],
+ ['h','方法③ 調剤録だけ出しなおす'],
+ ['l',['調剤録の画面で Ctrl＋F9 を押すと、調剤録が出ます（説明書）。']],
+ ['h','方法④ 領収証を出しなおす'],
+ ['n','y','説明書では、「後会計」か「未収金管理」を使っているときに、領収証 F1 で領収証をすぐ出せる、と書いてあります。あおい薬局がその設定かは、確認待ちです。'],
+ ['h','方法⑤ 薬袋ラベルを出しなおす'],
+ ['l',['薬袋ラベルの出し直しは、「ラベル無し F3」で薬袋Noをすべて0にして、「No入力 F4」で出したいNoだけ入れると早い、と説明書にあります。']],
+ ['h','方法⑥ 日付をまとめて出す（調剤録・保険調剤明細書）'],
+ ['l',['調剤録：窓口日次 F2 → 随時処理（帳票作成処理）→ 調剤録一括発行。期間を決めて、まとめて出せます。','保険調剤明細書：窓口日次 → 随時処理２（帳票作成処理）→ 保険調剤明細書発行。','途中でプリンターのエラーなどでやめたときは、「再発行」か「患者個別」で出しなおします。']],
+ ['h','気をつけること'],
+ ['n','w','処方を訂正したとき、設定によっては窓口の帳票が出ません。出したいときは、Ctrl＋F8 で帳票を指定します。'],
+ ['n','y','服薬カード・服用チェックカレンダ・薬袋ラベルなどは、「入力イメージ」のときだけ出せる、と説明書にあります。'],
+ ['n','y','【画像待ち】帳票発行指示の画面（赤い枠で、チェックを入れる場所とF12）'],
+ ['links',[['n1','処方の訂正・削除'],['d7','調剤済み処方箋の見直し']]],
+ Q(['疑問1：帳票の出し直しは、事務の仕事か。薬剤師の仕事か。','疑問2：よく出し直す帳票は何か（薬袋？領収証？調剤録？）。','疑問3：領収証の出し直しは、事務がしてよいか。','疑問4：あおい薬局は「後会計」「未収金管理」を使っているか。','疑問5：調剤録一括発行、保険調剤明細書の発行は、使っているか。'])]);
+P('n11',11,'患者コメント・患者特記・申し送り','説明書（2008〜2011年版）の内容・確認待ち','draft',[
+ ['goal','患者さんごとの「注意メモ」の種類と、どこに出るかのまとめです。患者コメントは、だれが入れるかが決まりました（下の確認済み）。特記・申し送りは、確認待ちです。'],
+ ['n','i','患者コメントは、新患さんの受付では入力しません。ジェネリック希望は、薬剤師が薬歴を書くときに書きます。それ以外で必要なとき（例：入力ミスがあって、次回返金がある）は、事務も書いてよいです。'],
+ ['n','y','これは下書きです。電子薬歴（服薬指導のシステム）の機能も多く、あおい薬局で使っているかも確認待ちです。事務の範囲は「入力まで」です。'],
+ ['h','種類と、ちがい'],
+ ['l',['患者コメント：患者さんへの注意メモ。処方入力の画面、投薬指導の画面、薬歴の問い合わせ画面に出ます。監査指示書・薬歴情報リスト・薬歴簿などにも印字されます。','患者特記：患者さんの特記事項（特記コードで選ぶ）。薬歴簿の頭書きに印字されます。','申し送り：次の人へのメッセージ。「申送内容」と「回答」を入れます。薬歴簿（頭書き）に印字されます。','剤コメント：1つの剤につけるメモ。','処方コメント：その処方につけるコメント（テキスト・手書き）。','患者メモ・薬剤師メモ：履歴は残らず、薬歴簿にも印字されません。']],
+ ['h','① 患者コメント'],
+ ['s','患者情報メンテの「コメント」頁に入れる','患者さんの登録画面から入れます。'],
+ ['s','必要なら「初期表示」を設定する','コメントの「初期表示」の欄にカーソルを置いて、表示替 F8 を押すと、「表示する」になります。投薬指導を開いたときに、ポップアップで出ます（電子薬歴を使っているときだけ）。'],
+ ['n','w','コメントに、「；」（セミコロン）と「’」（シングルコーテーション）は使えません。'],
+ ['n','i','電子薬歴の履歴管理の設定をしていると、コメントを変えても、前のコメントが履歴に残ります。'],
+ ['h','② 患者特記'],
+ ['s','患者情報メンテの「特記」頁に入れる','特記コードを入れるか、Enter で検索して選びます。「＊」を入れると、文章を自由に入れられます。消すときは、消したい行で Ctrl＋Delete。'],
+ ['s','確認の状態を選ぶ','「未確認」「確認済み」「確認済み（毎回確認）」があります。毎回確認にすると、処方入力の画面で背景が黄色になります。'],
+ ['h','③ 申し送り'],
+ ['l',['投薬指導の画面で、メニューの［編集］→［申し送り内容の確認］から開きます。','「申送内容」と「回答」は、それぞれ全角50文字までです。','確定したあとは、変えたり消したりできません。','「ポップアップ」にチェックすると、次に患者さんを選んだとき、自動で表示されます。']],
+ ['h','④ 剤コメント（処方入力のとき）'],
+ ['l',['明細入力で、コード欄に「＊」（半角）を入れると、剤コメントの入力画面が出ます。','20文字×4行まで。確定は F12。','薬歴簿・薬歴情報リスト・薬品名ラベルにも印字されます。','コメントの中に「；」は使えません。']],
+ ['h','⑤ 処方入力の画面で、自動で出す設定（iniファイル）'],
+ ['n','i','処方箋を入力するとき、患者コメントと申し送りを、ポップアップで自動表示する設定があります（電子薬歴を使っているときだけ）。「薬剤師だけに出す」設定もあります。設定を変えるのは、事務さんかベンダーに確認してからにします。'],
+ ['n','y','【画像待ち】患者情報メンテの「コメント」頁と「特記」頁（赤い枠で入力する場所。患者名・特記の内容はぼかす）'],
+ ['links',[['n3','患者情報の訂正・削除・別保険'],['e12','別保険登録']]],
+ Q(['疑問1：患者特記・申し送りは、だれが入れるか（事務／薬剤師）。（患者コメントは確認済み）','疑問2：あおい薬局は、電子薬歴（服薬指導のシステム）を使っているか。','疑問3：よく使う特記コードやコメントの例はあるか。','疑問4：入力画面で、患者コメントや申し送りがポップアップで出る設定になっているか。','疑問5：事務が見たときに、気をつけること（見たら薬剤師に伝える、など）はあるか。'])]);
+P('n8',11,'在宅の書類（計画書・報告書）をメルフィンで作る方法','説明書の内容。いまはメルフィンでは作っていない','draft',[
+ ['goal','在宅訪問で使う「薬学的管理指導計画書」と「訪問薬剤管理指導報告書」を、メルフィンで作る方法です。'],
+ ['n','y','あおい薬局では、いまメルフィンでは作っていません。このページは、メルフィンの説明書（2008〜2011年版）の「訪問薬剤管理支援システム」の内容です。作るのは基本は薬剤師の仕事です。'],
+ ['n','w','この機能は「オプション」です。パスワード（39番目）を登録していないと使えません。あおい薬局のメルフィンで使えるかは、確認待ちです。'],
+ ['h','① 計画書（訪問の前に作る）'],
+ ['s','メニューから開く','「調剤Melphinメニュー」→「調剤支援」→「訪問薬剤管理指導支援」→「薬学的管理指導計画書」。'],
+ ['s','最初の画面で、基本情報を入れる','処理区分は「登録」。対象年月、患者、医療機関、保険医、作成日、担当薬剤師（必ず入れる）を入れます。同じ患者で翌月分を作るときは、前の月の内容がコピーされて出ます。'],
+ ['s','「訪問予定」で、訪問する日を選ぶ','日にカーソルを合わせて Enter（またはダブルクリック）。水色が選んだ日です。かならず1日以上選びます。'],
+ ['s','「処方医等からの要望」を入れる','傷病名（全角33文字以内）、ADL（日常生活の動作）、要望のチェック、その他。'],
+ ['s','「薬の情報」を入れる','介護者、薬の管理者、薬の管理状況（それぞれ全角10文字以内。かならず入れる）。あわせて、併用薬の情報を選びます。'],
+ ['s','「指導・特記」を入れる','実施する指導の内容にチェックを入れて、特記事項（全角20文字×9行以内）を書きます。'],
+ ['s','F12で確定して、印刷する','確定すると印刷画面が出ます。F8で印刷、F7でプレビュー（先に見る）です。'],
+ ['n','w','複数のパソコンで、同時にF12を押さないでください。先に押した内容が反映されません。'],
+ ['h','② 報告書（訪問のあとに作る）'],
+ ['n','i','「投薬指導」の「今回服薬指導記録」の画面から、決まったキーを押して開きます（Shift + F5 が計画書、Shift + F3 が報告書。説明書より）。キーの設定が必要な場合があります。'],
+ ['n','i','報告書の形は2種類です。レイアウト1は「服薬情報提供書」（日本薬剤師会がすすめる形）、レイアウト2は「訪問薬剤管理指導報告書」です。出荷のときの設定は、レイアウト2です。'],
+ ['n','d','報告書の入力のくわしい内容と、あおい薬局がどちらの形を使うかは、確認待ちです。'],
+ ['h','③ 訪問予定チェックリスト'],
+ ['n','i','訪問の予定を確認する帳票です。メニューの「訪問薬剤管理指導支援」から印刷できます。'],
+ ['h','疑問（聞いて確定）'],
+ ['q',['疑問1：在宅の計画書・報告書は、いまはどうやって作っているか（手書き？Word？）。','疑問2：メルフィンの訪問薬剤管理支援は、契約（パスワード登録）してあるか。','疑問3：事務が手伝うとしたら、どこまでか（印刷・保管だけ？）。']],
+ ['links',[['e32','在宅・居宅訪問指導の入力']]]]);
+P('e30',11,'Do処方のレセコン入力','聞き取りにもとづく','draft',[
+ ['goal','前回と同じ処方（Do処方）を、レセコンに入力する方法のページです。'],
+ ['n','y','わからない点は、疑問として残しています。'],
+ ['s','画面の見方：右が前回の処方、左がQRで読み込んだ処方','赤い枠が、左（QRで読み込んだ処方内容）です。青い枠が、右（前回の処方内容）です。'],
+ ['extraimg','赤い枠：QRで読み込んだ処方（左）／青い枠：前回の処方（右）',['merfin_do1']],
+ ['n','w','一包化がある場合や、特殊入力が必要な薬があるときは、QRで読み込んでも、左に出てきません。'],
+ ['n','i','こういうときは、1から入力するより、Doで前回の処方を持ってくるほうが早いです。'],
+ ['h','やり方'],
+ ['s','まず、この画面の処方を削除する（Ctrl ＋ Delete）','QRで読み込んだ処方を、消します。'],
+ ['s','用法の行にカーソルを合わせて、削除を実行する','「処方せん入力　削除してもよろしいですか？」という小さなウィンドウが出ます。'],
+ ['extraimg','削除の確認のウィンドウが出たところです。赤い枠が「全体」のボタンです',['merfin_sy1']],
+ ['extraimg','確認のウィンドウです（全体／はい／いいえ）',['merfin_sy2']],
+ ['n','w','用法にカーソルを合わせて削除すると、「全体を削除しますか？」の意味で、このウィンドウが出ます。「全体」を選ぶと、すべての処方が消えます。'],
+ ['s','「全体」を選んで、すべての処方を削除する','「全体」を選ぶと、薬が全部消えます。'],
+ ['extraimg','削除していく途中の状態です',['merfin_sy3']],
+ ['extraimg','すべての処方を削除した状態です。薬の行がなくなり、空になっています',['merfin_sy4']],
+ ['s','右の画面をクリックして、前回の処方を拡大する','右側（前回の処方）の画面をクリックすると、前回の処方が大きく表示されます。'],
+ ['s','用法をドラッグ＆ドロップして、左にコピーする','右の処方の「用法」の行を、つかんで、左の画面へ落とします。'],
+ ['extraimg','右の画面を拡大したところです。赤い枠が、「用法」の行の例です。この行を、左へドラッグ＆ドロップします',['merfin_sy5']],
+ ['n','w','注意：ドラッグ＆ドロップは、用法の行ごとにやります。薬品の行を、ドラッグしないようにします。'],
+ ['n','i','用法の行をドラッグすると、その用法がかかっている薬が全部、いっしょにコピーされます。'],
+ ['s','左の、医師名の下の空欄に、ドロップする','左の画面の、医師名の行の下にある空欄です。'],
+ ['s','用法ごとに、くり返す','用法が複数あるときは、用法ごとに、同じようにドラッグ＆ドロップします。'],
+ ['n','i','前回の処方に「一包化」がある場合は、一包化の行もコピーされます。'],
+ ['s','左に全部入れたら、処方箋の原本とあっているか、チェックする','薬・用量・用法・日数を、原本と見くらべます。'],
+ ['s','前回と違う薬があるときは、チェックしながら変更する','薬が違うところは、その場で、直していきます。'],
+ ['s','このあとは、入力の流れの順番につづく','F12で確定すると、順番に画面が出ます。（監査表示 → 処方せん枚数 → 後発品を調剤しない理由 → 指導料）'],
+ ['links',[['e13','監査表示'],['e14','処方せん枚数'],['e15','後発品を調剤しない理由'],['e16','指導料の選択'],['d7','調剤済み処方箋の見直し']]],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：「F5 処方DO」「F6 剤DO」「F7 明細DO」などのボタンと、ドラッグ＆ドロップの使い分け。','疑問2：QRで出てこない特殊入力の、ほかの例（あとでまとめる）。']],
+ ['links',[['e25','一包化のレセコン入力'],['e26','用法のレセコン入力'],['e27','粉砕のレセコン入力'],['e28','軟膏、水剤のレセコン入力'],['e29','散剤のレセコン入力'],['e23','QRコード読み込みの注意（未登録の薬）']]]]);
+P('e31',11,'同じ病院から、処方箋が複数あるとき','聞き取り中','draft',[
+ ['goal','同じ病院（医療機関）から、処方箋を複数枚もらったときの入力のしかたです。'],
+ ['n','y','わからない点は、事務さんに聞いて確定する予定です。'],
+ ['h','調剤基本料'],
+ ['n','i','同じ病院で、同じ日に、続けて処方箋を受け付けると、「基本料・薬歴料」を選ぶ画面が出ます。'],
+ ['s','1枚目：調剤基本料は「通常算定」','はじめから、この選択になっています。'],
+ ['s','2枚目以降：調剤基本料は「算定なし」を選ぶ','同じ病院で、一連の診療の処方箋を複数枚受け付けたときの決まりです。'],
+ ['n','d','【画像待ち】この画面の写真を、あとで入れます。'],
+ ['n','y','あおい薬局の実際のやり方と合っているかは、確認待ちです。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：複数枚のとき、入力は1回にまとめるのか、1枚ずつ別々にするのか。','疑問2：「算定なし」を選ぶ画面は、どこで出るのか（実際の画面）。','疑問3：薬歴料は、2枚目以降もそのままでよいか。']],
+ ['links',[['e16','指導料の選択'],['e14','処方せん枚数']]]]);
+P('e32',11,'在宅・居宅訪問指導の入力のしかた','聞き取り中','draft',[
+ ['goal','在宅や居宅に訪問する患者さんの処方箋を、レセコンに入力するときのページです。'],
+ ['n','y','メーカーの説明書は古い版なので、今の画面とちがうところがあるかもしれません。わからない点は、事務さんに聞いて確定します。'],
+ ['h','入力の流れ（説明書にあるもの）'],
+ ['s','訪問の患者さんとして、登録されているか確認する','患者さんの登録に「訪問管理料」の設定があります。訪問の薬剤管理指導料を自動で算定するときに選びます。'],
+ ['s','処方を入力して、F12で確定する','訪問の患者さんだと、「基本料・薬歴料・訪問料」を選ぶ画面が出ます。'],
+ ['n','d','【画像待ち】この画面の写真を、あとで入れます。'],
+ ['s','基本料・薬歴料・訪問料を、「算定あり」か「算定なし」にして、確定［F12］','選んだものが、明細にセットされます。'],
+ ['h','はじめから出ている選択'],
+ ['l',['薬歴料は「算定なし」','訪問料は、今月まだ算定していなければ「在宅患者訪問薬剤管理指導料（在宅）」','今月すでに算定していれば「算定なし」']],
+ ['n','i','今月の算定した回数と日付が、画面に出ます。回数が上限をこえると、エラーが出ます。上限の数字は、説明書が古いので、ここには書きません。'],
+ ['h','疑問（事務さんに聞いて確定）'],
+ ['q',['疑問1：あおい薬局の、実際の入力の流れ（誰が、どのタイミングで）。','疑問2：居宅と施設で、入力のしかたがちがうか。','疑問3：訪問の患者さんの登録（訪問管理料の設定）は、誰がするのか。','疑問4：今の回数の上限と、エラーが出たときの対応。']],
+ ['links',[['e16','指導料の選択'],['e33','入院・退院時の処方箋の注意（保留）']]]]);
+P('e33',11,'入院・退院時の処方箋の注意（保留）','保留','draft',[
+ ['goal','入院・退院のときの処方箋で、気をつけることを書くページです。いまは保留です。'],
+ ['n','y','保留：くわしい内容は、これから書いていきます。'],
+ ['h','指導料の画面の「当月未算定」について'],
+ ['n','i','指導料の画面で「当月未算定」と出ても、基本は無視します。チェックしません。'],
+ ['n','d','参考：「当月未算定」は、「退院時共同指導料」という料金のところに出る表示です。この料金は、患者さんが病院から退院するとき、薬局が病院に出向いて、病院の人といっしょに指導をしたときの料金です。今月まだその指導をしていないとき、「当月未算定」と出ます。いまの画面でも同じ意味かは、確認待ちです。'],
+ ['h','これから書くこと'],
+ ['q',['入院中・退院時の処方箋の、入力で気をつけること','退院時共同指導料が関係する場面']],
+ ['links',[['e16','指導料の選択']]]]);
+P('e2',11,'患者さんの呼び出し・新規登録','電子・紙／QRコードの有無','claude',[
+ ['s','まず確認：電子か紙か','レセコン右上の「引換番号あり／なし」のボタンは、目で見て、電子処方箋か紙の処方箋かを確かめてから、押す。'],
+ ['h','既存患者'],
+ ['b',[['📱','電子・QRあり → QRを読み取る → 自動で読み込まれる → 処方入力へ','g'],['📱','電子・QRなし → 生年月日か氏名で呼び出す → 引換番号を手入力 → 処方入力へ','g'],['📄','紙・QRあり → QRを読み込む → 入力欄に自動で入力される（DOのときは、DO処方が読み込まれている）','g'],['📄','紙・QRなし → 患者検索 → 手入力','g']]],
+ ['n','i','紙の処方箋は、QRあり・QRなしのどちらも、複数の保険を持っている人は、途中で保険を選ぶ画面（保険選択画面）が出ます。'],
+ ['n','i','引換番号でもQRでも、公費は、自動で入ります。{{Enter}} で確定していきます。\n公費が増えているときは、「新しく保険を登録しますか？」（別保険登録）になります。'],
+ ['n','d','**確認待ち**\n紙・QRなしで、処方箋のコピーと画面の患者名・生年月日・保険・処方内容を見比べて、確認した所に鉛筆でチェックを入れる、という手順。（原本は、調剤室へ回します）'],
+ ['h','新規患者・電子処方箋'],
+ ['n','i','QRあり・マイナカード受付済み'],
+ ['l',['QRを読み取る（読めれば、名前・保険番号・保険区分・福祉番号・公費番号が自動で入る）','パッと確認して、「確定」を押す。所得区分は、自動で入らない','マイナカードで受付をしたときだけ、資格確認の画面（患者情報一覧）が出る。違いがあれば、ここで直す','そのまま処方入力へ']],
+ ['n','y',"所得区分は、自動で入りません。3割の人は、いちばん高い区分を選んでおきます。"],
+ ['n','i','QRあり・マイナカード受付なし'],
+ ['l',['QRを読み取る（マイナカードで受付をしていなくても、同じ。読めれば、名前・保険番号・保険区分・福祉番号・公費番号が自動で入る）','パッと確認して、確定する。所得区分は、自動で入らない','そのまま処方入力へ']],
+ ['n','i','QRなし'],
+ ['l',['F5「患者登録」で、枠（患者さんの行）を作る。登録画面は、QRありの新患さんと同じ画面。ちがうのは、何も入っていない（空っぽ）こと','登録画面で、保険区分・所得区分を、手で入れる。とりあえずの適当な区分でよい。3割の人は、いちばん高い区分を選んでおく。あとで、資格確認で確認する。福祉番号・公費番号があれば、登録のところに入れる','確定する。枠ができて、検索画面に戻る','枠を呼び出して、引換番号を入れる。QRありの新患さんと同じ登録画面につながる','パッと確認して、確定する','マイナカードで受付をしたときだけ、資格確認の画面が出る。違いがあれば直す','そのまま処方入力へ']],
+ ['n','d','引換番号を入れたあとの、新患さんの登録画面の写真は、まだです。（写真待ち）'],
+ ['h','新規患者・紙の処方箋'],
+ ['n','d','**確認待ち**\n紙の処方箋の手順です。'],
+ ['b',[['📷','QRあり → 読み取ると患者登録画面へ。氏名・生年月日・性別・保険番号が自動入力。内容を確認し、保険区分・所得区分・福祉・公費も確認して入力。目で見て確認して確定 → 処方入力へ','g'],['⌨️','QRなし → F5「患者登録」から全部手入力。目で見て確認して確定 → 処方入力へ','g']]]]);
+P('e3',11,'引換番号が複数あるとき','F5「複数処方」','ok',[
+ ['s','F5「複数処方」を押す','引換番号入力画面で押します。'],
+ ['s','引換番号を全部入力して確定','同じ医療機関から出た複数の引換番号を入れます。'],
+ ['s','診療科ごとに分かれる','取得後は処方ごとに診療科で分かれます。一般名があれば、実際に使う薬を選びます。'],
+ ['n','d','複数の医療機関の引換番号をまとめて入力できるかは未確認。実例で確認してから更新します。']]);
+function Q(a){return ['q',a]}
+P('e4',11,'紙の処方箋｜確認の順番','下書き・詳細操作確認待ち','draft',[
+ ['s','電子か紙かを確認','紙の場合は引換番号「なし」の設定を確認します。'],
+ ['s','既存患者か新規患者か、QRがあるか','公開済みの患者登録手順を見ます。'],
+ ['s','画面の内容を確認','QRありでも、自動入力された患者・保険・処方内容を確認。QRなしなら、処方箋のコピーと画面を見比べます。（原本は、調剤室へ回します）'],
+ ['s','薬品・用法・日数の手入力','具体的な操作は実機確認後に追加します。確認できない入力や特殊な用法は担当薬剤師へ。'],
+ ['s','照合・帳票発行へ引き継ぐ',''],
+ Q(['紙の処方入力画面・基本操作・薬の選び方','照合チェックを入れる紙と記号のルール'])]);
+P('e5',11,'例外・特殊な処方','下書き・要確認','draft',[
+ ['s','基本と違う点を先に整理','医療機関・処方日が複数／薬品が見つからない／特殊な用法など。'],
+ ['s','コードや算定は、確認待ち','複数科・別規格・注射・材料・一包化などの、コードや算定は、確認待ちです。わからないときは、薬剤師に聞きます。'],
+ ['s','相談する','処方箋・該当画面・確認したい点をそろえて、入力担当者または薬剤師へ。'],
+ ['s','手順を追加していく','確定した操作ごとに手順と写真を追加し、この一覧から参照します。'],
+ ['h','説明書から追加：特殊な処方（確認待ち）'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容です。いまの画面・あおい薬局のやり方と合っているかは、確認待ちです。'],
+ ['do','隔日交互服用（例：プレドニンを、4錠と 2錠を交互に飲む）',['「隔日交互服用コード」を入れる（あらかじめ、システム情報メンテと指導メンテに登録しておく）','2つ目の剤の、用法の上に、「剤別剤調剤料非算定コード」を入れる','「レセプト摘要」に、交互に服用するということを書く']],
+ ['do','漸減処方（例：最初の7日は4錠、そのあとは2錠）',['「漸減療法コード」を入れる（あらかじめ登録しておく）','2番目の剤に、「剤別剤調剤料非算定コード」を入れる','「レセプト摘要」に、「1番目を飲んだあと、、2番目を飲む」ということを書く']],
+ ['do','力価で処方されたとき',['「力価」で書いてある処方もある','薬品情報メンテで、力価の単位と成分量を設定しておく','入力するときは、「マイナスの数字」を入れると、力価の単位になる']],
+ ['n','i','同じ薬を別々に入力したときの「合成」は、「合成薬品指示」のページを見ます。'],
+ ['n','d','とくに、「剤別剤調剤料非算定コード」の番号と、あおい薬局での登録状況は、確認待ちです。'],
+ ['links',[['e20','合成薬品指示（レセコン入力）'],['e27','粉砕のレセコン入力']]],
+ Q(['最初に詳しく作る例外を3件選ぶ','現行のコード・機種・算定の確認担当'])]);
+P('e6',11,'QRコードを読めないとき','紙がくしゃくしゃなど／QRなしの入力へ','ok',[
+ ['s','QRなしの入力手順へ進む','紙がくしゃくしゃなどでQRコードを読めない場合は、「QRコードがない場合」の入力手順へ進みます。'],
+ ['s','既存患者を呼び出す','生年月日・氏名で呼び出し、電子処方箋の引換番号を入力して進みます。'],
+ ['links',[['e2','患者の呼び出し・新規登録を開く']]]]);
+P('e7',11,'電子処方箋を取得できないとき','F7患者訂正／枝番を確認','ok',[
+ ['n','i','患者の枠があるのに、QRの読み取りや引換番号の手入力でも反応しないときは、患者情報を確認します。'],
+ ['s','F7「患者訂正」を開く','患者選択画面から開きます。'],
+ ['s','保険情報の「枝番」が入っているか確認',''],
+ ['s','未入力なら、正しい枝番を確認して追加し、訂正を確定',''],
+ ['s','電子処方箋を、もう一度読み込む',''],
+ ['extraimg','参考図（説明のための絵）',['n12_f7','n12_branch']],
+ ['n','y','枝番の未入力で認識しない場合がある、という対応例です。必ず枝番が原因とは限りません。'],
+ ['n','w',"**入力が合っているのに、読めないとき**\n次のことが考えられます。**薬剤師に伝えます。**\n・FAXで、別の薬局に行っている\n・別の薬局で、引換番号が使われている\n・クリニックの訂正で、引換番号が変わっている"],
+ ['n','d','上の図は、説明のための絵です。実際の画面と文字が違うことがあります。']]);
+P('e8',11,'混んでいるときの一時保留','F4疑義保留／最大4人まで','ok',[
+ ['s','F4「疑義保留」を使う','一度に複数人を受け付けるとき、処方入力画面のF4「疑義保留」を使うことがあります。'],
+ ['s','保留すると下のバーにまとまる','最大4人まで保留できます。'],
+ ['n','w','F4の表示名が「疑義保留」であることを必ず確認してください。この画面まで進む前は、F4が「処方削除」のことがあります。キーの番号だけで押さないこと！'],
+ ['extraimg','参考図（説明のための絵）',['n12_hold']],
+ ['n','d','上の図は、説明のための絵です。実際の画面と文字が違うことがあります。保留後の下部バーの画像と、再開する操作の説明は、まだありません。']]);
+P('e9',11,'まだ書けていない操作','未確認の操作は推測で補わない','draft',[
+ ['l',['Do処方でも薬が入力されていない場合の操作と画像','指示書を手動で出力する具体的な操作','F4「疑義保留」後の下部バーと再開操作の画像','監査画面の警告の線引きと、差し替え用の実例画像','複数の医療機関の引換番号を一括入力できるか']],
+ ['n','d','実機や実例を確認したあとに更新します。']]);
+P('d1',4,'日計・レジ締め｜照合から本締めまで','下書き・運用確認待ち','prep',[]);
+P('d7',4,'調剤済み処方箋の見直し','聞き取りにもとづく','ok',[
+ ['goal','患者さんが来なくて暇なときに、調剤が終わった処方箋を見直します。'],
+ ['s','暇なときにやる','患者さんが来ない時間に行います。'],
+ ['s','4つを照らし合わせる','処方箋の内容、入力内容、調剤録、原本を、見比べて確認します。'],
+ ['s','レセ摘要も見る','正しい用法用量と違う使い方になっていないか、確認します。'],
+ ['s','違う使い方のときは、ドクターに確認する','確認したあとで、レセ摘要にコメントを入れます。例：「用法用量について医師確認済み」'],
+ ['h','説明書から追加：見直すときに使える帳票（確認待ち）'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容です。あおい薬局で使っている帳票かは、確認待ちです。'],
+ ['l',['患者別調剤日報：患者ごとの、調剤の記録（訂正前の内容を印字するか選べる）','処方せん入力一覧：入力した処方を、一覧にしたもの（入力順もある）','患者日計表：患者さんごとの、会計のまとめ（レジ締めにも使う）','調剤技術料集計：医療機関ごと、日ごとの集計']],
+ ['n','i','説明書には、「当日の処方入力の内容を確認するために、日次帳票を印刷する」とあります。'],
+ ['q',['疑問：あおい薬局では、どの帳票を、いつ、誰が印刷しているか。']],
+ ['links',[['e11','レセ摘要の入力（医師確認のあと）'],['f0','基本の流れへ']]]]);
+P('d2',4,'開局・閉局の確認リスト','仮案・要確認','prep',[]);
+P('d3',4,'掲示・情報誌ライフ・用紙の運用','下書き・一部確認待ち','draft',[
+ ['s','掲示・情報誌ライフ','更新時期・担当・設置場所が未確定。現物を確認してから、交換・補充の手順を追加します。'],
+ ['s','穴あきA4用紙','FAX詰まりの原因になるため、調剤室の半面用紙入れへ回さず、レセコンプリンターで使います。（今も同じかは、確認待ち）'],
+ ['s','個人情報がある紙','再利用できるか・廃棄方法は、店舗ルールを確認して記載します。'],
+ Q(['ライフの保管場所、補充・廃棄・更新担当','掲示物の更新日と確認担当、用紙再利用の条件'])]);
+P('d4',4,'検品','追加予定・詳細確認待ち','draft',[
+ ['n','d','入荷時の検品をここで扱う予定です。確認する品目・伝票との照合方法・差異があったときの報告先は、店舗の実際の手順を確認して追記します。'],
+ Q(['何の入荷を事務が検品するか','数量・規格・期限の確認範囲と、処理後の引き継ぎ先'])]);
+P('d5',4,'伝票管理','追加予定・詳細確認待ち','draft',[
+ ['n','d','納品書・請求書などの伝票を整理する項目です。受取→照合→担当者への引き継ぎ→綴じ込み・保管の実際の流れを確認して追記します。'],
+ Q(['伝票の種類、照合する資料、担当者、保管場所'])]);
+P('d6',4,'月次レセプト作成','追加予定・詳細確認待ち','prep',[]);
+P('k1',5,'公費ってなに？（やさしい説明）','一般的な説明・当薬局での運用は確認待ち','claude',[
+ ['goal','「公費」は、国や自治体が、患者さんの医療費の自己負担を、全部または一部かわりに払ってくれる制度です。'],
+ ['h','① 保険と公費の関係'],
+ ['a',[['保険','b','健康保険（保険証・マイナカード）','医療費の大部分を保険が払います。残りが患者さんの自己負担。'],
+       ['公費','g','その自己負担を、公費が助ける','全部なくなる制度、上限額までになる制度、一部だけ払う制度など、制度によって違います。']]],
+ ['n','i','だから福祉・公費の人は、保険の確認に加えて「受給者証」の確認が必要になります。'],
+ ['h','② 公費の見つけ方'],
+ ['do','こんなとき公費かも',['患者さんが「受給者証」を持っている','処方箋に「公費負担者番号」「公費負担医療の受給者番号」が書いてある','処方箋の種別が「福祉」「公費」「生保」']],
+ ['h','③ 番号の読み方（公費負担者番号）'],
+ ['n','i','公費負担者番号は8桁です。先頭の2桁が「法別番号」で、どの制度かを表します。'],
+ ['do','法別番号の例（公的な一覧より）',['12 ＝ 生活保護（医療扶助）','15 ＝ 自立支援医療（更生医療）','16 ＝ 自立支援医療（育成医療）','21 ＝ 自立支援医療（精神通院）','54 ＝ 指定難病（国の制度）','52 ＝ 小児慢性特定疾病','10・11 ＝ 結核']],
+ ['n','y','市町村の福祉医療（こども・重度心身障害・ひとり親など）は、地域によって名前も番号も違います。松本市・長野県の種類は、まだ確認できていません。'],
+ ['h','④ 受給者証を見るときのポイント'],
+ ['do','確認する4つ',['制度の名前','公費負担者番号・受給者番号','有効期間（切れていないか）','自己負担の上限額（ある制度のとき）']],
+ ['n','i','特定疾患・自立支援の人は、「上限管理票」も一緒に確認します（受付⑤）。'],
+ ['h','⑤ 公費は2つ以上あることもある'],
+ ['n','i','入力のときは、第1公費・第2公費・第3公費… の順に入れていきます。受給者証をお借りして入力します。'],
+ ['h','⑥ 事務の動き方'],
+ ['s','受給者証を持っているか聞く','持っていなければ、当薬局の利用歴を見ます。'],
+ ['s','4つのポイントを確認する',''],
+ ['s','適用できるか迷ったら、薬剤師か発行元へ','事務だけで区分・金額を決めません。'],
+ ['links',[['k2','見本｜受給者証と上限管理票の見た目'],['k3','見本｜福祉医療費受給者証'],['r5','受給者証（公費）'],['i1','制度別対応の入口へ']]],
+ ['n','d','このページは、一般的な制度の説明です。当薬局のやり方や、地域の福祉医療の種類は、確認できたら書き足します。']]);
+P('k2',5,'見本｜受給者証と上限管理票','厚生労働省の見本図（指定難病の例）','claude',[
+ ['goal','受給者証と、金額を書いていく紙「自己負担上限額管理票」は、こんな見た目です。写真は撮れないので、公的な見本図で説明します。'],
+ ['n','d','これは厚生労働省の資料にある見本です（指定難病の例）。数字・名前はすべてダミー。様式は古い版です。あおい薬局で使う自立支援・福祉医療などの受給者証と、同じ見た目とは限りません。実物は、あとで個人情報を隠した写真に差し替えます。'],
+ ['h','① 受給者証（見本）'],
+ ['extraimg','赤い番号の場所を見てください',['sample_jukyusha']],
+ ['do','見る場所',['① 公費負担者番号（8桁。先頭2桁が法別番号。この見本は「54＝指定難病」）','② 受給者番号','③ 自己負担上限額（月額）','④ 有効期間（切れていないか）','⑤ 指定医療機関の「薬局」欄']],
+ ['n','y','「薬局」欄に当薬局の名前が必要かどうかは制度によって違います。たとえば自立支援医療（精神通院）では、受給者証に医療機関名がないと使えない、と京都府の資料にあります。松本市・長野県の取扱いは、まだ確認できていません。'],
+ ['h','② 自己負担上限額管理票（見本）'],
+ ['n','i','患者さんは、受診のとき管理票を受給者証と一緒に窓口に出します（厚生労働省の資料より）。1か月にいくら払ったかを、受診した医療機関や薬局が書いていきます。'],
+ ['extraimg','赤い番号の場所を見てください',['sample_kanri']],
+ ['do','見る場所',['① 受給者番号（受給者証と同じか）','② 月間自己負担上限額','③ 自己負担額（その日に払った額）','④ 自己負担の累積額（その月に払った合計）','⑤ 徴収印']],
+ ['n','i','この見本では、累積額が上限（10,000円）に達したあとの行は、自己負担額・累積額・徴収印の欄に斜線が引かれています。'],
+ ['n','d','管理票の薬局の欄は、**事務が書きます。**押す印の種類は、**確認待ち**です。'],
+ ['n','d','出典：厚生労働省健康局疾病対策課「特定医療費に係る自己負担上限額管理票等の記載方法について（指定医療機関用）」平成26年12月（鳥取県ホームページ掲載）別紙2・別紙3。番号の丸は、説明のために付けました。'],
+ ['h','③ もう1つの見本'],
+ ['n','d','参考の図です。出典は確認できていません。'],
+ ['extraimg','特定医療費（指定難病）受給者証の別の見本',['sample_nanbyo2']],
+ ['links',[['k1','公費ってなに？（やさしい説明）'],['k3','見本｜福祉医療費受給者証'],['r5','受給者証（公費）']]]]);
+P('k3',5,'見本｜福祉医療費受給者証と松本市の制度','松本市の公式資料より（見本図は別の町村の例）','claude',[
+ ['goal','松本市の「福祉医療」は、窓口の自己負担を助成する制度です。受給者証の見た目と、事務が知っておく点をまとめます。'],
+ ['n','d','見本図は、ダミーの数字で、長野県の別の町の例です。松本市の受給者証と同じ見た目とは限りません。'],
+ ['h','① 受給者証（見本）'],
+ ['extraimg','赤い番号の場所を見てください',['sample_fukushi']],
+ ['do','見る場所',['① 市町村番号（どこの市町村の制度か）','② 受給者番号','③ 氏名・生年月日','④ 有効期間（切れていないか）','⑤ 摘要（区分などが書かれる欄。書き方は未確認）']],
+ ['h','② 松本市の制度のポイント（松本市の資料より）'],
+ ['s','受給者証の色と区分','松本市のページでは、18歳到達年度末までの方は「あじさい色」、18歳到達年度末以降の方は「緑色」の受給者証です。'],
+ ['s','窓口で出すもの','保険証の情報（マイナ保険証・資格確認書など）と、紙の福祉医療費受給者証を一緒に出します。マイナンバーカードは受給者証の代わりになりません。'],
+ ['s','あじさい色（18歳年度末まで）','受給者証と保険証情報を出すと、保険診療分の窓口負担が0円になります。窓口0円は、松本市だけです。ほかの市町村は、0円のところも、500円のところもあります。選定療養費・文書料などの自費は対象外です。'],
+ ['s','緑色（18歳年度末以降）','窓口では、いったん保険診療分の自己負担を払います。後日、市から口座に自動で振り込まれます（申請は不要）。振込額は、レセプトごとに500円を引いた額です。レセプトは、診療科ごと・入院外来ごと・院外処方の調剤分ごとに分かれます。'],
+ ['s','他の公費があるとき','自立支援医療・小児慢性特定疾病などの受給者証がある方は、福祉医療の受給者証と一緒に出します。公費負担医療が優先されます。'],
+ ['s','受給者証を出し忘れたとき・県外のとき','窓口の自己負担を払ったあと、市役所への申請（償還払い）になります。期限は診療月から1年です。'],
+ ['s','学校のけが','日本スポーツ振興センターの災害共済給付の対象です。福祉医療の受給者証は使わずに受診します。'],
+ ['n','y','レセコンの入れ方は、あじさい色なら「[[k4|こども福祉（0円）の入力]]」へ。緑色など、それ以外の人は、0円の設定をしません。'],
+ ['n','d','出典：松本市「福祉医療費給付金制度」ページ、および松本市「福祉医療制度のご案内（18歳到達年度末までのこども医療費）」。番号の丸は、説明のために付けました。問い合わせ先は松本市こども福祉課（0263-33-9855）。'],
+ ['links',[['k1','公費ってなに？（やさしい説明）'],['k4','福祉医療｜こども福祉（0円）の入力'],['k5','公費の上限（こども福祉以外）'],['k2','見本｜指定難病の受給者証と管理票'],['r5','受給者証（公費）']]]]);
+P('k0',11,'公費の入力','公費があるときの入力のまとめ','claude',[
+ ['goal','公費があるときの入力は、次の4つのページに分かれています。'],
+ ['links',[['k4','こども福祉（0円）の入力'],['kb1','18歳をこえた人の公費（公費21と仮定）'],['k5','公費の上限（こども福祉以外）'],['k6','上限の入れ方（病院の支払い額）'],['k7','生活保護の入力']]],
+ ['n','d','受給者証や上限管理票の見た目は「公費ってなに？」と「見本」のページにあります。'],
+ ['links',[['k1','公費ってなに？（やさしい説明）'],['k2','見本｜指定難病の受給者証と管理票'],['k3','見本｜福祉医療費受給者証']]]]);
+P('k4',11,'福祉医療｜こども福祉（0円）の入力','聞き取りにもとづく（子どもの福祉の例）','ok',[
+ ['goal','福祉医療の受給者証は、保険と同じように入力します。そのあと、負担額の設定を直さないと、窓口負担が発生します。'],
+ ['n','i','こども福祉（0円）は、このページの手順どおりにすれば、間違いありません。'],
+ ['n','w','この「0円・レセプトごと」は、**児童福祉（18歳年度末まで）だけ**の入れ方です。18歳をこえた人には、同じ設定は使いません。（[[kb1|18歳をこえた人の公費（公費21と仮定）]]へ）'],
+ ['n','y','**0円の設定をするのは、こども福祉（あじさい色・18歳年度末まで）だけです。**それ以外の人は、0円の設定をしません。'],
+ ['s','公費の番号を入れる','これは、あじさい色（18歳年度末まで）の入れ方です。「第一公費」に番号を入れます。番号を入れる画面は、「公費の上限｜こども福祉以外の入力」ページの「基本」タブの画面です。'],
+ ['s','「患者情報メンテナンス」を開き、［保険1］のタブをクリック','下の画面が出ます。'],
+ ['extraimg','赤い枠の中を、こう直します（✔・0・●。画面は見本の患者さん）',['merfin_fukushi']],
+ ['do','必ずやる3つ（赤い枠）',['「1ヶ月の上限設定を行う」に ✔ を入れる','金額の欄に「0」を入れる（円まで負担＝0円。子どもの福祉・あじさい色の場合）','「上限管理」の「レセプト」を ● にする']],
+ ['n','w','この3つをやらないと、窓口負担が変わります（発生します）。必ずやります。'],
+ ['n','d','まだ確認できていないこと：画面の他の項目（福祉医療の欄、負担額上限(福祉)など）の使い分け。'],
+ ['h','説明書から追加：福祉のしくみ（確認待ち）'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容です。いまの画面・松本市のやり方と合っているかは、確認待ちです。'],
+ ['n','i','説明書では、「福祉」は、市区町村の独自の事業で、窓口での負担を請求しないかわりに、薬局が市区町村への請求を代わりに行うときの患者さんです。'],
+ ['l',['「併用請求」できるとき：公費の欄に、番号を入れる。レセプトは、公費併用で印刷される','「併用請求」できないとき：「福祉医療」の欄に、福祉医療番号を入れる。レセプトは単独で印刷され、請求は「福祉請求一覧」を見て、市区町村の様式に転記する']],
+ ['n','i','「保険者番号」に「数字4桁＋@@@@」を入れると、自動で「福祉医療」になります。保険種別を変えることはできません。（説明書より）'],
+ ['q',['疑問：松本市の福祉は、「併用請求」できるものか、「福祉請求一覧」で転記するものか。']],
+ ['links',[['k5','公費の上限（こども福祉以外）'],['k3','見本｜福祉医療費受給者証と松本市の制度'],['k1','公費ってなに？（やさしい説明）']]]]);
+P('k5',11,'公費の上限（こども福祉以外）','聞き取りにもとづく','draft',[
+ ['goal','こども福祉以外の公費は、「基本」タブの公費欄に番号と上限を入れます。'],
+ ['s','「患者情報メンテナンス」の［基本］タブを開く','下の画面の「公費」の欄を使います。'],
+ ['extraimg','赤い枠の場所を見てください（画面は見本の患者さん）',['merfin_kouhi']],
+ ['do','入れる場所（第一公費の行）',['① 負担者番号','② 受給者番号','③ 「上限」にチェックを入れる','④ 上限金額を入れる（受給者証に書いてある月の上限額を、そのとおりに）']],
+ ['n','w','上限の金額は、病院またはクリニックで払った金額を入力したあとの上限になります。病院の支払い額の入れ方は、「公費上限の入れ方」のページにあります。'],
+ ['n','d','まだ確認できていないこと：第二・第三公費のときの扱い、「上限無」「併用」の欄の使い方。'],
+ ['h','説明書から追加：一部だけ公費のとき（確認待ち）'],
+ ['n','y','メルフィンの説明書（2008〜2011年版）の内容です。いまの画面と合っているかは、確認待ちです。'],
+ ['n','i','結核など、処方の「一部」の薬だけが公費の対象のときは、「処方せん入力」で、薬ごとに「公費適用区分」を指定します。'],
+ ['do','やりかた（説明書より）',['公費を持っている患者さんの入力画面には、「公費」の欄が出る','公費の対象の薬のところで、「公費」の欄にカーソルをあわせて Enter を押す','公費を選ぶと、その薬が公費適用になる','結核の薬は、自動で公費適用になる']],
+ ['q',['疑問：あおい薬局で、一部だけ公費になる処方は、どんなときに来るか。']],
+ ['links',[['k6','上限の入れ方（病院の支払い額）'],['k4','福祉医療｜こども福祉（0円）の入力'],['k3','見本｜福祉医療費受給者証'],['k1','公費ってなに？（やさしい説明）']]]]);
+P('k6',11,'上限の入れ方（病院の支払い額）','聞き取りにもとづく（画面写真は確認待ち）','draft',[
+ ['goal','病院やクリニックで払った金額を入れて、上限を管理する入れ方です。'],
+ ['s','処方箋を最後まで入力し終える','いつもどおり、入力を終えます。'],
+ ['s','もう一度、患者さんを開く','病院・クリニックで払った額を入れる画面が出ます。'],
+ ['s','上限管理票を見ながら、病院の支払い額を入れる','上限管理票に書いてある、病院などで払った額を、見ながら入れていきます。'],
+ ['s','最後に、薬局の分を入れて終わり','薬局の分を入れたら終了です。'],
+ ['s','上限管理票の、薬局の欄を書く','事務が書きます。'],
+ ['n','i','上限に達していないことがほとんどです。'],
+ ['n','w','上限に達していたら、領収書を出し直します。（**確認待ち**）'],
+ ['n','d','まだ確認できていないこと：病院の支払い額を入れる画面の写真、上限に達したときの手順。'],
+ ['links',[['k5','公費の上限（こども福祉以外）'],['k2','見本｜受給者証と上限管理票']]]]);
+P('k7',11,'生活保護の入力','説明書の内容にもとづく下書き（確認待ち）','prep',[]);
+P('o1',11,'学校のけがの入力','福祉は使わず、別の枠で入れる','claude',[
+ ['goal','学校でのけが（登下校もふくむ）で、学校の保険（災害共済給付）を使うときの入力です。'],
+ ['s','別保険登録で、別の枠を作る','くわしくは「[[e12|別保険登録]]」へ。'],
+ ['s','福祉は入れず、保険の番号だけを入れる','ふだん福祉で来ている患者さんも、ここで福祉を外します。'],
+ ['s','ふつうに入力する','割合は、自動で3割になります。未就学児は2割です。薬局から返金はしません。'],
+ ['s','「調剤報酬明細書」の用紙を、持ってきてもらう','**ここが大切です。**用紙は、学校からもらって、持ってきてもらうように伝えます。事務が手書きして、はんこを押して渡します。'],
+ ['img',['gakko_yoshi'],'調剤薬局用の用紙です。赤い枠の「別紙3(7)」と「調剤報酬明細書」が目印です。（学校名は、かくしてあります）'],
+ ['n','w','**用紙のまちがいに注意**\n患者さんが、まちがえてクリニック用の様式を持ってくることがあります。そのときは「様式がちがいます」と伝えます。'],
+ ['h','注意すること'],
+ ['n','w','**処方箋に、福祉番号が載っていることがあります**\nまず、患者さんに確認します。学校のけがなら、病院に電話します。\n「福祉番号が載っていますが、使わなくていいですか？」と確認してから、進めます。'],
+ ['n','w','**申請するかどうかは、親御さんしだいです**\n「使わない」「学校のけがではない」と言われたら、そのまま福祉で入力します。'],
+ ['links',[['r8','受け取るときの注意・学校のけが'],['b1','学校のけが｜書類作成の流れ'],['e12','別保険登録'],['rf','小児の福祉医療（こども）']]]]);
+P('o2',11,'自賠責の入力','保険種別のコードは 97','claude',[
+ ['goal','交通事故で、自賠責を使うときの入力です。まだ決まっていないうちは、自費で入れます。'],
+ ['h','まだ決まっていないとき（自賠の予定）'],
+ ['s','自費「00」で枠を作って、自費で入力','くわしくは「[[o3|自費の入力]]」へ。クレジットは使えません。領収書を取っておいてもらいます。'],
+ ['h','次に来局したとき、自賠が確定していたら'],
+ ['n','w','**確定したことを、しっかり確認してからやります。**前の分まで変わります。まだ決まっていないときは、自費のままにします。'],
+ ['s','保険会社と担当者名を聞く','聞いたことは、患者コメントに控えます。'],
+ ['s','患者訂正で、保険種別を「00」→「97」に変える','前に作った自費の枠を選んでから、患者訂正を押します。'],
+ ['s','処方訂正で、前の分も変える','自費で入れた処方を、自賠の枠に変えます。'],
+ ['s','返金する','払ってもらった分を返金します。以後は、自賠の枠で入力します。'],
+ ['h','はじめから自賠が決まっているとき'],
+ ['s','保険会社と担当者名を聞いて、「97」で枠を作る','新患なら患者登録、既存の患者さんなら別保険登録です。処方の入力は、ふつうの保険と同じです。'],
+ ['n','w','国保や社保の枠を、訂正で「97」に変えません。別保険登録で、枠を増やします。'],
+ ['q',['レセプト・請求書の出し方。（確認待ち）','画面の写真。（写真待ち）']],
+ ['links',[['r6','自賠・自費'],['e12','別保険登録'],['o3','自費の入力']]]]);
+P('o3',11,'自費の入力','保険種別のコードは 00','claude',[
+ ['goal','保険を使わない（自費）ときの入力です。自賠・労災の予定の人も、はじめは自費で入れます。'],
+ ['s','自費「00」で枠を作る','新患なら患者登録、既存の患者さんなら別保険登録で枠を増やします。保険種別のコードに「00」と入れます。'],
+ ['img',['jihi_00'],'別保険登録の画面の「保険種別」です。'],
+ ['s','処方を入力する','ふつうの保険と同じです。'],
+ ['h','自賠・労災の予定のとき'],
+ ['do','患者さんに伝えること',['返金になるかもしれないので、領収書をなくさず取っておいてください','クレジットは使えません']],
+ ['h','次に来局したとき、自賠か労災が確定していたら'],
+ ['n','w','**確定したことを、しっかり確認してからやります。**前の分まで変わります。まだ決まっていないときは、自費のままにします。'],
+ ['fl',['**患者訂正**で、保険種別を変える。\n自賠は「**97**」、労災は「**96**」。（前に作った自費の枠を選んでから）','**処方訂正**で、前の分も変える。','前に払ってもらった分を、**返金**する。']],
+ ['h','ただの自費のとき'],
+ ['n','i','薬の紛失などです。「00」の枠で入力するだけで、特にほかにすることはありません。'],
+ ['n','w','国保や社保の枠を、訂正で「00」に変えません。別保険登録で、枠を増やします。'],
+ ['links',[['r6','自賠・自費'],['e12','別保険登録'],['o2','自賠責の入力'],['o4','労災の入力']]]]);
+P('o4',11,'労災の入力','保険種別のコードは 96','claude',[
+ ['goal','仕事中や通勤中のけがで、労災を使うときの入力です。まだ決まっていないうちは、自費で入れます。'],
+ ['h','まだ決まっていないとき（労災の予定）'],
+ ['s','自費「00」で枠を作って、自費で入力','くわしくは「[[o3|自費の入力]]」へ。クレジットは使えません。領収書を取っておいてもらいます。'],
+ ['h','次に来局したとき、労災が確定していたら'],
+ ['n','w','**確定したことを、しっかり確認してからやります。**前の分まで変わります。まだ決まっていないときは、自費のままにします。'],
+ ['s','患者訂正で、保険種別を「00」→「96」に変える','前に作った自費の枠を選んでから、患者訂正を押します。'],
+ ['s','処方訂正で、前の分も変える','保険種別を変えてから、自費で入れた処方を、労災の枠に変えます。'],
+ ['s','返金する','通常の労災は、払ってもらった分を返金します。返金は、基本はクリニックの方針に合わせます。'],
+ ['s','様式の提出をお願いする','以後は、労災の枠で入力します。'],
+ ['h','注意すること'],
+ ['n','w','**返金まで、時間がかかります。**先に、患者さんに説明します。'],
+ ['h','公務労災（公務員のけが）のとき'],
+ ['l',['様式は、**勤め先ごとにちがう**。勤め先でもらって、持ってきてもらうように伝える','認定のあとも、**10割を窓口で**払ってもらう','請求は**紙**。基本は、治療が終わってから一括。（レセコンの入力は同じ。レセコンでは請求しない）','**認定された傷病名**と**治ゆ日**を、メモしておく']],
+ ['n','i','くわしくは「[[rw|労災（仕事中のけが）]]」へ。'],
+ ['n','w','国保や社保の枠を、訂正で「96」に変えません。別保険登録で、枠を増やします。'],
+ ['q',['レセプト・請求書の出し方。（確認待ち）']],
+ ['links',[['rw','労災（仕事中のけが）'],['e12','別保険登録'],['o3','自費の入力'],['g3','労災（用語集）']]]]);
+P('i1',5,'制度別対応の入口','既存内容の導線整理＋仮案','draft',[
+ ['s','どれに当たるか確認','公費・福祉／生活保護／自賠責／労災／学校のけが／自費。'],
+ ['s','入力担当へ引き継ぐ','受付で確認した書類と患者さんの申告を引き継ぎます。詳しい確認事項は下のリンクへ。'],
+ ['s','迷ったら薬剤師へ','適用や負担額が未確定のときは担当薬剤師に確認。事務だけで区分・金額を確定しない。'],
+ ['s','記録する','確認先・確認内容・保留事項を記録し、会計や書類作成へ引き継ぎ。'],
+ ['links',[['k1','公費ってなに？（やさしい説明）'],['r5','受給者証（公費）'],['r4','生活保護｜必要な情報の確認'],['r6','自賠・自費'],['r8','学校のけが｜受付時の注意']]],
+ Q(['制度ごとの書類保管場所、確認先、未確認時の会計'])]);
+P('i2',5,'保険・公費・氏名が変わったとき','下書き・要確認','draft',[
+ ['s','変更した証類・有効期間と本人情報を確認',''],
+ ['s','過去の登録は消さない','変更日と内容の経過を残します。（確認待ち）入力後、今回使う保険が反映されたか確認。'],
+ ['s','福祉・公費の上限情報','証の記載と登録内容を、別々に見比べます。'],
+ ['n','w','期限や所得区分の入れ方は、確認待ちです。証類と画面を見て、わからなければ薬剤師に聞きます。'],
+ Q(['期限の99年1月1日の入力対象欄','所得区分の反映と負担割合のルール'])]);
+P('th1',12,'調剤報酬改定と点数表','2年に1回の改定と、点数のまとめ','prep',[]);
+P('m1',6,'レジのレシート用紙交換','予備・カバー・巻き方向','ok',[
+ ['s','交換するレジを確認','写真の赤枠のレジが対象です。'],
+ ['s','予備のロールを用意','黒い袋に入っています。ここから新しいロールを出します。置き場所は、まわりのスタッフに聞きます。'],
+ ['s','ボタンを押してカバーを開ける','丸いボタンを押すと、カバーがパコッと開きます。中の使い終わったロールを取り出します。'],
+ ['s','新しいロールを入れ、紙を少し引き出す','巻き方向に要注意！ 写真と同じ向きに入れて、紙の先端を少し手前に出します。'],
+ ['s','蓋を閉じ、余分な紙を切る','紙を少し外に出したまま蓋を閉め、余分な紙を切り取ったら交換完了。']]);
+P('m2',6,'決済端末のレシート用紙交換','赤耳・予備・交換・紙送り','ok',[
+ ['s','赤い印が出たら交換の目安','レシートの両端に赤い印（赤耳）が出たら、新しいロールを用意します。'],
+ ['s','予備のロールを取りに行く','茶色い箱の中の、黒い袋に入ったロールを1個取り出して開封。置き場所は、まわりのスタッフに聞きます。'],
+ ['s','操作パネルを開き、古いロールを取り出す','画面部分の操作パネルを開けます。'],
+ ['s','新しいロールを入れる','写真と同じ巻き方向にセット。本体に貼ってある案内図も確認。'],
+ ['s','先頭の注意書き部分を切り取る','赤い注意書きが印刷された部分を、ミシン目に沿って切ります。'],
+ ['s','白い紙を外へ出して閉じる','紙の先端を少し手前に出したまま、操作パネルを閉じます。指を挟まないように！'],
+ ['s','「紙送り」を押して確認','画面右下の「紙送り」を押し、紙が正常に出れば完了。余分な紙は切り取ります。']]);
+P('m3',6,'カラープリンターのインク交換','取り外し方・ロック解除・予備','ok',[
+ ['s','交換するプリンターを確認','レセコン画面の上にある白いプリンターです。写真の赤枠を見てください。'],
+ ['s','右側のカバーを開ける','正面の右側のカバーを開けます。中に4色のインクが並んでいるので、交換する色を確認。'],
+ ['s','インクの上部を下に押す','「カチッ」と音がしたら、ロックが外れた合図です。'],
+ ['s','手前に引き抜く','「下に押す → カチッ → 手前に引き抜く」の順番。ロックが外れる前に、無理に引っ張らないで。'],
+ ['s','予備のインクを取りに行く','置き場所は、まわりのスタッフに聞きます。'],
+ ['s','同じ色を選ぶ','取り外したインクと同じ色の箱を取り出します。'],
+ ['n','d','ここまでが「取り外し方と予備」です。新しいインクの取り付け・交換後の確認は、手順を確認してから追加します。']]);
+P('m4',6,'廃インクボックスの交換','取り外し・予備・取り付け・報告','ok',[
+ ['n','i','つまむ → 引き出す → 新しいものを差し込む → 使用済みを箱に入れて報告。'],
+ ['s','黒いつまみを持つ','右側のカバーを開け、4色のインクの下にある廃インクボックスの黒いつまみを持ちます。'],
+ ['s','手前に引き出す','つまんだまま手前に引いて取り外します。'],
+ ['s','予備を用意','「RICOH SG廃インクボックス IC 41」と書かれた茶色い箱。置き場所は、まわりのスタッフに聞きます。'],
+ ['s','箱と袋を開ける','袋・緩衝材から新しいボックスを出します。'],
+ ['s','新しいボックスを差し込む','取り外した場所へ差し込み、右側のカバーを閉じます。'],
+ ['s','使用済みを箱に入れ、メモを付けて報告','古いボックスを箱に入れ、交換したと分かるメモを貼り、担当の先生へ報告。空箱だけにしないこと。例：「廃インクボックスを交換しました。よろしくお願いします。」'],
+ ['extraimg','参考写真',['waste_ink-note']]]);
+P('m5',6,'白黒プリンターの交換（RICOH P 501）','トナー／ドラム','ok',[
+ ['n','i','対象はRICOH P 501。トナーとドラムは組み合わせて入っています。交換する部品と、そのまま使う部品を、各ページで確認できます。'],
+ ['links',[['m5a','トナーの交換（新しいトナー＋今までのドラム）'],['m5b','ドラムの交換（新しいドラム＋今までのトナー）']]]]);
+P('m5a',6,'白黒プリンター｜トナーの交換','新しいトナー＋今まで使っていたドラム','ok',[
+ ['n','i','最初に：トナーとドラムは別の部品です。プリンターには組み合わせた状態で入っているので、どちらを交換するときも、まずセット全体を取り出して二つに分けます。'],
+ ['n','y','分けた状態：上＝ドラム（緑色の筒がある側）／下＝トナー（青い持ち手がある側）。緑色の筒の表面には触らず、持ち手や外枠を持って作業します。'],
+ ['extraimg','分離した状態',['mono_sep']],
+ ['s','交換するプリンターを確認','白黒プリンター「RICOH P 501」が対象。コピー機やカラープリンターと取り違えないよう、外観と正面の表示を確認します。'],
+ ['s','前面カバーを開ける','トナーとドラムのセットが見える状態にします。手前の青い持ち手を使います。'],
+ ['s','セット全体を斜め上に取り出す','青い持ち手を持ち、手前の斜め上へゆっくり引き出します。トナーだけでなく、ドラムも一緒に取り出します。'],
+ ['s','黄緑色のボタンを押してロックを外す','取り出したセットを安定した場所に置き、黄緑色の「PUSH」ボタンを「カコッ」とロックが外れるまでしっかり押します。'],
+ ['s','トナーとドラムをゆっくり分ける','ドラムの外枠を片手で押さえ、もう一方の手で青い持ち手を持って、トナーをゆっくり外します。ドラムごと持ち上がらないよう支えながら。'],
+ ['s','新しいトナーを保管場所から取り出す','青と白の細長い箱が目印です。置き場所は、まわりのスタッフに聞きます。'],
+ ['s','トナーの箱を確認して開ける','写真と同じ青と白の箱から新しいトナーを取り出します。今までのドラムは交換せず、そのまま使います。箱は使用済みトナーを入れるために残します。'],
+ ['s','新しいトナーを今のドラムに取り付ける','ドラムの外枠を押さえ、新しいトナーを元と同じ向きにはめ込みます。緑色のつまみが「カチッ」とロックされるまでしっかり。'],
+ ['s','セットを元の位置へ戻す','取り出したときと逆の動きで、上から下へ滑り込ませるようにゆっくり入れます。'],
+ ['s','奥まで収まったことを確認','十分に入っていないと、カバーが閉まりません。'],
+ ['s','前面カバーを閉じる','閉まらないときは無理に押さず、セットの収まりを確認します。'],
+ ['s','使用済みの部品を箱に入れ、担当の先生へ報告','使用済みトナーを箱に入れ、交換したと分かるメモを添えて報告。メモ例：「白黒プリンターのトナーを交換しました。箱の中は使用済みです。確認をお願いします。」']]);
+P('m5b',6,'白黒プリンター｜ドラムの交換','新しいドラム＋今まで使っていたトナー','ok',[
+ ['n','i','最初に：トナーとドラムは別の部品です。どちらを交換するときも、まずセット全体を取り出して二つに分けます。'],
+ ['n','y','分けた状態：上＝ドラム（緑色の筒がある側）／下＝トナー（青い持ち手がある側）。緑色の筒の表面には触らず、持ち手や外枠を持って作業します。'],
+ ['extraimg','分離した状態',['mono_sep']],
+ ['s','交換するプリンターを確認','白黒プリンター「RICOH P 501」が対象。コピー機やカラープリンターと取り違えないように。'],
+ ['s','前面カバーを開ける','トナーとドラムのセットが見える状態にします。手前の青い持ち手を使います。'],
+ ['s','セット全体を斜め上に取り出す','青い持ち手を持ち、手前の斜め上へゆっくり引き出します。'],
+ ['s','黄緑色のボタンを押してロックを外す','セットを安定した場所に置き、黄緑色の「PUSH」ボタンを「カコッ」とロックが外れるまでしっかり押します。'],
+ ['s','トナーとドラムをゆっくり分ける','ドラムの外枠を片手で押さえ、青い持ち手を持ってトナーをゆっくり外します。'],
+ ['s','新しいドラムの保管場所を確認','置き場所は、まわりのスタッフに聞きます。箱を見つけたら、次のとおり、箱の表示も確認してください。'],
+ ['s','「RICOH ドラムユニット P 500」の箱を選ぶ','箱の表示を確認します。上にある「SG廃インクボックス IC 41」は別の部品なので取り違えないこと。箱に印刷された交換手順もあるので、開封・取り付け時は付属の説明も確認。'],
+ ['s','ドラムだけを新しいものに入れ替える','箱から新しいドラムを取り出します。先ほど分けたトナーは、そのまま使います。古いドラムは箱へ戻します。'],
+ ['s','今のトナーを新しいドラムに取り付ける','新しいドラムの外枠を押さえ、今までのトナーを元と同じ向きにはめ込みます。緑色のつまみが「カチッ」とロックされるまで。'],
+ ['s','セットを元の位置へ戻す','取り出したときと逆の動きで、上から下へ滑り込ませます。'],
+ ['s','奥まで収まったことを確認','十分に入っていないと、カバーが閉まりません。'],
+ ['s','前面カバーを閉じる','閉まらないときは無理に押さず、セットの収まりを確認します。'],
+ ['s','使用済みの部品を箱に入れ、担当の先生へ報告','使用済みのドラムを箱に入れ、交換したと分かるメモを添えて報告。メモ例：「白黒プリンターのドラムを交換しました。箱の中は使用済みです。確認をお願いします。」']]);
+P('m6',6,'薬袋プリンター｜トナー交換','チャット説明あり・写真統合待ち','draft',[
+ ['s','薬袋プリンターを確認','RICOH P 501の白黒プリンターと取り違えない。'],
+ ['s','前面のカバーを開ける','右側のボタンを押して開けます。中のトナーを手で持って、そのまま手前へ引き出します。'],
+ ['s','新しいトナーを出す','箱から取り出します。取り付ける前に振る。置き場所は、まわりのスタッフに聞きます。'],
+ ['s','元の位置へ戻す','しっかり収まったことを確認して、カバーを閉じます。'],
+ Q(['振る方向・回数、開封時の保護材の有無を現物で確認','使用済み品の保管・報告方法'])]);
+P('m7',6,'シーラー｜ロール交換（保留）','保留','draft',[
+ ['n','i','対象はカラープリンターの隣のシーラー。'],
+ ['n','d','交換直後のため、次回の交換時に写真と説明を集めます。ロールの向き、通し方、機械の操作は、まだ確定していません。']]);
+P('t1',7,'在庫管理｜4種類共通の流れ','対象4種類は確定・流れは仮案','draft',[
+ ['n','i','対象は 飴・OTC医薬品・衛生用品・飲料水 の4種類。事務マニュアルの在庫管理には、処方箋医薬品を含めません。'],
+ ['s','（仮案）数える','売場と保管場所の在庫を、同じ商品・規格・数え方で確認。'],
+ ['s','（仮案）足りないものを伝える','残数、期限、破損、入荷待ちを確認し、補充・発注が必要なものを担当者へ。'],
+ ['s','（仮案）届いたら照合','届いた品と伝票の品名・規格・数量を見比べ、違いがあれば担当者へ。'],
+ ['s','（仮案）しまう・記録','決められた場所へ保管・陳列し、期限や残数の記録を更新。'],
+ Q(['確認頻度、担当者、保管場所、発注先','補充の目安、発注の承認者、在庫記録の保存先','販売品と無料提供品、返品・破損・期限切れの扱い'])]);
+P('t2',7,'飴の在庫確認・補充','仮案・要確認','draft',[
+ ['n','d','以下は店舗運用の確認前の仮案です。共通の流れと合わせて確認してください。'],
+ ['s','販売用かサービス用かを分けて数える',''],
+ ['s','数える単位を統一','袋・個・箱のどれで数えるか。'],
+ ['s','賞味期限と包装の状態を確認','補充担当へ伝えます。'],
+ Q(['取扱商品、無料提供の有無、補充の目安、購入先'])]);
+P('t3',7,'OTC医薬品の在庫確認・補充','仮案・要確認','draft',[
+ ['n','d','以下は店舗運用の確認前の仮案です。'],
+ ['s','商品名・規格・容量ごとに数える','売場と保管場所の数を確認。'],
+ ['s','使用期限と包装の状態を確認',''],
+ ['s','新しい商品が来たら','登録と会計区分の確認を、担当薬剤師へ依頼。'],
+ ['n','w','販売後の減数方法は未確定です。「戻し」操作は、目的が確認されるまで確定手順にしないでください。'],
+ Q(['在庫表の有無、販売後の反映、期限確認頻度、発注担当'])]);
+P('t4',7,'衛生用品の在庫確認・補充','仮案・要確認','draft',[
+ ['n','d','以下は店舗運用の確認前の仮案です。'],
+ ['s','種類・サイズ・容量の違いを区別して数える',''],
+ ['s','包装の破れや汚れ、期限表示を確認',''],
+ ['s','販売用と業務用を分けるか確認',''],
+ Q(['取扱品目、販売用と業務用の範囲、保管場所、購入先'])]);
+P('t5',7,'飲料水の在庫確認・補充','仮案・要確認','draft',[
+ ['n','d','以下は店舗運用の確認前の仮案です。'],
+ ['s','数える単位を決める','本数とケース数を混同しない。'],
+ ['s','保管場所ごとに確認','常温・冷蔵など。'],
+ ['s','賞味期限、容器の破損・漏れ、補充の必要性を確認',''],
+ Q(['販売用・サービス用・職員用の対象範囲、補充基準、購入先'])]);
+P('b1',8,'学校のけが｜書類作成の流れ','調剤報酬明細書（別紙3(7)）を、手書きする','claude',[
+ ['s','用紙を受け取る','学校からもらった「調剤報酬明細書（別紙3(7)）」を、患者さんから受け取ります。持っていない人には、学校でもらうように伝えます。'],
+ ['s','様式を確かめる','患者さんが、まちがえてクリニック用の様式を持ってくることがあります。そのときは「様式がちがいます」と伝えます。'],
+ ['img',['gakko_yoshi'],'調剤薬局用の用紙です。赤い枠の「別紙3(7)」と「調剤報酬明細書」が目印です。（学校名は、かくしてあります）'],
+ ['s','事務が、手書きする',''],
+ ['s','はんこを押して、渡す',''],
+ Q(['記入の例と、点数を見る画面（確認待ち）','はんこの種類と、置き場所（確認待ち）','控えの残し方（確認待ち）']),
+ ['links',[['o1','学校のけがの入力'],['r8','受け取るときの注意・学校のけが']]]]);
+P('b2',8,'伝票・書類を受け取ったとき','下書き・確認待ち','draft',[
+ ['s','種類を確認','書類の種類、対象日・対象商品、依頼された処理。'],
+ ['s','調剤室へ渡す','新しく購入した薬と伝票を調剤室へ渡して登録を依頼し、戻った伝票を綴じます。（確認待ち。OTCも同じかも、確認待ち）'],
+ ['s','決まっていない書類は担当へ確認','提出先・期限・保管場所が決まっていないとき。'],
+ ['s','処理済みと未処理を区別して引き継ぐ',''],
+ Q(['書類の種類ごとの保存先と担当','OTC伝票と飴・衛生用品・飲料水の伝票は同じ管理か'])]);
+P('xo1',9,'入力・機器で止まったときの引き継ぎ','下書き・要確認','draft',[
+ ['s','どこで止まったか整理','どの患者・処方・機器で、どの画面・工程から止まったか。'],
+ ['s','伝える','エラー文、直前の操作、未保存かどうかを、入力担当者・薬剤師へ。'],
+ ['n','w','強制確定や電源操作、患者情報の保守画面を使う対応は、この仮案からは行いません。確認済みの店舗手順か、保守担当の案内に従ってください。'],
+ ['s','交代するとき','途中の処理・確認済み事項・次に必要な作業を伝える。'],
+ Q(['保守の現在の連絡先と受付時間','連絡する担当者、停止時に残す情報、代替の業務'])]);
+P('g1',10,'AG（オーソライズドジェネリック）','用語','ok',[
+ ['n','i','先発医薬品メーカーの許諾を受けたジェネリック医薬品です。一般的には、有効成分だけでなく、原薬・添加物・製造方法なども先発品と同じです。'],
+ ['n','y','製造工場や製造技術などが異なる場合もあります。']]);
+P('g2',10,'選定療養費制度（長期収載品）','用語','ok',[
+ ['n','i','対象の先発医薬品を患者さんの希望で選ぶ場合、通常の保険の自己負担とは別に「特別の料金」がかかる制度です。'],
+ ['n','y','医療上の必要性がある場合や、供給事情などで後発品を用意できない場合は、特別の料金はかかりません。'],
+ ['h','「長期収載品」って、どういう意味？'],
+ ['l',['収載（しゅうさい）：薬の値段の一覧表（薬価基準）に載ること。','長期：載ってから、長い年月がたっていること。','品：薬のこと。','つまり「値段の一覧表に載ってから長く経った先発品」のことです。']],
+ ['h','患者さんへの説明のしかた（後期高齢の方向け）'],
+ ['s','個人の希望で先発品を選んだ場合','「ご自分の希望で[[g10|先発品]]（元のお薬）を選ばれる場合、いまの国の制度で、一部ご自分の負担が出ます。」'],
+ ['s','差額の半分が自己負担','「[[g10|先発品]]と[[g11|ジェネリック]]の値段の差の、半分と消費税をご負担いただきます。いつもの1割〜3割の保険の負担とは別で、保険がきかない、全額ご負担のお金です。」'],
+ ['s','AGをすすめる','「[[g1|AG]]という、先発品とほとんど同じ中身の[[g11|ジェネリック]]なら、かかりません。いかがですか？」（AGがある薬のとき）'],
+ ['n','y','説明のときは、金額を先に言います。「いくらくらい上がるか」が、いちばん知りたいことです。'],
+ ['h','どのくらいかかる？（ざっくり）'],
+ ['n','i','特別の料金は、先発品とジェネリックの値段の差の、半分くらい（2026年6月から）です。さらに消費税がかかります。ふだんの1割〜3割の負担とは別に、払ってもらいます。'],
+ ['l',['値段の差が1錠10円の薬：1日1錠・30日分で、約170円','値段の差が1錠40円の薬：1日1錠・30日分で、約660円','値段の差が1錠100円の薬：1日1錠・30日分で、約1,650円','1日2錠なら2倍、3錠なら3倍です']],
+ ['n','d','上の金額は、わかりやすくするための例です。実際は薬ごとに、値段の差がちがいます。いくらになるかは、メルフィンの画面で確認して、お伝えします。'],
+ ['n','y','ジェネリックが何種類かあるときは、いちばん高いジェネリックとの差で計算します。薬代以外の費用（調剤の費用など）は、いつもと同じです。'],
+ ['h','かからない場合'],
+ ['l',['医師が「先発品でなければいけない」と、医療上の必要があると判断したとき','ジェネリックの在庫がない・手に入らないなど、薬局の事情で用意できないとき']],
+ ['n','w','「ジェネリックが苦手」「昔から使っているから」は、患者さんのご希望になります。特別の料金がかかります。使いわけに迷うときは、薬剤師に聞きます。'],
+ ['links',[['e17','選定療養費の入力（e17）']]]]);
+P('g10',10,'先発医薬品','用語','ok',[
+ ['n','i','製薬会社が新しく開発して、薬として、世の中にはじめて出した商品です。「先発品」「新薬」とも呼びます。'],
+ ['l',['開発に長い年月とお金（開発費・宣伝費など）がかかっているので、値段はジェネリックより高めです。','特許で守られる期間は、約10年くらいです。','特許の期間が終わると、ほかの会社が同じ成分のジェネリックを作れます。']]]);
+P('g11',10,'ジェネリック医薬品（後発医薬品）','用語','ok',[
+ ['n','i','先発医薬品の特許の期間が終わったあとに、ほかの製薬会社が、同じ成分で作って出した薬です。「ジェネリック」「後発品」とも呼びます。'],
+ ['l',['先発品のような大きな開発費がかからないので、値段は先発品より安くなります。','有効成分と量は、先発品と同じです。','大きさ・味・添加物などは、先発品とちがうことがあります。','先発品を希望すると、制度によって特別の料金がかかることがあります。']]]);
+P('pt1',11,'患者特記・患者メモ','患者さんの画面の欄。使い方は確認待ち','draft',[
+ ['goal','患者さんの入力画面の右側にある、「患者特記」と「患者メモ」の欄のページです。'],
+ ['n','i','「ジェネリック・先発・メーカーの確認」で見るのは、「患者コメント」の欄だけです。'],
+ ['n','d','これまでの聞き取りでは、「患者特記」と「患者メモ」は使っていないようです。でも、言い切れないので、確認待ちです。'],
+ Q(['疑問1：あおい薬局では、「患者特記」「患者メモ」を使っているか。','疑問2：使うとしたら、何を書くのか。誰が書くのか。','疑問3：「患者コメント」と、どう使いわけるのか。']),
+ ['links',[['n11','患者コメント・患者特記・申し送り'],['e10','ジェネリック・先発・メーカーの確認']]]]);
+P('pt2',11,'AG（オーソライズドジェネリック）の今後','2026年10月からの薬価のルール変更','ok',[
+ ['goal','2026年10月から、AGの薬価（国が決める薬の値段）のルールが変わります。AGがこれからどうなっていくのかを、まとめたページです。'],
+ ['n','d','ニュースや業界のサイトで調べて、わかったことをまとめました。出典は、いちばん下にあります。'],
+ ['n','i','結論：2026年10月以降に、新しく薬価がつくAGは、先発品と同じ値段になります。値段が安いのがAGの強みでしたが、それがなくなるので、新しいAGは出にくくなると見られています。'],
+ ['h','何が変わる？'],
+ ['l',['これまで：AGの薬価は、先発品の約50%（または40%）でした。','これから：新しく薬価がつくAGは、先発品と同じ薬価になります。','時期：2026年10月以降に薬価がつく薬から。2026年6月までにつく薬は、これまでのルール（経過措置）です。','すでにあるAG：そのまま残ります。']],
+ ['h','薬価改定のときも変わる'],
+ ['l',['薬価改定のとき、先発品とAGの値段を、ならして1つにそろえます（価格帯の集約）。','AGだけを安くして競争すると、先発品の薬価まで下がることがあります。そのため、AGの会社は、値段で競争しにくくなります。']],
+ ['h','これから、どうなる？（見込み）'],
+ ['l',['新しく出るAGは、少なくなると見られています。','すでにあるAGは残ります。ただし、いつまで残るかは、わかりません。','「そのうちなくなっていく」というのは、業界の見方（予想）で、決まったことではありません。']],
+ ['links',[['g1','AG（オーソライズドジェネリック）とは'],['g2','選定療養費制度（長期収載品）'],['https://www.yakuji.co.jp/entry126943.html','出典：薬事日報（厚労省の方針案）'],['https://www.jga.gr.jp/information/jga-news/2026/214/01.html','出典：日本ジェネリック製薬協会 JGA-NEWS'],['https://mediklect.co.jp/medi-up/news-drug-price-revision-2026-g1-rule-shortening-generic-exclusion/','出典：メディクレクト（令和8年度薬価改定）'],['https://www.ygken.com/2026/02/2026ag.html','出典：YG研究会（適用時期・経過措置）']]]]);
+P("dn1",11,"1　保険を選ぶ画面（保険を複数持つ人）","入力ページ（QRあり・QRなし共通） 1／9","claude",[["n", "i", "QRあり・QRなしの、どちらからでも、引換番号が入ったあとは、ここに来ます。"], ["m", "「保険を選ぶ画面」が出たときだけ。出なければ、そのまま2へ。"], ["n", "i", "※この画面は、**保険を複数持っている人**に出ます。"], ["img", ["den_n_hoken"], ""], ["fl", ["枠が**複数**並ぶ。**① ②**", "**処方箋と照らして、合う保険**の枠を選ぶ。", "**③ 確定**を押して、処方入力画面へ進む。"]], ["n", "w", "合う枠がない（違う）ときは、**「患者訂正」→「別保険登録」**で、枠を増やします。"], ["n", "y", "**どの保険を使っていいかわからないとき**\n複数の保険を持っている既存の患者さんで、どの保険を使っていいかわからないときは、**別保険を立てて**、そこに入力して、あとで考えます。\n・今までの保険を「訂正」で直さない。直すと、**全部のレセプトに反映されてしまいます。**\n・**割合だけは、必ず合わせる。**"], ["n", "i", "**「割合が違います」と出たとき**\n所得区分が変わっていれば、ふつうに出ます。迷ったら、**処方箋に書いてある割合に合わせます。**病院が、先にその割合でお金をもらっているはずだからです。くわしくは、あとで調べます。"], ["sh", "新しく保険を登録するとき"], ["n", "i", "保険番号が変わった人・公費が増えた人（枠がない人）には、**「新しく保険を登録しますか？」**と出ます。**「はい」**を押すと、**別保険登録**の画面になります。"], ["img", ["den_n_betsu"], "① 「別保険登録」と出ている"], ["p", "**処方箋・引換券を見ながら**、次を入れる。"], ["fl", ["**② 保険者番号**", "**③ 記号・番号**", "**④ 枝番**", "**⑤ 本人家族**", "**⑥ 保険区分**（画面では「保険負担区分」）", "**⑦ 保険種別**"]], ["small", "「職務事由」は、ふだん触らない。"], ["p", "入れ終わったら {{確定}} ボタンか {{F12}} を押す。\n→ そのまま**処方入力画面**に進む（2へ）。"], ["sh", "⑧ 公費があるとき"], ["n", "i", "引換番号でもQRでも、公費は**自動で入ります。**{{Enter}} で確定していきます。"], ["p", "**QRも引換番号もないとき**は、公費を手で入れます。\n**第一公費**に、**負担者番号**と**受給者番号**の**両方**を入れます。**受給者証をお借りして**、見ながら入れます。"], ["n", "i", "公費が複数ある人は、**ケースバイケース**です。"], ["sh", "⑥ 保険区分・⑦ 保険種別は、どう選ぶ？"], ["n", "i", "**資格確認書か、処方箋を見て選びます。**\n処方箋に、割合なども書いてあります。基本は、それを見ます。"], ["n", "i", "確認したいとき、疑問があるときは、**資格確認ボタン**を押してもかまいません。"], ["n", "i", "マイナ受付が済んだ新患さんは、押さなくても、**資格確認の画面が、自動で出ます。**くわしくは、[[sk1|資格確認の画面（差異確認）]]へ。"], ["n", "i", "ごくまれに、資格確認ができない人がいます。そのときは、資格確認書を見て、手で入れます。"], ["links", [["sk1", "資格確認の画面（差異確認）"], ["e12", "別保険登録"], ["k0", "公費入力"]]], ["one", "処方箋と合う保険を選ぶ。わからなければ、別保険を立てて、割合だけ合わせる。"]]);
+P("dn2",11,"2　処方入力画面を見る","入力ページ（QRあり・QRなし共通） 2／9","claude",[["m","QRを読み込んで問題がなければ、この画面が出る。"],["img",["den_n_nyuryoku"],"① 保険の情報　② 今回の処方　③ 過去の処方"],["sh","新しい処方のとき"],["n","i","薬の欄に、**/ｱﾑﾛ** のように入れて、{{Enter}} を押すと、**薬を選ぶ画面（薬品検索）**が出ます。**「/」から入れるのは、一般名処方のとき**です。"],["pair",[["「/」を入れたとき","**一般名＋薬剤名の2行**で出る。"],["「ｱﾑ01」のようなコードのとき","**薬剤名だけの1行**で出る。"]]],["n","d","**確認待ち**\n・QRのときは、薬の欄に数字のコードが出ている。\n・{{Enter}} で進むと、コードが「実行」される、という言い方。"],["sh","薬を選ぶ画面"],["p","**薬品検索**の画面で、薬を選ぶ。"],["img",["den_n_sentaku"],"① 選ぶ薬の行　② **★** の列"],["p","薬を選んだら、{{F12}} 確定を押す。"],["n","i","**★**は、**薬局でよく使っている商品**です。★がない薬は、**あまり使わない薬**か、**初めて使う薬**です。"],["sh","Do処方のとき"],["p","画像のように、**すでに選ばれた薬**が入って出る。"],["n","i","**Doなのに薬が入っていないとき**\n・**コードを入れなおす**。\n・または、Doなら、**前回の処方を引っ張ってくる**。引っ張り方は、[[e30|Do処方のレセコン入力]]へ。"],["n","d","**まだ書けていない所**\nDoで薬が入っていない本当の原因。"],["one","新しい処方は、「/ｱﾑﾛ」などを入れて Enter。薬品検索で薬を選ぶ。"]]);
+P("dn3",11,"3　指示書と画面を照合する","入力ページ（QRあり・QRなし共通） 3／9","claude",[["n","i","**電子処方箋**は、**指示書が自動で出ます。** それを見ながら、画面と**一通りすべて見比べます。**"],["n","i","**間違いを見つけたら**、**選びなおして、入れなおします。**"],["n","i","紙の処方箋のときは、処方箋のコピーを取るだけです。原本は調剤室へ回し、コピーでチェックしながら入力します。"],["n","d","**確認待ち（指示書が出ないとき）**\n手で出力する、具体的な操作。まだ書けていません。\n（レセコンから手で出力できる、という話があります）"],["n","d","**確認待ち**\n・Do処方でも、紙とレセコンの照合は省略しない。\n・チェックの色や付け方は、自由。\n・照合が終わったら {{F12}} 確定 → 監査画面へ。"],["one","一通りすべて見比べる。間違いは、選びなおす。"]]);
+P("dn4",11,"4　監査結果・処方箋枚数","入力ページ（QRあり・QRなし共通） 4／9","claude",[["m","照合が終わって {{F12}} を押すと、**監査**の画面が出ることがある。"],["n","i","監査の画面：**他科重複**と**禁忌**だけ、**その場で薬剤師に確認してもらいます。**ほか（用法など）は、事務で進めてよいです。（{{F1}} **強制**）"],["img",["den_n_kansa"],"① エラーの種類（この画面では「用法」）　② F1 強制"],["p","エラーが**よく出る**。まず、**上の部分でエラーの種類**を見る。"],["pair",[["用法など","**事務で進めてよい。** {{F1}} 強制"],["他科重複・禁忌","**その場で、薬剤師に確認してもらう。**"]]],["n","w","**薬剤師へ**\n他科重複と禁忌は、事務だけで「問題なし」と決めて進めない。薬剤師の確認が終わってから進む。"],["m","そのあと、**処方箋の枚数**のウィンドウが出る。"],["p","**基本は「1」**でよい。確認できたら {{F12}} 確定。"],["n","i","処方せん枚数（「受付番号自動採番」の小窓）は、**基本「1」のまま**です。"],["n","i","**例外**：同じ病院で、診療科が**2つ**あるときは、**自動で「2」**になります。事務が直す必要はありません。→ [[ps3|同じ病院で、診療科が複数あるとき]]"],["n","i","処方せん枚数の小窓（「受付番号自動採番」）の写真は、[[e14|処方せん枚数]]にあります。"],["one","他科重複・禁忌は、その場で薬剤師へ。ほかは F1 強制で進めてよい。"]]);
+P("dn5",11,"5　先発品の使用理由","入力ページ（QRあり・QRなし共通） 5／9","claude",[["m","一般名処方で**先発品**を選んでいると、理由を選ぶ画面が出る。"],["n","i","先発品の使用理由：患者さんの希望なら**「患者の意向」**、在庫の都合なら**「保険薬局の備蓄」**を選びます。"],["img",["den_n_senpatsu"],"① 理由の4つ　② 確定 F12"],["p","**該当するものを選ぶ。**選んだら {{F12}} 確定。"],["l",["**患者の意向**","**保険薬局の備蓄**","**後発品後続品なし**","**その他**"]],["pair",[["患者さんの希望","→「患者の意向」"],["薬局の在庫の都合","→「保険薬局の備蓄」"]]],["n","d","**確認待ち**\n医療上の必要性・変更不可の指示・後発品がない、のときは、理由を薬剤師に確認する。「患者の希望」「在庫の都合」で代わりにしない。"],["n","i","**「その他」**は、基本、**選びません**。"],["n","i","**「後発品後続品なし」**は、基本「保険薬局の備蓄」で済ませているので、**あまり使いません**。まれに使うことがあるかもしれない、くらいです。"],["n","d","**まだ書けていない所**\n「在庫なし」を選ぶときの画面の写真。／選んだあとの画面。"],["sh","B｜薬を選んだ画面の「長」「理由」「変」"],["p","最初の処方入力画面の、薬の行を見る。"],["img",["den_n_cho"],"① 長　② 理由　③ 変"],["l",["**① 長**に**●**がある薬は、**選定療養の対象**（長期収載品）。","**② 理由**・**③ 変**の列（右の列）に、**「在庫なし」**や**「患希」**などの選択がある。"]],["n","i","薬の行の**「長」に●**がある薬は、選定療養の対象です。患者さんの希望は、**「変」の欄で「患希」**を選びます。在庫がないときは、**「理由」の欄で「在庫なし」を必ず選びます。**（選ばないと、選定療養になります）"],["pair",[["患者さんの希望","**③ 変**の欄で「患希」を選ぶ。"],["薬局の都合（在庫なし）","**② 理由**の欄で、必ず**「在庫なし」**を選ぶ。選ばないと、選定療養になってしまう。"]]],["n","d","**確認待ち**\n在庫がなくて先発しか使えない例：ボルタレンゲル、リンデロンV軟膏、ザイザルシロップ。"],["sh","C｜最後の金額"],["p","「料金の最終確認」で、**選定療養の金額**を確認する。"],["n","i","用語は[[g2|選定療養費制度（長期収載品）]]・[[g10|先発医薬品]]を見ます。"],["one","患者希望は「変」、在庫なしは「理由」で選ぶ。"]]);
+P("dn6",11,"6　手帳・来局歴（指導料）","入力ページ（QRあり・QRなし共通） 6／9","claude",[["m", "ここまで終わると、**指導料**の画面が出る。"], ["fl", ["**手帳のあり・なし**を確認する。\n（受付のときに、確認しています）", "**前回の来局**を見る。\n画面の**右側（過去処方情報）**に出ている。3か月以内かどうかを見る。", "上の3つから、合うものを選んで、{{F12}} 確定。\n「**3月内・手帳あり**」「**3月内・手帳なし**」「**3月外**」"]], ["img", ["den_n_shidou_w"], "左の赤い枠の3つから選びます。前回調剤日から3か月以上たっていたら「3月外」です。（この写真の日付なら「3月外」）"], ["tbl", ["3か月以内に来た？", "手帳", "選ぶもの"], [["来た", "あり", "3月内に来局あり、手帳あり（薬A）"], ["来た", "なし", "3月内に来局あり、手帳なし（薬B）"], ["来ていない", "―", "3月外（薬B）"]]], ["n", "i", "「服薬管理指導料」のチェックは、いつも付いたままで大丈夫です。"], ["one", "手帳と、前回の来局を見て選ぶ。→ F12"]]);
+P("dn7",11,"7　料金の最終確認","入力ページ（QRあり・QRなし共通） 7／9","claude",[["m","最後は**調剤録表示**の画面。**右下の料金欄**を見る。"],["n","i","最後の画面（調剤録表示）の右下で、**「保険外」と「選定療養」が0円か**を見ます。**特に、選定療養**に気をつけます。在庫の都合の先発品なら、**選定療養は0円**です。"],["img",["den_n_ryokin"],"① 保険外　② 選定療養　③ 合計請求額"],["n","w","**注意**\n**薬局の都合（在庫の関係）**で先発品を選んだときは、選定療養費は**0円**。"],["n","d","**確認待ち**\n・保険外は、軟膏壺など。・選定療養費は、ジェネリックのある先発品を希望した患者さんだけ。・在庫の都合なのに金額が出ていたら、入力を見直す。"],["n","d","**確認待ち**\nここが本当の最後のページ。この画面で {{F12}} 確定を押すと、最初から指定されている印刷物が、全部出る。右下の料金の内容は、調剤録に書かれて出てくる。"],["n","d","**まだ書けていない所**\n入力した覚えのない料金があったときの直し方。／「合計請求額」の確かめ方。"],["one","保険外と選定療養が0円か見る。特に、選定療養。"]]);
+P("dn8",11,"8　印刷物を変える（必要なときだけ）","入力ページ（QRあり・QRなし共通） 8／9","claude",[["n","i","**印刷物の出しなおし**：{{F8}} 印刷制御 → {{F5}} 指定患者 → {{F5}} クリア → 出したいものだけチェック → {{F12}}。上に赤い**「現在の患者のみ有効です」**があるときだけです。**F8「印刷」は押しません。**"],["n","d","**確認待ち**\n・印刷物の変更は、基本はしない。・薬剤師の監査で間違いを見つけて直したとき（薬の入力ミス→薬袋を出しなおす／手帳がないのに「あり」になっていた→調剤録を出しなおす）に使う。・そのまま確定しなおすと、全部の印刷物が出てしまう。"],["sh","必要なものだけ出す手順"],["fl",["**最終確認の画面**（調剤録表示）で、{{F8}} **印刷制御**を押す。",["img",["den_n_f8"],"F8 印刷制御"],"{{F5}} **指定患者**を押す。",["img",["den_n_f5shitei"],"① 押す：F5 指定患者　② 押さない：F8 印刷"],"**帳票発行指示**の画面が出る。上に赤く**「現在の患者のみ有効です」**と出ていることを確かめる。","はじめに、{{F5}} **クリア**を押して、**すべてのチェックを外す**。（便利）","出したいものだけに、**チェックを入れる**。\n例：**調剤録**だけ出したいなら、左の「**調剤録**」にチェック。\n**薬袋**も欲しいなら、薬袋の項目にもチェックを入れる。（チェックしたものだけが出る）",["img",["den_n_chouhyo"],"① チェックの欄　② 確定 F12"],"{{F12}} 確定。"]],["n","w","**この画面の F8「印刷」は押さない**"],["n","d","**確認待ち**\n「F8 印字制御」のあと、F8「印刷」を押すと、指定患者以外の印字制御になる。全体の設定になってしまい、ウインドウを閉じても、元に戻らない。"],["img",["den_n_zentai"],"「F8 印刷」を押したときの画面。上に赤いバーがない。"],["n","d","**まだ書けていない所**\n薬袋の項目の、画面での名前。"],["one","今回だけ変えるときは F5「指定患者」。F8「印刷」は押さない。"]]);
+P("dn9",11,"9　確定して印刷する","入力ページ（QRあり・QRなし共通） 9／9","claude",[["n","d","**確認待ち**\n確定の前に、処方内容・必要な印刷物・選定療養費・保険外の費用の4つが済んでいるか確かめる。確定を押すと、帳票発行指示の画面で、左にチェックがあるものが印刷される。"],["p","最終画面の上にある {{F12}} 確定 を押す。"],["img",["den_n_zentai"],"チェックの付いた帳票"],["small","この画面の例：チェックが付いているのは、調剤録／領収証／服薬カード［薬情］（薬品毎）／薬品名ラベル［手帳］／保険調剤明細書／薬袋印字機。"],["n","i","F12で確定して印刷が出たあとは、**印刷物を確認して、薬剤師（調剤室）へ回します。**"],["one","F12 で、左にチェックがある帳票が出る。"]]);
+P("dn0",11,"電子処方箋の入力手順","QRの有無・既存／新患で分けた手順","claude",[["goal","電子処方箋の入力の手順です。まず、患者さんが既存か新患か、QRコードがあるかないかで、見るページを選びます。そのあとは、どれも同じ「入力ページ」に進みます。"],["ask","患者さんは、既存ですか？ 新患ですか？","QRコードが、あるかないかも見ます。"],["h","① 既存の患者さん"],["a",[["QRあり","g","QRコードがある","QRを読み取る","de1",1],["QRなし","o","QRコードがない","呼び出す → 引換番号を入れる","de2",1]]],["h","② 新患さん（はじめて来た人）"],["a",[["QRあり","g","QRコードがある","QRを読む → 登録画面 → 確認して確定","de3",1],["QRなし","o","QRコードがない","F5 患者登録 → 呼び出す → 引換番号","de4",1]]],["h","③ 入力ページ（どれも共通）"],["links",[["dn1","1　保険を選ぶ画面（保険を複数持つ人）"],["dn2","2　処方入力画面を見る"],["dn3","3　指示書と画面を照合する"],["dn4","4　監査結果・処方箋枚数"],["dn5","5　先発品の使用理由"],["dn6","6　手帳・来局歴（指導料）"],["dn7","7　料金の最終確認"],["dn8","8　印刷物を変える（必要なときだけ）"],["dn9","9　確定して印刷する"]]],["h","困ったとき・関連"],["links",[["sk1","資格確認の画面（差異確認）"],["sk2","区分が変わったときの返戻（確認待ち）"],["k4","福祉医療｜こども福祉（0円）の入力"],["e3","同じ医療機関の複数の引換番号"],["e7","患者登録済みなのに電子処方箋を取得できないとき"],["e2","（参考）既存の患者さんを呼び出す・新規登録（e2）"]]],["n","d","まだ書けていない所と、写真待ちの所は、各ページの中に、点線の箱で残してあります。"]]);
+P("de1",11,"QRコードがある｜既存の患者さん","電子処方箋の入力手順（既存・QRあり）","claude",[["goal","電子処方箋で、QRコードがあって、すでに登録してある患者さんのときです。"],["n","i","画面の右上のボタン（「引換番号あり」／「引換番号なし」）は、**目で見て、電子処方箋か紙の処方箋かを確かめてから、押します。**"],["img",["den_n_nashi","den_n_ari"],"上：「引換番号なし」　下：「引換番号あり」"],["fl",["QRコードを**バーコードリーダー**で読み込む。","自動で読み込まれる。→ **入力ページ**へ。"]],["links",[["dn1","入力ページへ"]]],["h","こんなときは"],["links",[["de2","QRコードを読み取れない → QRコードがない（既存）へ"],["e7","患者さんの枠があるのに、電子処方箋を取得できない"]]],["one","QRを読む。"]]);
+P("de2",11,"QRコードがない｜既存の患者さん","電子処方箋の入力手順（既存・QRなし）","claude",[["goal","電子処方箋で、QRコードがない（または読み取れない）、すでに登録してある患者さんのときです。患者さんを手で呼び出して、引換番号を手で入れます。"],["mini","A","右上のボタン"],["n","i","画面の右上のボタン（「引換番号あり」／「引換番号なし」）は、**目で見て、電子処方箋か紙の処方箋かを確かめてから、押します。**"],["img",["den_n_nashi","den_n_ari"],"上：「引換番号なし」　下：「引換番号あり」"],["mini","B","患者さんを呼び出す"],["p","**検索条件**の欄に、**生年月日**か**名前**を入れる。"],["small","写真をタップすると、大きく見えます。"],["img",["den_n_search"],"検索条件と患者の行"],["pair",[["生年月日で探す","和暦の**年（2桁）**のあとに、**月日**。\n**令和でも昭和でも区別しない。**年の数字が同じなら出る。\n例：令和04年04月01日 → **040401**"],["名前で探す","**カタカナ**で、苗字と名前の間に**スペース**を入れる。\n半角は、入れると自動で半角になる。\n例：アオイ タロウ"]]],["n","d","**確認待ち**\n「月日は、前の数字だけでも探せる」（画面の説明より）。"],["n","i","名前の探し方・生年月日の探し方・半角は自動、の3つは、合っています。"],["p","出てきた一覧に、**その患者さんの行**があるか見る。"],["br","no","行がない → 新患さん",["はじめて来た患者さんです。先に、患者さんの枠を作ります。"],false,"→ [[de4|QRコードがない｜新患さん]]へ"],["mini","C","引換番号を入れる（行があるとき）"],["fl",["その患者さんの行を**選ぶ**。","**「引換番号入力」**の画面が出る。","**引換番号**の欄に番号を入れる。","入れ終わったら {{F12}} 確定。",["img",["den_n_hikikae"],"引換番号入力の画面"],"→ **入力ページ**へ。"]],["links",[["dn1","入力ページへ"]]],["n","w","**注意：電子処方箋を読みにいかないとき**\n次のどれかが、少しでも違うと、読みにいきません。\n・名前（漢字の間違いなど）\n・保険番号・枝番\n・電子処方箋の**引換番号**\n引換番号は、処方箋をよく見て入れる。"],["n","w","**入力が合っているのに、読めないとき**\n次のことが考えられます。**薬剤師に伝えます。**\n・FAXで、別の薬局に行っている\n・別の薬局で、引換番号が使われている\n・クリニックの訂正で、引換番号が変わっている"],["one","呼び出して、引換番号を手で入れる。行がなければ、新患さんへ。"]]);
+P("de3",11,"QRコードがある｜新患さん","電子処方箋の入力手順（新患・QRあり）","claude",[["goal","電子処方箋で、QRコードがあって、はじめて来た患者さん（新患）のときです。QRを読むと、新患さんの登録画面まで、自動で進みます。"],["n","i","新患さんとわかったら、その場で問診票を渡します。くわしくは[[e10|ジェネリック・先発・メーカーの確認]]へ。"],["n","i","画面の右上のボタン（「引換番号あり」／「引換番号なし」）は、**目で見て、電子処方箋か紙の処方箋かを確かめてから、押します。**"],["img",["den_n_nashi","den_n_ari"],"上：「引換番号なし」　下：「引換番号あり」"],["fl",["QRコードを**バーコードリーダー**で読み込む。","**新患さんの登録画面**まで、自動で進む。\n読めれば、**名前・保険番号・保険区分・福祉番号・公費番号**が、自動で入る。\n（マイナカードで受付をしていなくても、同じ）","パッと見て、**確認**する。","{{確定}} を押す。登録される。","**マイナカードで受付をしたときだけ**、**資格確認の画面**（患者情報一覧ともいう）が出る。\n自分が入れたものと**違いがあれば、ここで直す**。\nくわしくは、[[sk1|資格確認の画面（差異確認）]]へ。","→ **入力ページ**へ。"]],["links",[["dn1","入力ページへ"],["sk1","資格確認の画面（差異確認）"],["kh1","国保の登録（本人・家族）"]]],["n","y","所得区分は、自動で入りません。3割の人は、いちばん高い区分を選んでおきます。"],["n","w","**福祉の子ども（児童福祉）のとき**\n割合を**0円**にして、**レセプトごと**にします。くわしくは、[[k4|こども福祉（0円）の入力]]へ。"],["n","d","**写真待ち**\nQRを読んだあとの登録画面の写真。"],["one","QRを読む。確認して、確定。マイナ受付のときは、資格確認の画面も見る。"]]);
+P("de4",11,"QRコードがない｜新患さん","電子処方箋の入力手順（新患・QRなし）","claude",[["goal","電子処方箋で、QRコードがなくて、はじめて来た患者さん（新患）のときです。枠がないと、引換番号が打てません。**先に、F5 患者登録で、枠を作ります。**"],["n","i","新患さんとわかったら、その場で問診票を渡します。くわしくは[[e10|ジェネリック・先発・メーカーの確認]]へ。"],["mini","①","枠を作る"],["n","i","画面の右上のボタン（「引換番号あり」／「引換番号なし」）は、**目で見て、電子処方箋か紙の処方箋かを確かめてから、押します。**"],["img",["den_n_nashi","den_n_ari"],"上：「引換番号なし」　下：「引換番号あり」"],["fl",["患者選択の最初の画面で、{{F5}} 患者登録 を押す。","**登録画面**が出る。\nQRありの新患さんと**同じ画面**です。ちがうのは、**何も入っていない（空っぽ）**ことです。","**処方箋を見ながら**、名前・生年月日・性別を入れる。",["img",["den_n_reg1"],"登録画面の名前など（この画面かは、確認待ち）"],"**保険番号**などを入れる。",["img",["den_n_reg2"],"保険者番号・記号番号・枝番（この画面かは、確認待ち）"],"**保険区分・所得区分**は、**手で入れる**。とりあえずの**適当な区分**でよい。3割の人は、**いちばん高い区分**を選んでおく。あとで、資格確認で確認する。","あれば**福祉番号・公費番号**も、登録のところに入れる。","入れ終わったら {{確定}} ボタンか {{F12}} を押す。\n**押さないと、患者さんの枠（行）はできない。**\n登録を確定すると、枠ができて、検索画面に戻っています。"]],["mini","②","引換番号を入れる"],["fl",["作った枠を、**呼び出す**。（検索のしかたは、[[de2|QRコードがない｜既存の患者さん]]の B と同じ）","その枠を**選ぶ**。","**「引換番号入力」**の画面が出る。","電子処方箋の**引換番号**を入れて、{{F12}} 確定。",["img",["den_n_hikikae"],"引換番号入力の画面"]]],["mini","③","確認して確定する"],["fl",["**新患さんの登録画面**が出る。（[[de3|QRコードがある｜新患さん]]と、同じ画面です）","確認して、{{確定}} を押す。","**マイナカードで受付をしたときだけ**、確定のあとに、**資格確認の画面**（患者情報一覧ともいう）が出る。\n違いがあれば、ここで直す。\nくわしくは、[[sk1|資格確認の画面（差異確認）]]へ。","→ **入力ページ**へ。"]],["links",[["dn1","入力ページへ"],["sk1","資格確認の画面（差異確認）"],["kh1","国保の登録（本人・家族）"]]],["n","w","**注意：電子処方箋を読みにいかないとき**\n次のどれかが、少しでも違うと、読みにいきません。\n・名前（漢字の間違いなど）\n・保険番号・枝番\n・電子処方箋の**引換番号**\n引換番号は、処方箋をよく見て入れる。"],["n","w","**入力が合っているのに、読めないとき**\n次のことが考えられます。**薬剤師に伝えます。**\n・FAXで、別の薬局に行っている\n・別の薬局で、引換番号が使われている\n・クリニックの訂正で、引換番号が変わっている"],["n","w","**福祉の子ども（児童福祉）のとき**\n割合を**0円**にして、**レセプトごと**にします。くわしくは、[[k4|こども福祉（0円）の入力]]へ。"],["n","d","**写真待ち**\nF5「患者登録」を押す画面の写真。（患者選択の最初の画面）\n上の登録画面の写真が、F5のあとの画面かの確認は、まだです。\n引換番号を入れたあとの、新患さんの登録画面の写真も、まだです。"],["one","先に枠を作る。呼び出して、引換番号を入れる。"]]);
+P('g12',10,'複数のメーカーを採用している薬のリスト','用語','ok',[
+ ['goal','同じ薬でも、あおい薬局が複数のメーカーを採用している薬のリストです。処方箋の原本には、使うメーカーを鉛筆で書きます。'],
+ ['n','i','見かた：「ふだん」のメーカーは、書かないことがあります。書くのは、ふだんと違うメーカーのときです。'],
+ ['h','ロキソプロフェンNaテープ（100mg・50mg）'],
+ ['n','y','いちばん件数が多い薬です。'],
+ ['l',['採用：科研、久光、DSEP','ふだん（デフォルト）：久光','科研のとき → 「カケン」と書く','DSEP（第一三共エスファ）のとき → 「D」と書く']],
+ ['h','リセドロン 75mg'],
+ ['l',['採用：日医工、東和薬品','ふだん（デフォルト）：日医工（日医工のときは、鉛筆で書かない）','東和薬品のとき → 「トーワ」と書く']],
+ ['h','アルファカルシドールカプセル 0.5mg'],
+ ['l',['採用：沢井薬品、東和薬品','東和薬品のときだけ → 「トーワ」と書く']],
+ ['n','d','**確認待ち**\nほかにもあります。わかったものから、このリストに足します。'],
+ ['links',[['e10','処方箋への書きこみ（ジェネリック・先発・メーカー）']]]]);
+P('g3',10,'労災（労災保険）','用語','ok',[
+ ['n','i','労働者が仕事や通勤が原因でけがや病気になったとき、治療費や休業補償などを給付する公的な保険制度です。労災保険の対象になる傷病には、健康保険は使いません。'],
+ ['l',['労災指定薬局で療養の給付を受ける場合：業務災害は「様式第5号」、通勤災害は「様式第16号の3」を薬局にも提出','指定外の薬局で立て替えて請求する場合：薬局用の「様式第7号（2）」（業務災害）や「様式第16号の5（2）」（通勤災害）など、別の書類を使う']],
+ ['n','y','労災がすべて自費という意味ではありません。当薬局の指定状況、書類未提出時の会計・精算手順は、別途確認します。']]);
+P('chk',0,'確認リスト（確認が必要なページ）','1ページずつ見直す','claude',[['auto']]);
+
+P('x0',11,'入力の分け方','電子／紙 × 既存／新患','claude',[
+ ['goal','処方箋を受け取って、患者さんを検索したら、まずここを見ます。電子処方箋か紙か、既存の患者さんか新患かで、見るページが分かれます。'],
+ ['ask','まず、電子処方箋ですか？','レセコン右上の「引換番号あり／なし」のボタンは、目で見て、電子処方箋か紙の処方箋かを確かめてから、押します。'],
+ ['h','① 電子処方箋のとき'],
+ ['a',[['既存','g','既存の患者さん','電子処方箋｜QRあり・QRなし','x1',1],['新患','o','新しい患者さん（新患）','電子処方箋｜QRあり・QRなし','x2',1]]],
+ ['h','② 紙の処方箋のとき'],
+ ['a',[['既存','g','既存の患者さん','紙の処方箋｜QRあり・QRなし','x3',1],['新患','o','新しい患者さん（新患）','紙の処方箋｜QRあり・QRなし','x4',1]]],
+ ['n','i','QRコードの有無は、このあとの各ページの中で分かれます。'],
+ ['h','困ったとき'],
+ ['links',[['e3','引換番号が複数あるとき'],['e6','QRコードを読めないとき'],['e7','患者登録済みなのに電子処方箋を取得できないとき'],['e5','例外入力・特殊な処方']]]]);
+P('x1',11,'電子処方箋｜既存の患者さん','入口 → QRあり／QRなし','claude',[
+ ['goal','電子処方箋で、すでに登録してある患者さんのときのページです。'],
+ ['a',[['QRあり','g','QRコードがある','QRを読み取る','de1',1],['QRなし','o','QRコードがない','呼び出す → 引換番号を入れる','de2',1]]],
+ ['links',[['x5','処方の入力から印刷まで'],['e10','ジェネリック・先発・メーカーの確認'],['e3','引換番号が複数あるとき'],['e6','QRコードを読めないとき'],['e7','電子処方箋を取得できないとき'],['x0','入口にもどる']]]]);
+P('x2',11,'電子処方箋｜新患さん','入口 → QRあり／QRなし','claude',[
+ ['goal','電子処方箋で、はじめて来た患者さんのときのページです。'],
+ ['n','i','新患とわかったら、その場で問診票を渡します（くわしくは「ジェネリック・先発・メーカーの確認」）。'],
+ ['a',[['QRあり','g','QRコードがある','QRを読む → 登録画面 → 確認して確定','de3',1],['QRなし','o','QRコードがない','F5 患者登録 → 呼び出す → 引換番号','de4',1]]],
+ ['n','d','引換番号を入れたあとの、新患さんの登録画面の写真は、まだです。（写真待ち）'],
+ ['links',[['x5','処方の入力から印刷まで'],['e10','ジェネリック・先発・メーカーの確認（新患は問診票）'],['e3','引換番号が複数あるとき'],['e6','QRコードを読めないとき'],['x0','入口にもどる']]]]);
+P('x3',11,'紙の処方箋｜既存の患者さん','入口 → QRあり／QRなし','claude',[
+ ['goal','紙の処方箋で、すでに登録してある患者さんのときのページです。QRが付いているか、いないかで、流れがちがいます。'],
+ ['n','i','紙の処方箋（既存の患者さん）は、QRがあるかないかで、流れがちがいます。'],
+ ['h','QRあり'],
+ ['s','QRを読み込む','入力欄に、自動で入力されます。新処方のときも、自動で入ります。DOのときは、DO処方が読み込まれています。'],
+ ['s','複数の保険を持っている人は、保険を選ぶ画面（保険選択画面）','途中で、保険を選ぶ画面（保険選択画面）が出ます。'],
+ ['s','処方入力へ進む','次は「処方の入力から帳票まで（共通）」のページです。'],
+ ['h','QRなし'],
+ ['a',[['QRなし','o','患者検索 → 手入力','紙の処方箋｜既存の患者さんの「新規」入力','ps1',1]]],
+ ['p','**複数の保険を持っている人は、保険を選ぶ画面（保険選択画面）**\n途中で、保険を選ぶ画面（保険選択画面）が出ます。'],
+ ['p','**処方入力へ進む**\n次は「処方の入力から帳票まで（共通）」のページです。'],
+ ['n','d','**確認待ち**\n・QRありのとき、自動で入った患者・保険・処方の内容を、確認する。\n・QRなしのとき、処方箋のコピーと画面を見比べて、確認した所に、鉛筆でチェックを入れる。（原本は、調剤室へ回します）'],
+ ['links',[['x5','処方の入力から印刷まで'],['e10','ジェネリック・先発・メーカーの確認'],['e6','QRコードを読めないとき'],['ps1','紙の処方箋｜既存の患者さんの「新規」入力'],['ps2','複数の医療機関のレセ入力'],['ps3','同じ病院で、診療科が複数あるとき'],['x0','入口にもどる']]]]);
+P('x4',11,'紙の処方箋｜新患さん','入口 → QRあり／QRなし','claude',[
+ ['goal','紙の処方箋で、はじめて来た患者さんのときのページです。'],
+ ['n','d','**確認待ち**\nこのページの手順は、まだ確認が済んでいません。'],
+ ['n','i','新患とわかったら、その場で問診票を渡します（くわしくは「ジェネリック・先発・メーカーの確認」）。'],
+ ['h','QRあり'],
+ ['s','QRを読み取る','患者登録の画面に進みます。氏名・生年月日・性別・保険番号が、自動で入ります。読めれば、福祉番号・公費番号も入ります。'],
+ ['s','内容を確認して、足りない所を入れる','保険区分・所得区分・福祉・公費も、確認して入れます。所得区分は、自動で入りません。3割の人は、いちばん高い区分を選んでおきます。'],
+ ['s','目で見て確認して、確定する',''],
+ ['s','処方入力へ進む','次は「処方の入力から帳票まで（共通）」のページです。'],
+ ['h','QRなし'],
+ ['s','F5「患者登録」から、全部手で入れる',''],
+ ['s','目で見て確認して、確定する',''],
+ ['s','処方入力へ進む','次は「処方の入力から帳票まで（共通）」のページです。'],
+ ['links',[['x5','処方の入力から印刷まで'],['e10','ジェネリック・先発・メーカーの確認（新患は問診票）'],['e6','QRコードを読めないとき'],['kh1','国保の登録（本人・家族）'],['x0','入口にもどる']]]]);
+P('x5',11,'処方の入力から印刷まで','4つのページに共通','claude',[
+ ['goal','患者さんを呼び出したあと、どの場合でも同じ流れです。'],
+ ['p','紙の処方箋のときは、指示書の代わりに、処方箋のコピーを取ります。原本は調剤室へ回し、コピーでチェックしながら入力します。'],
+ ['links',[['dn1','1　保険を選ぶ画面（保険を複数持つ人）'],['dn2','2　処方入力画面を見る'],['dn3','3　指示書と画面を照合する'],['dn4','4　監査結果・処方箋枚数'],['dn5','5　先発品の使用理由'],['dn6','6　手帳・来局歴（指導料）'],['dn7','7　料金の最終確認'],['dn8','8　印刷物を変える（必要なときだけ）'],['dn9','9　確定して印刷する']]],
+ ['h','特殊な処方・関連'],
+ ['links',[['ps4','湿布の入れ方'],['n9','漸減・隔日'],['e25','一包化'],['e30','Do処方のレセコン入力'],['e5','例外入力・特殊な処方'],['e10','ジェネリック・先発・メーカーの確認'],['e11','レセ摘要の入力'],['e16','指導料の選択'],['x0','入口にもどる']]],
+ ['p','確認できない入力や、特殊な用法は、担当の薬剤師へ。'],
+ Q(['紙の処方入力画面・基本操作・薬の選び方','照合チェックを入れる紙と記号のルール'])]);
+P('fw1',5,'負担割合の表記まとめ（高一・高7・高8・高9）','処方箋の備考欄の読み方','claude',[["n", "y", "備考欄だけで決めない。負担割合証・資格確認で確定する。"], ["h", "① 略語の意味"], ["tbl", ["略語", "意味", "割合が分かるか"], [["高一", "高齢者の一般・低所得者（区分名）", "分からない（年齢・保険者番号で判断）"], ["高7", "7割給付（現役並み所得）＝3割負担", "分かる"], ["高8", "8割給付＝2割負担（後期高齢者の一定以上所得）", "分かる"], ["高9", "9割給付＝1割負担（後期高齢者の一般・低所得）", "分かる"], ["6歳", "未就学者（備考欄に記載）", "―"], ["特記事項「区カ」「多カ」", "レセプトで後期の2割の所得区分を示す（令和4年10月〜）", "―"]]], ["n", "i", "保険者番号が39から始まる処方箋（後期高齢者）では、備考欄に「高一」とは書かない。「高9」「高8」と書かれる。"], ["h", "② 区分別の早見表"], ["tbl", ["区分", "保険者番号", "窓口負担", "備考欄"], [["後期高齢者（75歳以上）一般・低所得", "39", "1割（10%）", "高9"], ["後期高齢者 一定以上所得", "39", "2割（20%）", "高8"], ["後期高齢者 現役並み所得", "39", "3割（30%）", "高7"], ["高齢受給者（70〜74歳）一般・低所得", "39以外", "2割", "高一"], ["高齢受給者（70〜74歳）現役並み", "39以外", "3割", "高7"], ["生活保護の方", "後期・高齢受給者の対象外", "医療扶助（公費12）", "―"]]], ["h", "③ 同じ内容の3通りの書き方"], ["l", ["備考欄の区分：高9、高8、高7（給付の側）", "割合：1割、2割、3割", "パーセント：10%、20%、30%（例：「高7　30%」）", "覚え方：給付と負担を足すと10"]], ["h", "④ 迷いやすい点"], ["l", ["「高一」の「一」は1割ではなく一般。", "2022年9月以前は、後期の一般も「高一」だった（旧表記）。", "75歳になると、所得に関係なく後期高齢者へ（高所得は3割になるだけ）。", "65〜74歳で障害認定を受けた方は、任意で後期に入れる（その場合は70歳でも39）。", "レセプトの「本人・家族」欄の数字（7・8・9・0）は、処方箋の「高8」「高9」とは別物。混ぜないこと。"]], ["h", "⑤ 迷ったときの順番"], ["s", "保険者番号の頭2桁が39か見る", ""], ["s", "備考欄の表記を読む", ""], ["s", "負担割合証、資格確認で確定する（備考欄だけで決めない）", ""], ["h", "⑥ 確認先"], ["p", "保険者、長野県後期高齢者医療広域連合、関東信越厚生局の医療課"], ["links", [["k1", "公費ってなに？（やさしい説明）"], ["e18", "資格確認（オンライン資格確認のしかた）"], ["kh1", "国保の登録（本人・家族）"]]]]);
+P('kh1',5,'国保の登録（本人・家族）','レセコンの国保登録で、本人・家族・その他を選ぶとき','claude',[["tbl", ["保険", "登録のしかた"], [["市町村国保", "世帯主も家族も割合が同じなので、「その他」でまとめてよい"], ["国保組合（医師国保、建設国保、一般業種の組合）", "世帯主（本人側）と、その他の被保険者（家族側）を分けて登録する"]]], ["l", ["国保組合かどうかは、保険証の保険者名で見分ける（「〇〇国民健康保険組合」「〇〇国保」なら組合、自治体名だけなら市町村国保）"]], ["n", "i", "市町村国保は、登録画面の「本人／家族／その他」で、「その他」しか選べない。国保組合は「本人」「家族」を選べる。"]]);
+P('pz1',11,'保険について','パーツ（枠だけ）','draft',[['n','d','まだ書けていません。']]);
+P('pz2',11,'リフィル処方箋の入力','「ﾘﾌｨ」と総回数、入力フォーム','claude',[
+ ['goal','リフィル処方箋の入力です。いつもの入力に、「ﾘﾌｨ」と「入力フォーム」が増えるだけです。'],
+ ['h','気づくところ'],
+ ['l',['処方箋の「リフィル」欄に、チェックがある','裏面も見る。2回目は、1回目の調剤印や調剤者名が書いてある']],
+ ['h','入力の順番'],
+ ['fl',['医師を入れた**次の行**に、「**ﾘﾌｨ**」と入れて {{Enter}}。','小窓が出たら、**総回数**（例：2）を入れて、確定。',['img',['rifiru_2'],'左の赤い枠が「ﾘﾌｨ」の行。右の赤い枠に、総回数を入れます。'],['img',['rifiru_3'],'「総使用回数2回」と入りました。'],'ふつうに薬を入力して、{{F12}} 確定。',['img',['rifiru_4'],'薬の入れ方は、いつもと同じです。'],'注意の画面が出たら、いつもどおり。','処方せん枚数の小窓。（いつもどおり）','**リフィルの入力フォーム**が出る。\n今回回数・通算回数・前回受付などを入れて、確定。',['img',['rifiru_5'],'上の赤い枠：今回回数・通算回数・前回受付。下の赤い枠：次回調剤予定日。（1回目の例）'],'手帳・3か月の小窓。（いつもどおり）','最終確認画面。（いつもどおり）']],
+ ['h','1回目のとき'],
+ ['n','w','**いちばん大事**\nフォームの下に「**次回調剤予定日**」が出ます。それを、**薬剤師に伝えます。**'],
+ ['h','2回目のとき（総回数が2回の例）'],
+ ['pair',[['前回が、あおい薬局','今回回数：2回目\n前回受付：あり'],['前回が、ほかの薬局','今回回数：1回\n通算回数：2回\n他薬局で1回']]],
+ ['links',[['uketsuke.html','🎬 受付の動画（リフィルの例もあります）'],['dn6','手帳・来局歴（指導料）'],['pz3','備考欄']]]]);
+P('pz3',11,'備考欄','公費・自賠・労災などと、負担割合を見る','claude',[
+ ['goal','備考欄に何が書いてあるかを見ます。書いてあったら、下のページへ進みます。'],
+ ['h','公費・自賠・労災など'],
+ ['a',[['公費','b','受給者証を確認する','','r5'],['自賠・自費','o','自賠責・自費を確認する','「自賠」「自費」「第三」などのコメント','r6'],['労災','o','労災を確認する','','rw']]],
+ ['h','負担割合'],
+ ['a',[['負担割合','g','高一・高7・高8・高9 など','保険の区分と合っているかを見る','fw1']]],
+ ['small','一包化と書いてあることもあります。（[[pz4|処方の中身で気づくこと]]）'],
+ ['links',[['map','処方箋マップ'],['pz4','処方の中身で気づくこと（一包化・粉・混合）']]]]);
+P('pz4',11,'処方の中身で気づくこと','一包化・粉・混合に気づいたら、薬剤師に伝える','claude',[
+ ['goal','気づいたら、なるべく早く、薬剤師に伝えます。'],
+ ['a',[['一包化','b','「一包化が入りました」','処方の中に、一包化の指示が書いてある'],['粉','g','「粉です」','小児科の風邪薬など'],['混合','o','「混ぜです」','同じRpに、軟膏が2種類以上ある。または「混合」と書いてある']]],
+ ['n','w','一包化は、**備考欄**に書いてあることもあります。両方を見ます。'],
+ ['n','y','わからなければ、無理に判断しなくて大丈夫です。'],
+ ['links',[['pz3','備考欄'],['e25','一包化（入力）'],['uketsuke.html','🎬 受付の動画（一包化・散薬・混合の例もあります）']]]]);
+const CATS=[
+ [1,'受付','📥','処方箋の受取・資格確認・入力への引き継ぎ'],
+ [2,'入力','⌨️','公費の入力・公費以外の入力・電子処方箋・紙処方箋・例外'],
+ [4,'その他日常業務','🗂️','検品・伝票管理・月次レセプト作成・レジ締め'],
+ [5,'保険・制度別','🏥','公費・福祉・生保・自賠責・労災・学校のけが・自費'],
+ [12,'調剤報酬について','📊','調剤報酬改定・点数表（準備中）'],
+ [6,'機器・消耗品の交換','🔧','プリンター・レジ・決済端末・シーラー'],
+ [7,'在庫・発注','📦','飴・OTC医薬品・衛生用品・飲料水'],
+ [8,'書類・届出','📝','学校のけがの書類・各種手続き'],
+ [9,'困ったとき','🆘','症状や状況から既存の手順へ'],
+ [10,'用語集','📖','業務で使う言葉を調べる'],
+ [11,'パーツ（仮置き）','🧩','あとで置き場所を決めるページ。疑問つき']];
+const EXT={ // 外部（作成済みの別ページ）
+ 1:[['uketsuke.html','受付の流れを動画で見る','受付の流れ・注意すべき例']],
+ 2:[['nyuryoku_a1.html','▶ レセコン入力を動画で見る','紙の処方箋の新規入力（写真の紙芝居）'],['nyuryoku_flow.html','レセコン入力の流れ','6つの流れと、大事な所']]
+};
+
+const GRP={5:[["公費・福祉",["k1","k0","k2","k3","k4","k5","k6","kb1","k7"]],["自費・自賠責・労災・学校のけが",["o3","o2","o4","o1"]],["保険・負担割合",["fw1","kh1","i2","i1"]]],
+ 11:[["受付", ["map", "f0", "r1", "r2", "r3", "r4", "r5", "rf", "r6", "rw", "r7", "r8", "r9", "r10", "pz3", "pz4"]], ["入力の流れ", ["f1", "x0", "x1", "x2", "x3", "x4", "x5", "dn0", "e2", "e3", "e4", "e6", "e7", "e8", "e10"]], ["入力｜保険・公費", ["e12", "pz1", "k0", "k4", "k5", "k6", "k7", "kb1", "o1", "o2", "o3", "o4", "e18", "sk1", "e19", "sk2"]], ["入力｜薬・特殊な処方", ["e30", "pz2", "e25", "ps4", "n9", "e26", "e24", "e23", "e20", "e21", "e22", "e27", "e28", "e29", "e5", "ps1", "ps2", "ps3", "e31", "e32", "e33"]], ["入力｜確定・確認", ["e13", "e14", "e15", "e16", "e17"]], ["直す・登録・その他", ["n1", "tk1", "n2", "n3", "n7", "n10", "n11", "pt1", "n4", "e11", "rs1", "n8", "pt2", "e9"]]]};
+const app=document.getElementById('app');
+const IMGS={
+ m1:{1:['register_s1'],2:['register_s2'],3:['register_s3'],4:['register_s4'],5:['register_s5']},
+ m2:{1:['receipt_red'],2:['receipt_shelf','receipt_box'],3:['receipt_open'],4:['receipt_new'],5:['receipt_tear'],6:['receipt_close'],7:['receipt_feed']},
+ m3:{1:['ink_s1'],2:['ink_s2'],3:['ink_s3'],4:['ink_s4'],5:['ink_s5'],6:['ink_s6']},
+ m5a:{1:['mono_printer'],2:['mono_handle'],3:['mono_pull'],4:['mono_push'],5:['mono_split'],6:['mono_shelf','mono_boxloc'],7:['mono_tonerbox'],8:['mono_combine'],9:['mono_slide'],10:['mono_seated'],11:['mono_printer']},
+ m5b:{1:['mono_printer'],2:['mono_handle'],3:['mono_pull'],4:['mono_push'],5:['mono_split'],6:['mono_drumbox'],7:['mono_drumshelf','mono_drumbox2'],9:['mono_combine'],10:['mono_slide'],11:['mono_seated'],12:['mono_printer']},
+ m4:{1:['waste_pinch'],2:['waste_pull'],3:['waste_location','waste_box'],4:['waste_unwrap'],5:['waste_inserted'],6:['waste_waste-note']}};
+function shots(a){return a.map(f=>`<img class="shot" src="img/${f}.jpg" loading="lazy" alt="" onclick="zoom(this.src)">`).join('')}
+function zoom(s){const d=document.getElementById('lb');d.querySelector('img').src=s;d.showModal()}
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<a class="il" href="#$1">$2</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\{\{(.+?)\}\}/g,'<kbd>$1</kbd>').replace(/\n/g,'<br>');
+const DN=/^dn(\d+)$/;const DNK=id=>/^dn[1-9]$/.test(id);const DEK=id=>/^de[1-4]$/.test(id);const DX=id=>DNK(id)||DEK(id);
+function items(a,num){const out=[];let c=0;
+ a.forEach(x=>{
+  if(typeof x=='string'){c++;out.push({li:E(x),n:c})}
+  else if(x[0]=='img'){const html=shots(x[1])+(x[2]?`<div class="cap">${E(x[2])}</div>`:'');const l=out[out.length-1];if(l&&l.li!=null)l.li+=html;else out.push({raw:html})}
+  else if(x[0]=='mini')out.push({raw:`<div class="mini"><span class="mn">${E(x[1])}</span><b>${E(x[2])}</b></div>`});
+  else if(x[0]=='box')out.push({raw:`<div class="note ${x[1]}">${E(x[2])}</div>`});
+  else if(x[0]=='p')out.push({raw:`<p class="fp">${E(x[1])}</p>`})});
+ return out.map(o=>o.raw!=null?o.raw:(num?`<div class="fi"><span class="fn">${o.n}</span><div>${o.li}</div></div>`:`<p class="fp">${o.li}</p>`)).join('')}
+function pageCard(p){const tg=p.status=='ok'?'確認済み':p.status=='draft'?'仮案・確認待ち':p.status=='prep'?'準備中':'';return `<a class="card" href="#${p.id}"><div><b>${E(p.title)}${tg?`<span class="tag ${p.status}">${tg}</span>`:''}</b><small>${p.status=='prep'?'いま作っています':E(p.sub)}</small></div></a>`}
+function home(){
+ let h=`<span class="badge">仮案（確認中）</span><h1>調べたい仕事を選んでください</h1>
+ <h2 class="grp">▶ 動画で見る</h2><div class="vids"><a class="card star" href="uketsuke.html"><div class="ic">🎬</div><div><b>受付の流れ</b><small>アニメで見る（注意すべき例もここから）</small></div></a><a class="card star" href="nyuryoku_a1.html"><div class="ic">🎬</div><div><b>レセコン入力（紙の処方箋の新規入力）</b><small>写真の紙芝居で見る</small></div></a></div>
+ <h2 class="grp">仕事から選ぶ</h2><div id="cats">`;
+ CATS.forEach(c=>{h+=`<a class="card" href="#c${c[0]}"><div class="ic">${c[2]}</div><div><b>${CATS.indexOf(c)+1}　${c[1]}</b><small>${c[3]}</small></div></a>`});
+ h+=`</div><div class="note y">あおい薬局の事務の仕事を、まとめているところです。<br>「仮案・確認待ち」のページは、まだ確認が済んでいません。店舗の手順として使う前に、確認してください。</div>`;
+ app.innerHTML=h+qboxButton('ホーム');}
+function search(){
+ app.innerHTML=`<button class="back" onclick="location.hash='home'">← ホームへ</button><h1>🔍 さがす</h1><input id="q" type="search" placeholder="🔍 さがす（例：電子処方箋、レシート）" oninput="srch(this.value)" onchange="srch(this.value)"><div id="res"></div>`;
+ const q=document.getElementById('q');if(q){q.addEventListener('compositionend',e=>srch(e.target.value));q.focus()}}
+const MAP={"help": {"electronic": {"title": "電子処方箋の入力", "body": "<section class=\"mp-body mp-source-block\"><h3>入力前の確認<\/h3><p>電子処方箋か、紙の処方箋かを確認する。<\/p><p class=\"mp-bullet\">電子処方箋：レセコン右上の「引換番号あり／なし」を「あり」にする。<\/p><p class=\"mp-bullet\">紙の処方箋：「引換番号あり／なし」が「なし」になっていることを確認する。<\/p><\/section><section class=\"mp-body mp-source-block\"><h3>既存患者の場合<\/h3><h3>電子処方箋・QRコードあり<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>電子処方箋が自動で読み込まれる。公費は、自動で入る。Enterで確定していく。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>処方入力へ進む。<\/p><\/div><h3>電子処方箋・QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>生年月日または患者氏名で患者を呼び出す。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>引換番号を手入力する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>処方入力へ進む。<\/p><\/div><h3>紙の処方箋<\/h3><p class=\"mp-bullet\">QRコードあり：QRコードを読み取り、処方情報を自動入力する。<\/p><p class=\"mp-bullet\">QRコードなし：生年月日または患者氏名で患者を呼び出す。<\/p><p>処方箋のコピーと画面の患者名・生年月日・保険情報・処方内容を照合し、確認した箇所に鉛筆でチェックを入れる。原本は、調剤室へ回す。<\/p><\/section><section class=\"mp-body mp-source-block\"><h3>新規患者・電子処方箋の場合<\/h3><h3>QRコードあり・マイナカード受付済み<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取り、患者・保険情報を自動入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>読めれば、福祉番号・公費番号も入る。所得区分は入らない。3割の人は、いちばん高い区分を選んでおく。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>手動で「確定」を押す。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報一覧が表示されたら、反映する項目を確認し、必要のない項目のチェックを外して登録する。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認・確定後、処方入力へ進む。<\/p><\/div><aside>※情報の自動入力後も、確定操作は手動で行う。<\/aside><h3>QRコードあり・マイナカード受付なし<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>患者情報が自動で入る。読めれば、福祉番号・公費番号も入る。所得区分は入らない。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>所得区分を選ぶ。3割の人は、いちばん高い区分を選んでおく。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>問題がなければ確定し、処方入力へ進む。<\/p><\/div><h3>QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>F5「患者登録」から、氏名・生年月日・性別・保険番号・保険区分・所得区分、該当する公費・福祉番号などをすべて手入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>確定して患者情報の雛形を作成する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>引換番号を入力する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報一覧で、必要のない項目のチェックを外し、情報に相違がないか確認して登録する。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認・確定後、処方入力へ進む。<\/p><\/div><aside>※患者情報一覧で相違がある場合は、手入力の誤りがないか見直す。<\/aside><aside>※QRコードがある場合も、福祉・公費の確認は行う。<\/aside><\/section>"}, "manual": {"title": "手動で入力", "body": "<section class=\"mp-body mp-source-block\"><h3>新規患者・紙の処方箋の場合<\/h3><h3>QRコードあり<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取ると、患者登録画面へ移る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>氏名・生年月日・性別・保険番号が自動入力される。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>自動入力された内容を確認する。その他の保険区分・所得区分・福祉・公費なども確認し、必要な情報を入力する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報を目視確認して確定し、処方入力へ進む。<\/p><\/div><h3>QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>F5「患者登録」から、氏名・生年月日・性別・保険番号・保険区分・所得区分、該当する公費・福祉番号などをすべて手入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>入力内容を目視確認して確定し、処方入力へ進む。<\/p><\/div><\/section>"}, "certificate": {"title": "受給者証の確認", "body": "<section class=\"mp-body mp-source-block\"><h3>受給者証を確認する<\/h3><p>持参している場合：お預かりする。特定疾患・自立支援の場合は、併せて上限管理票も確認する。<\/p><p>持参していないが、当薬局で同じ制度の利用歴がある場合：登録情報を確認し、変更・更新がないか患者さんへ確認する。変更・更新がなければ受付を進める。変更・更新がある場合は、下記の手順で新しい情報を確認する。<\/p><p>当薬局で初めて利用する場合、または変更・更新がある場合：<\/p><div class=\"mp-step\"><b>1<\/b><p>受給者証の持参をお願いする。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>持参が難しい場合は、患者さんの了承を得て、処方元やこれまで利用していた薬局などへ情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>制度名、公費負担者番号・受給者番号、有効期間、自己負担上限額など、登録に必要な情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>適用できるか確認が取れない場合は、発行元の担当窓口へ問い合わせる。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認先・確認内容を記録し、入力者へ引き継ぐ。<\/p><\/div><aside>※自立支援医療は、当薬局の登録・変更手続きの状況も確認する。<\/aside><\/section>"}, "public-entry": {"title": "公費入力", "body": "<section class=\"mp-body\"><p class=\"mp-bullet\">新患のQR：読めれば、福祉番号・公費番号も入る。所得区分は入らない。3割の人は、いちばん高い区分を選んでおく。<\/p><p class=\"mp-bullet\">既存の患者さん：引換番号でもQRでも、公費は、自動で入る。Enterで確定していく。<\/p><p><a class=\"il\" href=\"#k0\">公費入力のページへ<\/a><\/p><\/section><section class=\"mp-body mp-source-block\"><h3>受給者証を確認する<\/h3><p>持参している場合：お預かりする。特定疾患・自立支援の場合は、併せて上限管理票も確認する。<\/p><p>持参していないが、当薬局で同じ制度の利用歴がある場合：登録情報を確認し、変更・更新がないか患者さんへ確認する。変更・更新がなければ受付を進める。変更・更新がある場合は、下記の手順で新しい情報を確認する。<\/p><p>当薬局で初めて利用する場合、または変更・更新がある場合：<\/p><div class=\"mp-step\"><b>1<\/b><p>受給者証の持参をお願いする。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>持参が難しい場合は、患者さんの了承を得て、処方元やこれまで利用していた薬局などへ情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>制度名、公費負担者番号・受給者番号、有効期間、自己負担上限額など、登録に必要な情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>適用できるか確認が取れない場合は、発行元の担当窓口へ問い合わせる。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認先・確認内容を記録し、入力者へ引き継ぐ。<\/p><\/div><aside>※自立支援医療は、当薬局の登録・変更手続きの状況も確認する。<\/aside><\/section>"}, "insurance": {"title": "医療保険の種別確認", "body": "<section class=\"mp-body mp-source-block\"><h3>マイナカード・資格確認書の有無を確認する<\/h3><p>同時に電子処方箋かどうかも確認する。<\/p><aside>※電子処方箋の場合、マイナカードを持っている可能性が高い。<\/aside><p class=\"mp-bullet\">マイナカードあり：マイナ受付をお願いする。<\/p><p class=\"mp-bullet\">マイナカードなし・資格確認書あり：資格確認書を確認する。新患の場合はお預かりする。<\/p><p class=\"mp-bullet\">どちらもなし：「クリニックでは、マイナカードまたは資格確認書を提出しましたか？」と確認する。<\/p><p class=\"mp-bullet\">提出した場合：次の確認へ進む。<\/p><p class=\"mp-bullet\">提出したか確認できない場合：自費処方箋以外はクリニックへ電話確認し、クリニックの対応に従う。<\/p><aside>※資格確認書の撮影・保存は入力業務時に行う。返却方法は補足「処方箋受け取り時の注意事項」の「証類の記録・返却」を確認する。<\/aside><\/section><section class=\"mp-body mp-source-block\"><h3>処方箋の種別を確認する<\/h3><p>保険／福祉（こどもを含む）／公費／生保／自賠責／自費を確認する。<\/p><p class=\"mp-bullet\">保険・生保：「患者検索・新患／既存患者の確認」へ進む。<\/p><aside>※学校・登下校中のけがが考えられる場合は、受付時に学校の保険（災害共済給付）の利用を確認する。福祉番号の記載があっても確認する。<\/aside><p class=\"mp-bullet\">福祉・公費：「受給者証を確認する」へ進む。<\/p><p class=\"mp-bullet\">自賠責・自費：「自賠責／自費処方箋の確認」へ進む。<\/p><aside>※保険と福祉・公費などを併用しており、処方箋が1枚の場合は薬剤師へ確認する。<\/aside><aside>※生活保護で当薬局を初めて利用する場合は、調剤券またはオンライン資格確認で、当薬局での調剤に必要な情報を確認する。確認できない場合は、担当の福祉事務所へ連絡し、調剤券の発行・情報登録について確認する。<\/aside><\/section>"}, "non-insurance": {"title": "医療保険・公費以外", "body": "<section class=\"mp-body mp-source-block\"><h3>「自費ですが、事故ですか？ 労災ですか？」と聞く<\/h3><p>公費番号も保険番号もない処方箋は、自費の処方箋。<\/p><p class=\"mp-bullet\">自賠の予定・労災の予定：自費「00」で枠を作って、自費で入力する。クレジットは使えない。返金になるかもしれないので、領収書を取っておいてもらう。<\/p><p class=\"mp-bullet\">決まったら：患者訂正で、自賠「97」・労災「96」に変える。処方訂正で前の分も変えて、返金する。<\/p><p class=\"mp-bullet\">ただの自費（薬の紛失など）：自費「00」で枠を作る。<\/p><aside>※国保や社保の患者さんが急に自費・自賠になったら、別保険登録で枠を増やす。<\/aside><p><a class=\"il\" href=\"#r6\">自賠・自費へ<\/a>／<a class=\"il\" href=\"#rw\">労災（仕事中のけが）へ<\/a><\/p><\/section>"}, "no-seal": {"title": "印鑑がない場合の対応", "body": "<section class=\"mp-body\"><p>薬剤師に伝えなくてよい。<\/p><p class=\"mp-bullet\">隣のクリニック：あとで、はんこをもらいに行く。<\/p><p class=\"mp-bullet\">ほかの医療機関：電話で確認し、それに合わせて対応する。<\/p><\/section>"}, "expired": {"title": "有効期限が切れていたときの対応", "body": "<section class=\"mp-body mp-source-block\"><h3>処方箋を受け取り、処方日を確認する<\/h3><p class=\"mp-bullet\">有効期限内の場合は、次の確認へ進む。<\/p><p class=\"mp-bullet\">有効期限（4日以内）が切れている場合は、患者さんに有効期限が切れていることを説明し、薬剤師に相談する。<\/p><\/section>"}, "refill": {"title": "リフィル処方箋の入力", "pending": true, "body": ""}, "copayment": {"title": "負担割合について", "pending": true, "body": ""}, "no-qr": {"title": "QRコードがない処方箋の対応", "body": "<section class=\"mp-body mp-source-block\"><h3>既存患者の場合<\/h3><h3>電子処方箋・QRコードあり<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>電子処方箋が自動で読み込まれる。公費は、自動で入る。Enterで確定していく。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>処方入力へ進む。<\/p><\/div><h3>電子処方箋・QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>生年月日または患者氏名で患者を呼び出す。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>引換番号を手入力する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>処方入力へ進む。<\/p><\/div><h3>紙の処方箋<\/h3><p class=\"mp-bullet\">QRコードあり：QRコードを読み取り、処方情報を自動入力する。<\/p><p class=\"mp-bullet\">QRコードなし：生年月日または患者氏名で患者を呼び出す。<\/p><p>処方箋のコピーと画面の患者名・生年月日・保険情報・処方内容を照合し、確認した箇所に鉛筆でチェックを入れる。原本は、調剤室へ回す。<\/p><\/section><section class=\"mp-body mp-source-block\"><h3>新規患者・電子処方箋の場合<\/h3><h3>QRコードあり・マイナカード受付済み<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取り、患者・保険情報を自動入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>読めれば、福祉番号・公費番号も入る。所得区分は入らない。3割の人は、いちばん高い区分を選んでおく。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>手動で「確定」を押す。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報一覧が表示されたら、反映する項目を確認し、必要のない項目のチェックを外して登録する。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認・確定後、処方入力へ進む。<\/p><\/div><aside>※情報の自動入力後も、確定操作は手動で行う。<\/aside><h3>QRコードあり・マイナカード受付なし<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>患者情報が自動で入る。読めれば、福祉番号・公費番号も入る。所得区分は入らない。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>所得区分を選ぶ。3割の人は、いちばん高い区分を選んでおく。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>問題がなければ確定し、処方入力へ進む。<\/p><\/div><h3>QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>F5「患者登録」から、氏名・生年月日・性別・保険番号・保険区分・所得区分、該当する公費・福祉番号などをすべて手入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>確定して患者情報の雛形を作成する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>引換番号を入力する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報一覧で、必要のない項目のチェックを外し、情報に相違がないか確認して登録する。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認・確定後、処方入力へ進む。<\/p><\/div><aside>※患者情報一覧で相違がある場合は、手入力の誤りがないか見直す。<\/aside><aside>※QRコードがある場合も、福祉・公費の確認は行う。<\/aside><\/section><section class=\"mp-body mp-source-block\"><h3>新規患者・紙の処方箋の場合<\/h3><h3>QRコードあり<\/h3><div class=\"mp-step\"><b>1<\/b><p>QRコードを読み取ると、患者登録画面へ移る。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>氏名・生年月日・性別・保険番号が自動入力される。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>自動入力された内容を確認する。その他の保険区分・所得区分・福祉・公費なども確認し、必要な情報を入力する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>患者情報を目視確認して確定し、処方入力へ進む。<\/p><\/div><h3>QRコードなし<\/h3><div class=\"mp-step\"><b>1<\/b><p>F5「患者登録」から、氏名・生年月日・性別・保険番号・保険区分・所得区分、該当する公費・福祉番号などをすべて手入力する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>入力内容を目視確認して確定し、処方入力へ進む。<\/p><\/div><\/section>"}}, "supp": [{"c": "blue", "t": "マイナカード・資格確認書の有無を確認する", "h": "<p>同時に電子処方箋かどうかも確認する。<\/p><aside>※電子処方箋の場合、マイナカードを持っている可能性が高い。<\/aside><p class=\"mp-bullet\">マイナカードあり：マイナ受付をお願いする。<\/p><p class=\"mp-bullet\">マイナカードなし・資格確認書あり：資格確認書を確認する。新患の場合はお預かりする。<\/p><p class=\"mp-bullet\">どちらもなし：「クリニックでは、マイナカードまたは資格確認書を提出しましたか？」と確認する。<\/p><p class=\"mp-bullet\">提出した場合：次の確認へ進む。<\/p><p class=\"mp-bullet\">提出したか確認できない場合：自費処方箋以外はクリニックへ電話確認し、クリニックの対応に従う。<\/p><aside>※資格確認書の撮影・保存は入力業務時に行う。返却方法は補足「処方箋受け取り時の注意事項」の「証類の記録・返却」を確認する。<\/aside>"}, {"c": "blue", "t": "お薬手帳の持参を確認する", "h": "<p>持参している場合は預かる。<\/p>"}, {"c": "blue", "t": "処方箋の種別を確認する", "h": "<p>保険／福祉（こどもを含む）／公費／生保／自賠責／自費を確認する。<\/p><p class=\"mp-bullet\">保険・生保：「患者検索・新患／既存患者の確認」へ進む。<\/p><aside>※学校・登下校中のけがが考えられる場合は、受付時に学校の保険（災害共済給付）の利用を確認する。福祉番号の記載があっても確認する。<\/aside><p class=\"mp-bullet\">福祉・公費：「受給者証を確認する」へ進む。<\/p><p class=\"mp-bullet\">自賠責・自費：「自賠責／自費処方箋の確認」へ進む。<\/p><aside>※保険と福祉・公費などを併用しており、処方箋が1枚の場合は薬剤師へ確認する。<\/aside><aside>※生活保護で当薬局を初めて利用する場合は、調剤券またはオンライン資格確認で、当薬局での調剤に必要な情報を確認する。確認できない場合は、担当の福祉事務所へ連絡し、調剤券の発行・情報登録について確認する。<\/aside>"}, {"c": "green", "t": "受給者証を確認する", "h": "<p>持参している場合：お預かりする。特定疾患・自立支援の場合は、併せて上限管理票も確認する。<\/p><p>持参していないが、当薬局で同じ制度の利用歴がある場合：登録情報を確認し、変更・更新がないか患者さんへ確認する。変更・更新がなければ受付を進める。変更・更新がある場合は、下記の手順で新しい情報を確認する。<\/p><p>当薬局で初めて利用する場合、または変更・更新がある場合：<\/p><div class=\"mp-step\"><b>1<\/b><p>受給者証の持参をお願いする。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>持参が難しい場合は、患者さんの了承を得て、処方元やこれまで利用していた薬局などへ情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>制度名、公費負担者番号・受給者番号、有効期間、自己負担上限額など、登録に必要な情報を確認する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>適用できるか確認が取れない場合は、発行元の担当窓口へ問い合わせる。<\/p><\/div><div class=\"mp-step\"><b>5<\/b><p>確認先・確認内容を記録し、入力者へ引き継ぐ。<\/p><\/div><aside>※自立支援医療は、当薬局の登録・変更手続きの状況も確認する。<\/aside>"}, {"c": "purple", "t": "自賠責／自費処方箋の確認", "h": "<h3>「自費ですが、事故ですか？ 労災ですか？」と聞く<\/h3><p>公費番号も保険番号もない処方箋は、自費の処方箋。<\/p><p class=\"mp-bullet\">自賠の予定・労災の予定：自費「00」で枠を作って、自費で入力する。クレジットは使えない。返金になるかもしれないので、領収書を取っておいてもらう。<\/p><p class=\"mp-bullet\">決まったら：患者訂正で、自賠「97」・労災「96」に変える。処方訂正で前の分も変えて、返金する。<\/p><p class=\"mp-bullet\">ただの自費（薬の紛失など）：自費「00」で枠を作る。<\/p><aside>※国保や社保の患者さんが急に自費・自賠になったら、別保険登録で枠を増やす。<\/aside><p><a class=\"il\" href=\"#r6\">自賠・自費へ<\/a>／<a class=\"il\" href=\"#rw\">労災（仕事中のけが）へ<\/a><\/p>"}, {"c": "blue", "t": "新患・既存患者の確認", "h": "<h3>① 患者検索をする<\/h3><p>処方箋のQRコード、または生年月日・氏名で検索し、新患か既存患者かを確認する。<\/p><h3>② 既存患者の場合<\/h3><p>該当患者のウィンドウから、レセコン入力へ進む。<\/p><h3>③ 新患の場合<\/h3><div class=\"mp-step\"><b>1<\/b><p>マイナ受付の実施状況を確認する。未実施の場合は受付をお願いする。すでに実施している場合は、重複してお願いしない。<\/p><\/div><aside>※カードを持参していなくても、クリニックで受付済みの場合は省略する。<\/aside><div class=\"mp-step\"><b>2<\/b><p>問診票の記入をお願いする。資格確認書で受付する場合も同様に、記入をお願いする。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>後発品の希望を先に確認する。<\/p><\/div><aside>※お薬手帳で他の薬局での後発品の使用を確認し、使用が確認できた場合は後発品を勧める。<\/aside><aside>※<span class=\"mp-term\">AG（オーソライズドジェネリック）<\/span>と先発医薬品について説明できるようにする。<\/aside><aside>※先発品をご希望の場合は、<span class=\"mp-term\">選定療養費制度<\/span>についても説明できるようにしておく。<\/aside><div class=\"mp-step\"><b>4<\/b><p>確認後、レセコン入力へ進む。<\/p><\/div><h3>④ 自分が入力者でない場合<\/h3><p>確認した患者さんの希望を、入力者と調剤室へ速やかに伝える。<\/p><aside>※伝達例：「先発希望ですが、AGはOKです」<\/aside><h3>⑤ 預かったものの返却<\/h3><p>資格確認書・受給者証・上限管理票などを預かった場合は、必要な入力・記録を済ませて返却する。返却忘れに注意する。<\/p>"}, {"c": "red", "t": "処方箋受け取り時の注意事項", "h": "<h3>薬剤師への連絡・処方箋の取扱い<\/h3><p class=\"mp-bullet mp-important\">普段あまり処方されない薬が記載されていたら、気づいた時点で速やかに薬剤師へ伝える。特に内科・皮膚科の処方箋では注意する。<\/p><p class=\"mp-bullet mp-important\">処方箋をコピーした場合は、原本を調剤室へ回す。コピーは入力に使う。<\/p><h3>学校・登下校中のけが〔学校の保険（災害共済給付）〕<\/h3><p>学校・登下校中のけがで学校の保険（災害共済給付）を利用する場合は、健康保険を使用し、福祉医療は使用しない。<\/p><p>処方箋に福祉医療の番号が記載されていても、学校の保険（災害共済給付）を利用する場合がある。また、福祉医療で会計した後に、学校の保険（災害共済給付）への変更を申し出られる場合もあるため、受付時に確認する。<\/p><p>学校のある時間帯にけがで来局した場合や、学校帰りの服装・教員の付き添いなどから学校関連のけがが考えられる場合は、受付で「今回のけがは、学校の保険（災害共済給付）を使いますか？」と確認する。<\/p><p>利用する場合は、クリニックで説明・手続きが済んでいるかと、学校へ提出する書類の有無を確認する。<\/p><div class=\"mp-step\"><b>1<\/b><p>別保険登録で、福祉を入れずに、保険の番号だけで入力する。3割（未就学児は2割）。返金はしない。会計は、薬剤師がする。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>学校の用紙「調剤報酬明細書（別紙3(7)）」は、事務が手書きして、はんこを押す。用紙がない人には、学校でもらうように伝える。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>書類の完成予定日を伝え、後日、薬局へ受け取りに来ていただくよう案内する。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>完成した書類をお渡しし、学校へ提出していただく。<\/p><\/div><aside>※クリニック用の様式を持ってきたら「様式がちがいます」と伝える。<\/aside><aside>※すでに福祉医療で会計した後に変更する場合の訂正・精算方法は、確認待ち。<\/aside><h3>持参物<\/h3><p class=\"mp-bullet\">手帳を車などに置いてある場合は、できる限り取りに行ってもらう。<\/p><p class=\"mp-bullet\">特定疾患・自立支援の場合は、上限管理票の持参も確認する。<\/p><p class=\"mp-bullet\">注射薬が処方されている場合は、保冷バッグの有無も確認する。<\/p><p class=\"mp-bullet\">保冷バッグを車などに忘れている場合は、できる限り取りに行ってもらうよう促す。<\/p><h3>証類の記録・返却<\/h3><p class=\"mp-bullet\">資格確認書・福祉医療費受給者証等は、新患の場合や変更・更新時などの必要時に、入力業務時にレセプトコンピューターのカメラ機能で撮影・保存、またはコピーで控えを取ってから返却する。<\/p><p class=\"mp-bullet\">資格確認書・福祉医療費受給者証・上限管理票などは、受け取った人が責任をもって返却する。<\/p><p class=\"mp-bullet\">状況によって他の従業員へ返却を頼むこともできるが、頼んだことを忘れないように注意する。<\/p>"}, {"c": "gray", "t": "混雑時の注意事項", "h": "<p class=\"mp-bullet\">複数の処方箋と手帳を預かった場合は、それぞれの手帳に対応する処方箋を挟み、取り違えを防ぐ。<\/p><p class=\"mp-bullet\">複数の処方箋を預かった場合は、患者さんごとの処方箋が混ざらないよう注意し、受付順が上から分かるように重ねる。<\/p>"}, {"c": "gray", "t": "受付の補助", "h": "<p>骨折や視力などの事情で、自力でマイナ受付ができない場合は、職員がマイナカードを借りて受付を代行できる。<\/p><p>受付を代行する旨を患者さんへ説明し、同意を得てから操作する。<\/p><div class=\"mp-step\"><b>1<\/b><p>スタート画面から「職員用ボタン」を選択する。<\/p><\/div><div class=\"mp-step\"><b>2<\/b><p>職員用パスコードを入力する。<\/p><\/div><div class=\"mp-step\"><b>3<\/b><p>マイナカードを読み込ませる。<\/p><\/div><div class=\"mp-step\"><b>4<\/b><p>「すべてに同意」を選択する。<\/p><\/div>"}], "pages": [{"n": 1, "t": "電子処方箋の引換番号", "lead": "ここに番号があるか見る。", "cases": [{"l": "番号が ある", "k": "yes", "say": "", "links": [["electronic", "電子処方箋の入力へ"]]}, {"l": "番号が ない", "k": "no", "say": "", "links": [["manual", "手動で入力"]]}]}, {"n": 2, "t": "公費番号", "lead": "番号が書いてあれば、公費がある処方箋。", "cases": [{"l": "番号が 書いてある", "k": "yes", "say": "", "links": [["certificate", "受給者証の確認へ"], ["public-entry", "公費入力へ"], ["#k1", "公費ってなに？（やさしい説明）"]]}, {"l": "書いて ない", "k": "none", "say": "次の項目へ進む。", "links": []}]}, {"n": 3, "t": "保険番号", "lead": "ここに番号があるか見る。", "cases": [{"l": "番号が ある", "k": "yes", "say": "", "links": [["insurance", "医療保険の種別確認へ"], ["#pz1", "保険について"]]}, {"l": "番号が ない", "k": "no", "say": "", "links": [["non-insurance", "医療保険・公費以外へ"]]}]}, {"n": 4, "t": "患者情報", "lead": "入力するときに、次の4つが間違っていないか見る。\n氏名の漢字／フリガナ／性別／区分\n国保の登録のときは、区分は「その他」で登録する。医師国保・建設国保（国保組合）は例外。", "cases": [{"l": "とくに 注意", "k": "no", "say": "資格確認ができない新患さんのときは、とくに気をつける。", "links": [["#kh1", "国保の登録（本人・家族）"]]}]}, {"n": 5, "t": "医師の印鑑", "lead": "はんこ（印鑑）の押し忘れに注意。", "cases": [{"l": "押して ある", "k": "yes", "say": "次の項目へ進む。", "links": []}, {"l": "押して いない", "k": "no", "say": "", "links": [["no-seal", "印鑑がない場合の対応へ"]]}]}, {"n": 6, "t": "処方日", "lead": "有効期限が切れていないか見る。", "cases": [{"l": "切れて いない", "k": "yes", "say": "次の項目へ進む。", "links": []}, {"l": "切れて いる", "k": "no", "say": "", "links": [["expired", "有効期限が切れていたときの対応へ"]]}]}, {"n": 7, "t": "以下余白", "lead": "薬の書いてある最後に、「以下余白」があるか見る。", "cases": [{"l": "ある", "k": "yes", "say": "次の項目へ進む。", "links": []}, {"l": "ない", "k": "no", "say": "2枚目の処方箋を持っているかもしれない。患者さんに聞く。", "links": []}]}, {"n": 8, "t": "リフィルのチェック欄", "lead": "リフィル処方箋かどうか見る。", "cases": [{"l": "チェックが ある", "k": "yes", "say": "", "links": [["#pz2", "リフィル処方箋の入力"]]}, {"l": "チェックが ない", "k": "none", "say": "次の項目へ進む。", "links": []}]}, {"n": 9, "t": "備考欄の負担割合", "lead": "負担割合を見て、保険の種類・区分と合っているか確かめる。", "cases": [{"l": "くわしく", "k": "yes", "say": "", "links": [["copayment", "負担割合について"], ["#fw1", "負担割合の表記まとめ（高一・高7・高8・高9）"]]}]}, {"n": 10, "t": "備考欄の左側のコメント", "lead": "「自賠」「労災」「自費」「第三」などのコメントが書いてあるか見る。\nあれば、それぞれの対応を確認する。", "cases": [{"l": "ある", "k": "no", "say": "", "links": [["non-insurance", "医療保険・公費以外へ"], ["#pz3", "備考欄"], ["#pz4", "処方の中身で気づくこと（一包化・粉・混合）"]]}, {"l": "ない", "k": "none", "say": "次の項目へ進む。", "links": []}]}, {"n": 11, "t": "QRコード", "lead": "QRコードがあるか見る。", "cases": [{"l": "ある", "k": "yes", "say": "QRコードを読み取って、処方入力の画面へ進む。", "links": [["#e6", "補足｜QRコードを読めないとき"]]}, {"l": "ない", "k": "no", "say": "", "links": [["no-qr", "QRコードがない処方箋の対応へ"]]}]}], "hs": [[1, "1番", 5.8, 6.64, 18.33, 2.26], [2, "2番", 5.8, 9.47, 39.1, 6.5], [3, "3番", 46.17, 9.47, 47.8, 6.5], [4, "4番", 5.34, 16.11, 39.21, 10.18], [5, "5番", 81.9, 19.51, 12.06, 4.52], [6, "6番", 5.8, 26.43, 37.35, 2.69], [7, "7番", 16.94, 43.82, 10.56, 2.83], [8, "8番", 13.69, 66.71, 36.08, 2.83], [9, "9番", 62.88, 69.82, 31.67, 2.4], [10, "10番", 9.05, 72.51, 39.68, 5.65], [11, "11番", 62.88, 77.31, 32.71, 20.35]]};
+function mapHTML(){
+ return `<div class="mapx"><p class="mp-hint"><strong>赤い枠</strong>をタップしてください</p><div class="mp-stagebox"><div class="mp-stage" id="mpstage"><img src="img/map_full.jpg" alt="処方箋">`+MAP.hs.map(x=>`<button class="mp-hs" data-n="${x[0]}" aria-label="${x[1]}" style="left:${x[2]}%;top:${x[3]}%;width:${x[4]}%;height:${x[5]}%"><b>${x[0]}</b></button>`).join('')+`</div></div>
+ <div class="mp-tools"><button id="mpzoom">🔍 大きくする</button><button id="mpmore">📖 ほかの手順</button></div>
+ <div class="mp-pop-bg" id="mpbg"></div>
+ <div class="mp-pop" id="mppop" role="dialog" aria-modal="true"><div class="mp-pop-bar"><button id="mpback">‹ 図にもどる</button><span class="mp-cnt" id="mpcnt"></span></div><div class="mp-pop-body" id="mpbody"></div><div class="mp-pop-nav"><button id="mpprev">‹ まえ</button><button id="mpnext">つぎ ›</button></div></div>
+ <div class="mp-ov" id="mpov" role="dialog" aria-modal="true"><div class="mp-ov-bar"><button id="mpovback">‹ もどる</button><strong id="mpovtitle"></strong></div><div class="mp-ov-body" id="mpovbody"></div></div></div>`}
+let mpCur=0;const mp$=id=>document.getElementById(id);
+function mpShow(n){mpCur=n;const p=MAP.pages[n-1];
+ const rows=p.cases.map(c=>{const right=(c.say?`<p class="mp-say">${c.say}</p>`:'')+c.links.map(l=>l[0][0]=='#'?`<button class="mp-go" data-go="${l[0].slice(1)}"><span>${l[1]}</span><span>›</span></button>`:`<button class="mp-go" data-help="${l[0]}"><span>${l[1]}</span><span>›</span></button>`).join('');
+  return `<div class="mp-case ${c.k}"><div class="mp-lab">${c.l.split(' ').join('<br>')}</div><div class="mp-cb">${right||'<p class="mp-say">次の項目へ進む。</p>'}</div></div>`}).join('');
+ mp$('mpbody').innerHTML=`<div class="mp-ph"><span class="mp-num">${p.n}</span><h2>${p.t}</h2></div><img class="mp-crop" src="img/map_c${p.n}.jpg" alt=""><div class="mp-lead">${p.lead}</div><div class="mp-cases">${rows}</div>`;
+ mp$('mpbody').scrollTop=0;mp$('mpcnt').textContent=n+' / 11';mp$('mpprev').disabled=n<=1;mp$('mpnext').disabled=n>=11;
+ mp$('mppop').classList.add('on');mp$('mpbg').classList.add('on');document.querySelectorAll('.mp-hs').forEach(e=>e.classList.toggle('on',+e.dataset.n===n))}
+function mpClose(){mp$('mppop').classList.remove('on');mp$('mpbg').classList.remove('on');document.querySelectorAll('.mp-hs').forEach(e=>e.classList.remove('on'))}
+function mpOv(title,html){mp$('mpovtitle').textContent=title;mp$('mpovbody').innerHTML=html;mp$('mpov').classList.add('on');mp$('mpov').scrollTop=0}
+function mpHelp(key){const p=MAP.help[key];mpOv(p.title,(p.pending?'<div class="mp-pend"><h3>確認待ち</h3><p>この手順は、まだ決まっていません。わからないときは、薬剤師に聞いてください。</p></div>':(p.note?'<p class="mp-note">'+p.note+'</p>':'')+p.body))}
+function mpMenu(){mpOv('ほかの手順','<p class="mp-note">マイナカード・受給者証・自賠責・新患など、受付で使う既存の手順です。</p><div class="mp-menu">'+MAP.supp.map((x,k)=>`<button class="mp-mi ${x.c}" data-supp="${k}"><span>${x.t}</span><span>›</span></button>`).join('')+'</div>')}
+document.addEventListener('click',e=>{const t=e.target.closest('.mapx button');if(!t)return;
+ if(t.classList.contains('mp-hs'))mpShow(+t.dataset.n);
+ else if(t.dataset.go){location.hash=t.dataset.go}
+ else if(t.dataset.help)mpHelp(t.dataset.help);
+ else if(t.dataset.supp!==undefined){const x=MAP.supp[+t.dataset.supp];mpOv(x.t,x.h)}
+ else if(t.id=='mpmore')mpMenu();
+ else if(t.id=='mpback')mpClose();
+ else if(t.id=='mpovback')mp$('mpov').classList.remove('on');
+ else if(t.id=='mpprev')mpShow(mpCur-1);
+ else if(t.id=='mpnext')mpShow(mpCur+1);
+ else if(t.id=='mpzoom'){const x=mp$('mpstage');x.classList.toggle('big');t.textContent=x.classList.contains('big')?'🔍 ふつうに戻す':'🔍 大きくする'}});
+document.addEventListener('click',e=>{if(e.target.id=='mpbg')mpClose()});
+const YOMI={"map": ["しょほうせんまっぷ", "しょほうせんのあかいわくをたっぷ でんししょほうせんのひきかえばんごう こうひばんごう ほけんばんごう かんじゃじょうほう いしのいんかん しょほうにち いかよはく りふぃるのちぇっくらん びこうらんのふたんわりあい びこうらんのひだりがわのこめんと QRこーど まいなかーど・しかくかくにんしょうのうむをかくにんする おくすりてちょうのじさんをかくにんする しょほうせんのしゅべつをかくにんする じゅきゅうしゃしょうをかくにんする じばいせき／じひしょほうせんのかくにん しんかん・きぞんかんじゃのかくにん しょほうせんうけとりじのちゅういじこう こんざつじのちゅういじこう うけつけのほじょ でんししょほうせんのにゅうりょく しゅどうでにゅうりょく じゅきゅうしゃしょうのかくにん こうひにゅうりょく いりょうほけんのしゅべつかくにん いりょうほけん・こうひいがい いんかんがないばあいのたいおう ゆうこうきげんがきれていたときのたいおう りふぃるしょほうせんのにゅうりょく ふたんわりあいについて QRこーどがないしょほうせんのたいおう"], "f0": ["きほんのながれ（うけつけからおわたしまで）", "いまあるぺーじをつないだぜんたいのながれ しょほうせんをうけとってかくにんする（うけつけ） きぞんのかんじゃさんをよびだす（いなければしんきとうろく） しょほうせんをにゅうりょくする やくざいしがちょうざいする（くすりをひろう） かんさ・ふくやくしどう・かいけい・おわたしは、やくざいしがおこなう 1にちのおわりに、れじしめをする（じむのしごと） ちょうざいずみのしょほうせんをみなおす（じむのしごと）"], "r1": ["しょほうび しょほうにち", "しょほうせんをうけとったら"], "r2": ["まいなかーど・しかくかくにんしょ", "しょほうせんをうけとったら"], "r3": ["おくすりてちょう", "しょほうせんをうけとったら"], "r4": ["しょほうせんのしゅるい", "しょほうせんをうけとったら"], "r5": ["じゅきゅうしゃしょう こうひ", "ふくし・こうひのしょほうせん はじめて／へんこう・こうしんがあるときのてじゅん じゅきゅうしゃしょうのじさんをおねがいする もってくるのがむずかしいとき とうろくにひつようなじょうほうをかくにんする てきようできるかかくにんがとれないとき きろくして、にゅうりょくするひとにひきつぐ"], "r6": ["じばい・じひ じばいせき", "こうつうじこ・じひのしょほうせん A｜こうつうじこによるしょほうせん B｜こうつうじこいがいのだいさんしゃこうい C｜そのほかのじひしょほうせん ろうさいのしょるいをかくにんするとき"], "r7": ["しんかんかきぞんか", "うけつけ・かんじゃたいおう かんじゃけんさくをする しんかんのとき まいなうけつけのじょうきょうをかくにん もんしんひょうのきにゅうをおねがいする こうはつひんのきぼうをさきにきく かくにんできたら、れせこんにゅうりょくへすすむ そのあと"], "r8": ["うけとるときのちゅうい・がっこうのけが", "うけつけ・かんじゃたいおう やくざいしへのれんらく・しょほうせんのあつかい がっこう・とうげこうちゅうのけが（がっこうのほけん＝さいがいきょうさいきゅうふ） ふくしいりょうをつかわず、けんこうほけんだけでにゅうりょく がっこうていしゅつようのしょるいをかくにん かんせいよていにちをつたえる かんせいしたしょるいをわたす もってきてもらうもの しょうるいのきろく・へんきゃく"], "r9": ["こんざつしているとき", "うけつけ・かんじゃたいおう"], "r10": ["まいなうけつけのだいこう", "うけつけ・かんじゃたいおう せつめいして、どういをもらう 「しょくいんようぼたん」をえらぶ しょくいんようぱすこーどをにゅうりょく まいなかーどをよみこませる 「すべてにどうい」をえらぶ"], "e10": ["じぇねりっく・せんぱつ・めーかーのかくにんと、しょほうせんへのかきこみ", "かんじゃこめんとをみて、げんぽんに〇・✕・めーかーをかく ① きぞんのかんじゃさんのばあい かんじゃさんのにゅうりょくがめん（しょほうにゅうりょく）までだす じぇねりっくきぼうか、せんぱつきぼうかをかくにんする めーかーをかくくすりがあるかかくにんする ② あたらしいかんじゃさん（しんかん）のばあい しんかんとわかったら、そのばでもんしんひょうをわたす さきに、じぇねりっくきぼうのうむをきく きぼうをきいたら、げんぽんに〇か✕をつけて、ちょうざいしつへまわす ③ げんぽんへのかきこみ げんぽんを、すぐちょうざいしつへまわす"], "e11": ["れせてきようのにゅうりょく", "せつめいしょにもとづく（がぞうまち） ① てでいれる（F7） F7（れせてきよう）をおす てきようのらんに、ぶんしょうをにゅうりょくする とうろくしてあるぶんしょうは、こーどでよびだす ② じどうでいれるしくみ"], "rs1": ["れせてきようのじどうとうろく", "いまはつかっていない。これからつかうかもしれない（かりおき） じゅんび：いれたいぶんしょうをとうろくする やりかたA：くすりにとうろくする 「やくひんじょうほうめんて」の「そのほか」のぺーじをひらく 「れせぷとてきよう」のらんで、Enterをおす いれたいぶんしょうをえらぶ つぎの3つから、1つをえらぶ やりかたB：かんじゃさんにとうろくする 「かんじゃじょうほうめんて」の「ほけん2」のぺーじをひらく つぎのどちらかをせっていする 「かんじゃしてい」のかんがえかた はいったあとのみかた・なおしかた おなじぶんしょうがかさなるときのきまり もとのせつめいしょ"], "sk1": ["しかくかくにんのがめん（さいかくにん）", "まいなかーどでうけつけがすんでいるしんかんさんのとき（ぱーつ・かりおき） やること りゆう・れいがい"], "sk2": ["くぶんがかわったときのへんれい（かくにんまち）", "ぜんげつとこんげつでくぶんがかわったとき。もふめい。じむさんにきいてかくていする"], "kb1": ["18さいをこえたひとのこうひ（こうひ21とかてい）", "「いっぱんのこうひ21（じりつしえん）」とかていしたはなし。きほんだけさきにおく（ぱーつ・かりおき） りゆう・れいがい"], "e12": ["べつほけんとうろく", "せつめいにもとづく（いちぶはがぞうまち・ききとりなか） F7「べつほけんとうろく」をくりっくする うぃんどうのひだりうえが「べつほけんとうろく」になっているのをかくにんする しかくかくにんしょうやじゅきゅうしゃしょうをみながらとうろくする ほかのばめんでもでてきます かみのしょほうせんのQRこーどをよみこんだとき にゅうりょくのとちゅうで、ほけんをきりかえるとき 「Do」や「ていせい」で、べつのほけんのときのやくれきをえらんだとき ほけんていせいのときのちゅうい ぎもん（じむさんにきいてかくてい）"], "e13": ["かんさひょうじ（ちゅういがでたとき）", "せつめいにもとづく しょほうをにゅうりょくして、F12でかくていする でたないようをみる ちょうふく・きんきのときは、やくざいしにかくにんする ぎもん（じむさんにきいてかくてい）"], "e14": ["しょほうせんまいすう（うけつけばんごうじどうさいばん）", "とじむさんのせつめいにもとづく まいすうが「1まい」になっているのをかくにんして、かくていする"], "e15": ["こうはつひんをちょうざいしないりゆう", "せつめいにもとづく でてくるとき りゆうをえらぶ 「かくてい［F12］」をおす ぎもん（じむさんにきいてかくてい）"], "e16": ["しどうりょうのせんたく（ふくやくかんりしどうりょう）", "せつめいにもとづく 「ぜんかいちょうざいにち」をみる ぜんかいから3かげついないかどうかをかくにんする しょほうせんにあわせてえらぶ 「かくてい［F12］」をおす ぎもん（じむさんにきいてかくてい）"], "e17": ["せんていりょうようひ（せんぱつひんをえらんだとき）", "せつめいにもとづく ちょうきしゅうさいひん（ちょうきしゅうさいひん）とは？ とくべつのりょうきんがかからないとき がめんでのみかた こうはつひんがあるせんぱつひんをにゅうりょくする せんていりょうようひがでる・でない 「りゆう」をえらぶばあい かんじゃさんがせんぱつひんをきぼうしたとき さいごのがめんで、「せんていりょうよう」のきんがくをみる ぎもん（じむさんにきいてかくてい）"], "e18": ["しかくかくにん（おんらいんしかくかくにんのしかた）", "せつめいにもとづく かんじゃさんをけんさくする かんじゃさんをせんたくする 「しかくかくにん」ぼたんをくりっくする ちいさなうぃんどうがでたら「はい」ですすむ しかくかくにんにせいこうすると、「さいかくにんがめん」がでる ぎもん（じむさんにきいてかくてい）"], "e19": ["しかくかくにんのさいをはんえいする", "せつめいにもとづく 「F3 ほけんていせい」をくりっくする いれたいこうもくに、ちぇっくをいれる 「F12 かくてい」をおして、ちいさなうぃんどうで「はい」 かんじゃじょうほうめんてなんすで、へんこうしたところをかくにんする かくにんできたら、「かくてい（F12）」をおす ぎもん（じむさんにきいてかくてい）"], "e20": ["ごうせいやくひんしじ（れせこんにゅうりょく）", "せつめいしょのないようにもとづくしたがき（かくにんまち） どんなときにつかうか（せつめいしょのれい） にゅうりょくのしかた（せつめいしょより） ごうせいしたいくすりを、べつべつのざいとしてにゅうりょくする ごうせいしたいざいごとに、「どういつやくひんごうせいようしどうこーど」をいれる かくていして、まとまっているかかくにんする ごうせいできるじょうけん（せつめいしょより） じぜんのせってい（せつめいしょより） ぎもん（じむさんにきいてかくてい）"], "e21": ["ちゅうしゃのれせこんにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） ぎもん（じむさんにきいてかくてい）"], "e22": ["めととれきさーとのれせこんにゅうりょく", "わくだけさくせい（なかみはこれから） これからきくこと"], "e23": ["QRこーどよみこみのちゅうい（みとうろくのくすり）", "せつめいにもとづく QRこーどをよみこんだちょくごのがめんをみる 「？みとうろく」のぎょうをみつけたら、いれなおす ぎもん（じむさんにきいてかくてい）"], "e24": ["いっぱんめいしょほうのにゅうりょく（みとうろくのくすりをいれなおす）", "せつめいにもとづく 「？みとうろく」のぎょうにかーそるをもっていく Ctrl ＋ Delete で、そのくすりのしょほうをさくじょする ついかしたいぎょうのしたに、かーそるをもっていく Insert きーで、ぎょうをついかする 「/」と、くすりのなまえのさいしょのもじをうって、けんさくがめんをだす やっきょくでさいようしているくすりをえらんで、にゅうりょくする ぎもん（じむさんにきいてかくてい）"], "e25": ["いっぽうか", "・かくにんまちがおおい ぎもん（じむさんにきいてかくてい）"], "e26": ["ようほうのれせこんにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） ますたにないようほうのとき ぎもん（じむさんにきいてかくてい）"], "e27": ["ふんさいのれせこんにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） ぎもん（じむさんにきいてかくてい）"], "e28": ["なんこう、すいざいのれせこんにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） ぎもん（じむさんにきいてかくてい）"], "e29": ["さんざいのれせこんにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） 「まとめあげ」のるーる（せつめいしょより） ぎもん（じむさんにきいてかくてい）"], "n1": ["にゅうりょくしたしょほうのていせい・さくじょ", "せつめいしょのないようにもとづくしたがき（かくにんまち） 「しょりくぶん」のえらびかた ていせいするとき 「ていせい」をえらぶ なおしたいしょほうのぎょうをえらんで、Enter をおす ないようをなおして、F12 でかくていする さくじょするとき 「さくじょ」をえらぶ けすしょほうのぎょうをえらんで、Enter をおす けすしょほうであることをかくにんして、F12 でかくていする ぎもん（じむさんにきいてかくてい）"], "n2": ["いりょうきかん・ほけんい（せんせい）のしんきとうろく", "ぱーつ（したがき）・しゃしんiryou・isi・かくにんまちあり"], "n3": ["かんじゃじょうほうのていせい・さくじょ・べつほけん", "せつめいしょのないようにもとづくしたがき（かくにんまち） かんじゃじょうほうめんてをひらく なおすとき（ていせい） けすとき（さくじょ） べつのほけんをたすとき（べつほけんとうろく） ぎもん（じむさんにきいてかくてい）"], "n4": ["へんれい・さいせいきゅう・つきおくれしょり", "せつめいしょのないようにもとづくしたがき（かくにんまち） がいとうのしょほうを、「しょほうせんにゅうりょく」でていせいする ていせいしたしょほうの、せいきゅうがつを、こんげつにかえる 「れせぷとせいきゅうねんげつへんこうりすと」をいんさつして、かくにんする ぎもん（じむさんにきいてかくてい）"], "n6": ["めるふぃんのへるぷのひきかた", "せつめいしょのないようにもとづくしたがき（かくにんまち） 「しょほうせんにゅうりょく」のがめんで、Alt ＋ F1 をおす"], "n7": ["やくひん・ようほうのしんきとうろく", "せつめいしょのないようにもとづくしたがき（かくにんまち） やくひんのとうろく 「やくひんじょうほうめんて」をひらく くすりのよみがなのあたま2〜3もじをいれて、F6（まざーけんさく）をおす でてきたくすりがあっていれば、Enter をおして、F12 でかくていする ようほうのとうろく 「ようほうめんて」をひらく ようほうこーどをいれる ぎもん（じむさんにきいてかくてい）"], "n9": ["ぜんげん・かくじつ", "ぱーつ（したがき）・せつめいしょのないようはかくにんまち ぎもん（じむさんにきいてかくてい）"], "tk1": ["でんししょほうせんをとりけしたいとき", "ぱーつ（したがき）・おきたことと、なおしかた"], "ps1": ["かみのしょほうせん｜きぞんのかんじゃさんの「しんき」にゅうりょく", "ぱーつ（したがき）・しゃしんA1・かくにんまちあり ぎもん（じむさんにきいてかくてい）"], "ps2": ["ふくすうのいりょうきかんのれせにゅうりょく", "ぱーつ（したがき）・しゃしんA2・かくにんまちあり"], "ps3": ["おなじびょういんで、しんりょうかがふくすうあるとき", "ぱーつ（したがき）・しゃしんA3・かくにんまちあり"], "ps4": ["しっぷのいれかた", "ぱーつ（したがき）・しゃしんsippu"], "n10": ["ちょうひょうのさいいんさつ（だしなおし）", "せつめいしょ（2008〜2011ねんばん）のないよう・かくにんまち ふだんのながれ ほうほう① にゅうりょくなかのかんじゃさんだけ、だすちょうひょうをえらびなおす ちょうざいろくのがめんで Ctrl＋F8 をおす だしたいちょうひょうにちぇっくをいれる F12 できめる ほうほう② だすまえに、みてからだす（ぷれびゅー） ほうほう③ ちょうざいろくだけだしなおす ほうほう④ りょうしゅうしょうをだしなおす ほうほう⑤ やくたいらべるをだしなおす ほうほう⑥ ひづけをまとめてだす（ちょうざいろく・ほけんちょうざいめいさいしょ） きをつけること"], "n11": ["かんじゃこめんと・かんじゃとっき・もうしおくり", "せつめいしょ（2008〜2011ねんばん）のないよう・かくにんまち しゅるいと、ちがい ① かんじゃこめんと かんじゃじょうほうめんての「こめんと」ぺーじにいれる ひつようなら「しょきひょうじ」をせっていする ② かんじゃとっき かんじゃじょうほうめんての「とっき」ぺーじにいれる かくにんのじょうたいをえらぶ ③ もうしおくり ④ ざいこめんと（しょほうにゅうりょくのとき） ⑤ しょほうにゅうりょくのがめんで、じどうでだすせってい（iniふぁいる）"], "n8": ["ざいたくのしょるい（けいかくしょ・ほうこくしょ）をめるふぃんでつくるほうほう", "せつめいしょのないよう。いまはめるふぃんではつくっていない（かいとう） ① けいかくしょ（ほうもんのまえにつくる） めにゅーからひらく さいしょのがめんで、きほんじょうほうをいれる 「ほうもんよてい」で、ほうもんするにちをえらぶ 「しょほういとうからのようぼう」をいれる 「くすりのじょうほう」をいれる 「しどう・とっき」をいれる F12でかくていして、いんさつする ② ほうこくしょ（ほうもんのあとにつくる） ③ ほうもんよていちぇっくりすと ぎもん（・じむさんにきいてかくてい）"], "e30": ["Doしょほうのれせこんにゅうりょく", "せつめいにもとづく がめんのみかた：みぎがぜんかいのしょほう、ひだりがQRでよみこんだしょほう やりかた まず、このがめんのしょほうをさくじょする（Ctrl ＋ Delete） ようほうのぎょうにかーそるをあわせて、さくじょをじっこうする 「ぜんたい」をえらんで、すべてのしょほうをさくじょする みぎのがめんをくりっくして、ぜんかいのしょほうをかくだいする ようほうをどらっぐ＆どろっぷして、ひだりにこぴーする ひだりの、いしめいのしたのくうらんに、どろっぷする ようほうごとに、くりかえす ひだりにぜんぶいれたら、しょほうせんのげんぽんとあっているか、ちぇっくする ぜんかいとちがうくすりがあるときは、ちぇっくしながらへんこうする このあとは、にゅうりょくのながれのじゅんばんにつづく ぎもん（じむさんにきいてかくてい）"], "e31": ["おなじびょういんから、しょほうせんがふくすうあるとき", "しじでついか（ききとりなか） ちょうざいきほんりょう 1まいめ：ちょうざいきほんりょうは「つうじょうさんてい」 2まいめいこう：ちょうざいきほんりょうは「さんていなし」をえらぶ ぎもん（じむさんにきいてかくてい）"], "e32": ["ざいたく・きょたくほうもんしどうのにゅうりょくのしかた", "しじでついか（ききとりなか） にゅうりょくのながれ（せつめいしょにあるもの） ほうもんのかんじゃさんとして、とうろくされているかかくにんする しょほうをにゅうりょくして、F12でかくていする きほんりょう・やくれきりょう・ほうもんりょうを、「さんていあり」か「さんていなし」にして、かくてい［F12］ はじめからでているせんたく ぎもん（じむさんにきいてかくてい）"], "e33": ["にゅういん・たいいんじのしょほうせんのちゅうい（ほりゅう）", "しじでついか（ほりゅう） しどうりょうのがめんの「とうげつみさんてい」について これからかくこと"], "e2": ["きぞんのかんじゃさんをよびだす・しんきとうろく", "でんし・かみ／QRこーどのうむ まずかくにん：でんしかかみか きぞんかんじゃ しんきかんじゃ・でんししょほうせん しんきかんじゃ・かみのしょほうせん"], "e3": ["おなじいりょうきかんのふくすうのひきかえばんごう", "F5「ふくすうしょほう」 F5「ふくすうしょほう」をおす ひきかえばんごうをぜんぶにゅうりょくしてかくてい しんりょうかごとにわかれる"], "e4": ["かみしょほうせんのにゅうりょく｜かくにんのじゅんばん", "なれっじげんこう・しょうさいそうさかくにんまち でんしかかみかをかくにん きぞんかんじゃかしんきかんじゃか、QRがあるか がめんのないようをかくにん やくひん・ようほう・にっすうのてにゅうりょく しょうごう・ちょうひょうはっこうへひきつぐ"], "e5": ["れいがいにゅうりょく・とくしゅなしょほうのかくにん", "なれっじげんこう・ようかくにん きほんとちがうてんをさきにせいり なれっじのげんこうにちゅうい そうだんする てじゅんをついかしていく せつめいしょからついか：とくしゅなしょほう（かくにんまち）"], "e6": ["ほそく｜QRこーどをよめないとき", "かみがくしゃくしゃなど／QRなしのにゅうりょくへ QRなしのにゅうりょくてじゅんへすすむ きぞんかんじゃをよびだす"], "e7": ["ほそく｜かんじゃとうろくずみなのにでんししょほうせんをしゅとくできないとき", "F7かんじゃていせい／えだばんをかくにん F7「かんじゃていせい」をひらく ほけんじょうほうの「えだばん」がはいっているかかくにん みにゅうりょくなら、ただしいえだばんをかくにんしてついかし、ていせいをかくてい でんししょほうせんを、もういちどよみこむ"], "e8": ["ほそく｜こんざつじににゅうりょくをいちじほりゅうする", "F4ぎぎほりゅう／さいだい4にんまで F4「ぎぎほりゅう」をつかう ほりゅうするとしたのばーにまとまる"], "e9": ["ごじつついきするそうさ・がぞう", "みかくにんのそうさはすいそくでおぎなわない"], "d1": ["にっけい・れじしめ｜しょうごうからほんしめまで", "なれっじげんこう・うんようかくにんまち よういするもの みしゅう・くすりのみうけとりをかくにん しょうごう ふいっちのとき ほんしめへ"], "d7": ["ちょうざいずみしょほうせんのみなおし", "せつめいにもとづく ひまなときにやる 4つをてらしあわせる れせてきようもみる ちがうつかいかたのときは、どくたーにかくにんする せつめいしょからついか：みなおすときにつかえるちょうひょう（かくにんまち）"], "d2": ["かいきょく・へいきょくのかくにんりすと", "かりあん・ようかくにん たんとうしゃ・とうじつのもうしおくりをかくにん ききやようしのじょうたいをかくにん へいきょくじのひきつぎ せつめいしょからついか（かくにんまち）"], "d3": ["けいじ・じょうほうしらいふ・ようしのうんよう", "げんこうあり・いちぶかりあん けいじ・じょうほうしらいふ あなあきA4ようし こじんじょうほうがあるかみ"], "d4": ["けんぴん", "ついかよてい・しょうさいかくにんまち"], "d5": ["でんぴょうかんり", "ついかよてい・しょうさいかくにんまち"], "d6": ["げつじれせぷとさくせい", "ついかよてい・しょうさいかくにんまち せつめいしょからついか：げつまつ・げっしょのながれ（かくにんまち） へんれいのりれきをとうろく・かくにんする しょほうせんをていせいする／へんれいさいせいきゅう・つきおくれしょり かんじゃのほけんじょうほうをかくにんする れせぷとでんさんでーたをしゅつりょくし、しゅうせい・てんけんする そうかつおもて・せいきゅうしょをいんさつして、ていしゅつする"], "k1": ["こうひってなに？（やさしいせつめい）", "いっぱんてきなせつめい・とうやくきょくでのうんようはかくにんまち ① ほけんとこうひのかんけい ② こうひのみつけかた ③ ばんごうのよみかた（こうひふたんしゃばんごう） ④ じゅきゅうしゃしょうをみるときのぽいんと ⑤ こうひは2ついじょうあることもある ⑥ じむのうごきかた じゅきゅうしゃしょうをもっているかきく 4つのぽいんとをかくにんする てきようできるかまよったら、やくざいしかはっこうもとへ"], "k2": ["みほん｜じゅきゅうしゃしょうとじょうげんかんりひょう", "こうせいろうどうしょうのみほんず（していなんびょうのれい） ① じゅきゅうしゃしょう（みほん） ② じこふたんじょうげんがくかんりひょう（みほん） ③ もう1つのみほん"], "k3": ["みほん｜ふくしいりょうひじゅきゅうしゃしょうとまつもとしのせいど", "まつもとしのこうしきしりょうより（みほんずはべつのちょうそんのれい） ① じゅきゅうしゃしょう（みほん） ② まつもとしのせいどのぽいんと（まつもとしのしりょうより） じゅきゅうしゃしょうのいろとくぶん まどぐちでだすもの みずいろ（18さいねんどまつまで） みどりいろ（18さいねんどまついこう） ほかのこうひがあるとき じゅきゅうしゃしょうをだしわすれたとき・けんがいのとき がっこう・えんのけが"], "k0": ["こうひにゅうりょく", "こうひがあるときのにゅうりょくのまとめ"], "k4": ["ふくしいりょう｜こどもふくし（0えん）のにゅうりょく", "せつめいにもとづく（こどものふくしのれい） こうひのばんごうをいれる 「かんじゃじょうほうめんてなんす」をひらき、［ほけん1］のたぶをくりっく せつめいしょからついか：ふくしのしくみ（かくにんまち）"], "k5": ["こうひのじょうげん｜こどもふくしいがいのにゅうりょく", "せつめいにもとづく 「かんじゃじょうほうめんてなんす」の［きほん］たぶをひらく せつめいしょからついか：いちぶだけこうひのとき（かくにんまち）"], "k6": ["こうひじょうげんのいれかた（びょういんのしはらいがくをいれる）", "せつめいにもとづく（がめんしゃしんはかくにんまち） しょほうせんをさいごまでにゅうりょくしおえる もういちど、かんじゃさんをひらく じょうげんかんりひょうをみながら、びょういんのしはらいがくをいれる さいごに、やっきょくのふんをいれておわり"], "th1": ["ちょうざいほうしゅうかいていとてんすうひょう", "ちょうざいほうしゅう しんりょうほうしゅうかいてい てんすうひょう 2ねんに1かい"], "k7": ["せいかつほごのにゅうりょく", "せつめいしょのないようにもとづくしたがき（かくにんまち） はじめに：ふくしじむしょのとうろく（やっきょくのせってい） かんじゃさんのとうろく（かんじゃじょうほうめんてなんす） れせぷと・せいきゅうしょ ぎもん（じむさんにきいてかくてい）"], "o1": ["がっこうのけが（すぽーつほけん）のにゅうりょく", "がっこうのけが とうげこう さいがいきょうさいきゅうふ いりょうとうのじょうきょう ようし べつわく 3わり ちょうざいほうしゅうめいさいしょ べっし3"], "o2": ["じばいせきのにゅうりょく", "じばい こうつうじこ ほけんがいしゃ へんきん かんじゃていせい しょほうていせい"], "o3": ["じひのにゅうりょく", "じひ ふんしつ べつほけんとうろく へんきん りょうしゅうしょ"], "o4": ["ろうさいのにゅうりょく", "ろうさい しごとちゅうのけが こうむろうさい へんきん"], "i1": ["せいどべつたいおうのいりぐち", "きぞんないようのどうせんせいり＋かりあん どれにあたるかかくにん にゅうりょくたんとうへひきつぐ まよったらやくざいしへ きろくする"], "i2": ["ほけん・こうひ・しめいがかわったとき", "なれっじげんこう・ようかくにん へんこうしたしょうるい・ゆうこうきかんとほんにんじょうほうをかくにん かこのとうろくはけさない ふくし・こうひのじょうげんじょうほう"], "m1": ["れじのれしーとようしこうかん", "よび・かばー・まきほうこう こうかんするれじをかくにん よびのろーるをようい ぼたんをおしてかばーをひらける あたらしいろーるをいれ、かみをすこしひきだす ふたをとじ、よぶんなかみをきる"], "m2": ["けっさいたんまつのれしーとようしこうかん", "あかみみ・よび・こうかん・かみおくり あかいしるしがでたらこうかんのめやす よびのろーるをとりにいく そうさぱねるをひらき、ふるいろーるをとりだす あたらしいろーるをいれる せんとうのちゅういがきぶぶんをきりとる しろいかみをそとへだしてとじる 「かみおくり」をおしてかくにん"], "m3": ["からーぷりんたーのいんくこうかん", "とりはずしかた・ろっくかいじょ・よび こうかんするぷりんたーをかくにん みぎがわのかばーをひらける いんくのじょうぶをしたにおす てまえにひきぬく よびのいんくをとりにいく おなじいろをえらぶ"], "m4": ["はいいんくぼっくすのこうかん", "とりはずし・よび・とりつけ・ほうこく くろいつまみをもつ てまえにひきだす よびをようい はことふくろをひらける あたらしいぼっくすをさしこむ しようずみをはこにいれ、めもをつけてほうこく"], "m5": ["しろくろぷりんたーのこうかん（RICOH P 501）", "となー／どらむ"], "m5a": ["しろくろぷりんたー｜となーのこうかん", "あたらしいとなー＋いままでつかっていたどらむ こうかんするぷりんたーをかくにん ぜんめんかばーをひらける せっとぜんたいをななめうえにとりだす きみどりいろのぼたんをおしてろっくをはずす となーとどらむをゆっくりわける あたらしいとなーをほかんばしょからとりだす となーのはこをかくにんしてひらける あたらしいとなーをいまのどらむにとりつける せっとをもとのいちへもどす おくまでおさまったことをかくにん ぜんめんかばーをとじる しようずみのぶひんをはこにいれ、たんとうのせんせいへほうこく"], "m5b": ["しろくろぷりんたー｜どらむのこうかん", "あたらしいどらむ＋いままでつかっていたとなー こうかんするぷりんたーをかくにん ぜんめんかばーをひらける せっとぜんたいをななめうえにとりだす きみどりいろのぼたんをおしてろっくをはずす となーとどらむをゆっくりわける あたらしいどらむのほかんばしょをかくにん 「RICOH どらむゆにっと P 500」のはこをえらぶ どらむだけをあたらしいものにいれかえる いまのとなーをあたらしいどらむにとりつける せっとをもとのいちへもどす おくまでおさまったことをかくにん ぜんめんかばーをとじる しようずみのぶひんをはこにいれ、たんとうのせんせいへほうこく"], "m6": ["やくたいぷりんたー｜となーこうかん", "ちゃっとせつめいあり・しゃしんとうごうまち やくたいぷりんたーをかくにん ぜんめんのかばーをひらける あたらしいとなーをだす もとのいちへもどす"], "m7": ["しーらー｜ろーるこうかん（ほりゅう）", "ほりゅう"], "t1": ["ざいこかんり｜4しゅるいきょうつうのながれ", "たいしょう4しゅるいはかくてい・ながれはかりあん かぞえる たりないものをつたえる とどいたらしょうごう しまう・きろく"], "t2": ["あめのざいこかくにん・ほじゅう", "かりあん・ようかくにん はんばいようかさーびすようかをわけてかぞえる かぞえるたんいをとういつ しょうみきげんとほうそうのじょうたいをかくにん"], "t3": ["OTCいやくひんのざいこかくにん・ほじゅう", "かりあん・ようかくにん しょうひんめい・きかく・ようりょうごとにかぞえる しようきげんとほうそうのじょうたいをかくにん あたらしいしょうひんがきたら"], "t4": ["えいせいようひんのざいこかくにん・ほじゅう", "かりあん・ようかくにん しゅるい・さいず・ようりょうのちがいをくべつしてかぞえる ほうそうのやぶれやよごれ、きげんひょうじをかくにん はんばいようとぎょうむようをわけるかかくにん"], "t5": ["いんりょうすいのざいこかくにん・ほじゅう", "かりあん・ようかくにん かぞえるたんいをきめる ほかんばしょごとにかくにん しょうみきげん、ようきのはそん・もれ、ほじゅうのひつようせいをかくにん"], "b1": ["がっこうのけが｜しょるいさくせいのながれ", "ようし ちょうざいほうしゅうめいさいしょ てがき はんこ ようしき"], "b2": ["でんぴょう・しょるいをうけとったとき", "なれっじげんこう＋かりあん しゅるいをかくにん ちょうざいしつへわたす きまっていないしょるいはたんとうへかくにん しょりずみとみしょりをくべつしてひきつぐ"], "xo1": ["にゅうりょく・ききでとまったときのひきつぎ", "なれっじげんこうをせいり・ようかくにん どこでとまったかせいり つたえる こうたいするとき"], "g1": ["AG（おーそらいずどじぇねりっく）", "ようご"], "g2": ["せんていりょうようひせいど（ちょうきしゅうさいひん）", "ようご 「ちょうきしゅうさいひん」って、どういういみ？ かんじゃさんへのせつめいのしかた（こうきこうれいのかたむけ） こじんのきぼうでせんぱつひんをえらんだばあい さがくのはんぶんがじこふたん AGをすすめる どのくらいかかる？（ざっくり） かからないばあい"], "g10": ["せんぱついやくひん", "ようご"], "g11": ["じぇねりっくいやくひん（こうはついやくひん）", "ようご"], "pt1": ["かんじゃとっき・かんじゃめも", "かんじゃさんのがめんのらん。つかいかたはかくにんまち"], "pt2": ["AG（おーそらいずどじぇねりっく）のこんご", "2026ねん10がつからのやっかのるーるへんこう なにがかわる？ やっかかいていのときもかわる これから、どうなる？（みこみ）"], "dn1": ["1　ほけんをえらぶがめん（ほけんをふくすうもつひと）", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 1／9 ほけんをえらぶ べつほけんとうろく ほけんがわからないとき わりあい"], "dn2": ["2　しょほうにゅうりょくがめんをみる", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 2／9"], "dn3": ["3　しじしょとがめんをしょうごうする", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 3／9"], "dn4": ["4　かんさけっか・しょほうせんまいすう", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 4／9"], "dn5": ["5　せんぱつひんのしようりゆう", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 5／9"], "dn6": ["6　てちょう・らいきょくれき（しどうりょう）", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 6／9"], "dn7": ["7　りょうきんのさいしゅうかくにん", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 7／9"], "dn8": ["8　いんさつぶつをかえる（ひつようなときだけ）", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 8／9"], "dn9": ["9　かくていしていんさつする", "にゅうりょくぺーじ（QRあり・QRなしきょうつう） 9／9"], "dn0": ["でんししょほうせんのにゅうりょくてじゅん", "QRのうむ・きぞん／しんかんでわけたてじゅん（ぱーつ・かりおき） ① きぞんのかんじゃさん ② しんかんさん（はじめてきたひと） ③ にゅうりょくぺーじ（どれもきょうつう） こまったとき・かんれん"], "de1": ["QRこーどがある｜きぞんのかんじゃさん", "でんししょほうせんのにゅうりょくてじゅん（きぞん・QRあり） こんなときは"], "de2": ["QRこーどがない｜きぞんのかんじゃさん", "でんししょほうせんのにゅうりょくてじゅん（きぞん・QRなし）"], "de3": ["QRこーどがある｜しんかんさん", "でんししょほうせんのにゅうりょくてじゅん（しんかん・QRあり）"], "de4": ["QRこーどがない｜しんかんさん", "でんししょほうせんのにゅうりょくてじゅん（しんかん・QRなし）"], "g12": ["ふくすうのめーかーをさいようしているくすりのりすと", "ようご ろきそぷろふぇんNaてーぷ（100mg・50mg） りせどろん 75mg あるふぁかるしどーるかぷせる 0.5mg"], "g3": ["ろうさい（ろうさいほけん）", "ようご"], "chk": ["かくにんりすと（かくにんがひつようなぺーじ）", "1ぺーじずつみなおす"], "x0": ["にゅうりょくのわけかた｜まず、でんししょほうせんですか？", "でんし／かみ × きぞん／しんかん ① でんししょほうせんのとき ② かみのしょほうせんのとき こまったとき"], "x1": ["でんししょほうせん｜きぞんのかんじゃさん", "いりぐち → QRあり／QRなし"], "x2": ["でんししょほうせん｜あたらしいかんじゃさん（しんかん）", "いりぐち → QRあり／QRなし"], "x3": ["かみのしょほうせん｜きぞんのかんじゃさん", "いりぐち → QRあり／QRなし QRあり QRをよみこむ ふくすうのほけんをもっているひとは、ほけんをえらぶがめん（ほけんせんたくがめん） しょほうにゅうりょくへすすむ QRなし"], "x4": ["かみのしょほうせん｜あたらしいかんじゃさん（しんかん）", "いりぐち → QRあり／QRなし QRあり QRをよみとる ないようをかくにんして、たりないところをいれる めでみてかくにんして、かくていする しょほうにゅうりょくへすすむ QRなし F5「かんじゃとうろく」から、ぜんぶてでいれる めでみてかくにんして、かくていする しょほうにゅうりょくへすすむ"], "x5": ["しょほうのにゅうりょくからちょうひょうまで（きょうつう）", "4つのぺーじにきょうつう とくしゅなしょほう・かんれん"], "fw1": ["ふたんわりあいのひょうきまとめ（こういち・こう7・こう8・こう9）", "しょほうせんのびこうらんのよみかた ふたんわりあい こういち こう7 こう8 こう9 こうれいじゅきゅうしゃ こうきこうれいしゃ ほけんしゃばんごう まよったときのじゅんばん"], "kh1": ["こくほのとうろく（ほんにん・かぞく）", "れせこんのこくほとうろくで、ほんにん・かぞく・そのたをえらぶとき こくほ こくほくみあい いしこくほ けんせつこくほ ほんにん かぞく そのた しちょうそんこくほ"], "pz1": ["ほけんについて", ""], "pz2": ["りふぃるしょほうせんのにゅうりょく", "りふぃる そうかいすう つうさんかいすう ぜんかいうけつけ じかいちょうざいよていび うらめん"], "pz3": ["びこうらん", "びこうらん こうひ じばい じひ ろうさい だいさん ふたんわりあい こういち"], "pz4": ["しょほうのなかみできづくこと", "いっぽうか こな さんやく こんごう まぜ なんこう びこうらん"], "rw": ["ろうさい しごとちゅうのけが", ""], "f1": ["にゅうりょくのながれ", "れせこんにゅうりょく すてっぷ よびだす かきこむ くすり ようほう かくてい"]};
+const NZ=t=>String(t).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s　]+/g,'');
+let SIDX=null;
+function sidx(){if(SIDX)return SIDX;SIDX=Object.values(D).map(p=>{const y=YOMI[p.id]||['',''];
+ if(p.status=='prep')return {p,t:NZ(p.title+'|'+y[0]),a:NZ(p.title+'|'+y[0])};
+ return {p,t:NZ(p.title+'|'+y[0]),a:NZ(p.title+p.sub+JSON.stringify(p.blocks)+'|'+y[0]+'|'+y[1])}});return SIDX}
+function srch(v){const r=document.getElementById('res');if(!r)return;const q=NZ(v||'');
+ if(!q){r.innerHTML='';return}
+ const top=[],rest=[];
+ sidx().forEach(x=>{if(x.t.indexOf(q)>-1)top.push(x.p);else if(x.a.indexOf(q)>-1)rest.push(x.p)});
+ let out=top.concat(rest).map(pageCard).join('');
+ Object.values(EXT).flat().forEach(e=>{if(NZ(e[1]+e[2]).indexOf(q)>-1)out=`<a class="card star" href="${e[0]}"><div><b>${E(e[1])}</b><small>${E(e[2])}</small></div></a>`+out});
+ r.innerHTML=out||'<div class="note d">見つかりません</div>';}
+function relHTML(a){return '<div class="rel"><div class="relh">🔗 関連リンク</div><div class="relg">'+a.map(l=>{const m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(l[1]);const ic=m?m[1]:'📄',tx=m?l[1].slice(m[0].length):l[1];return `<a class="relc" href="${/^http|\.html(#|$)/.test(l[0])?l[0]:'#'+l[0]}"><span class="ri">${ic}</span><b>${E(tx)}</b><span class="ra">›</span></a>`}).join('')+'</div></div>'}
+const IC={
+ play:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="32" rx="8" fill="#e0452e"/><path d="M20 16.5v15l13-7.5z" fill="#fff"/></svg>',
+ rx:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h24l8 8v32H8z" fill="#fff" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 13h14M13 20h22M13 27h12M13 34h9" stroke="#9fb2cc" stroke-width="2.5" stroke-linecap="round"/><rect x="11.5" y="16" width="25" height="8" rx="2" fill="none" stroke="#e0452e" stroke-width="2"/><path d="M34 26c-4.4 0-7.5 3.2-7.5 7.2C26.500 38.500 34 45 34 45s7.500-6.500 7.500-11.800C41.500 29.200 38.400 26 34 26z" fill="#e0452e"/><circle cx="34" cy="33" r="2.8" fill="#fff"/></svg>'};
+const TOP={
+ 1:{p:'f0',b:[['uketsuke.html','play','動画で見る'],['#map','rx','処方箋マップ']],l:[['c2','⌨️ 入力'],['uketsuke.html#chuui','🎬 注意すべき例（動画）'],['fw1','負担割合の表記まとめ'],['k2','見本｜受給者証と上限管理票'],['c10','📖 用語集']]},
+ 2:{p:'f1',b:[['nyuryoku_a1.html','play','レセコン入力の動画'],['nyuryoku_flow.html','play','入力の流れの動画']],l:[['c1','📥 受付'],['map','処方箋マップ'],['fw1','負担割合の表記まとめ'],['kh1','国保の登録（本人・家族）'],['c10','📖 用語集'],['e9','まだ書けていない操作']]}};
+function cat(n){const c=CATS.find(x=>x[0]==n);
+ let h=`<h1>${c[2]} ${CATS.indexOf(c)+1}　${c[1]}</h1><div class="sub">${c[3]}</div>`;
+ if(TOP[n]){const t=TOP[n];app.innerHTML=h+D[t.p].blocks[0][1]+'<div class="ibs">'+t.b.map(x=>`<a class="ib" href="${x[0]}">${IC[x[1]]}<span>${E(x[2])}</span></a>`).join('')+'</div>'+relHTML(t.l)+qboxButton(c[1]+'（目次）');return}
+ (EXT[n]||[]).forEach(e=>{h+=`<a class="card star" href="${e[0]}"><div><b>${E(e[1])}</b><small>${E(e[2])}</small></div></a>`});
+ const ps=Object.values(D).filter(p=>p.cat==n&&!DX(p.id));
+ if(!ps.length&&!(EXT[n]||[]).length)h+='<div class="note d">まだ書けていません</div>';
+ if(GRP[n]){const used=new Set(GRP[n].flatMap(g=>g[1]));const et=ps.filter(p=>!used.has(p.id)).map(p=>p.id);const gs=et.length?[...GRP[n],['そのほか',et]]:GRP[n];
+  h+='<div class="jmp">'+gs.map((g,i)=>`<button onclick="document.getElementById('grp${i}').scrollIntoView({behavior:'smooth'})">${E(g[0])}</button>`).join('')+'</div>';
+  gs.forEach((g,k)=>{h+=`<h2 class="grp" id="grp${k}">${E(g[0])}</h2>`;g[1].forEach(i=>{if(D[i])h+=pageCard(D[i])})})}else ps.forEach(p=>h+=pageCard(p));
+ const ck=Object.values(D).filter(p=>p.cat==n&&p.status!='ok'&&p.status!='prep'&&p.id!='chk'&&!DX(p.id));
+ if(ck.length){h+=`<details class="ckl"><summary>✅ このカテゴリで、確認が必要なページ（${ck.length}件）</summary>`;ck.forEach(p=>h+=pageCard(p));h+='</details>'}
+ app.innerHTML=h+qboxButton(c[1]+'（目次）');}
+function page(id){const p=D[id];const c=CATS.find(x=>x[0]==p.cat)||[0,'ホーム'];
+ let h=`<h1>${E(p.title)}</h1>`;
+ if(p.status=='prep'){app.innerHTML=h+`<div class="warnbar">🚧 準備中です。</div><div class="note d">このページは、いま作っています。わからないことは、薬剤師に聞いてください。</div>`+qboxButton(p.title);return}
+ if(p.status=='draft')h+=`<div class="warnbar">⚠ 仮案・確認待ちのページです。店舗の確定手順として使う前に、確認してください。</div>`;
+ let n=0;
+ if(DNK(id)){const k=+DN.exec(id)[1];let c='<div class="chips">';for(let i=1;i<=9;i++)c+=`<a href="#dn${i}" class="${i==k?'on':''}">${i}</a>`;h=c+'</div>'+h}
+ p.blocks.forEach(b=>{
+  if(b[0]=='s'){n++;h+=`<div class="step"><div class="n">${n}</div><b>${E(b[1])}</b>${b[2]?`<p>${E(b[2])}</p>`:''}${shots((IMGS[id]||{})[n]||[])}</div>`}
+  else if(b[0]=='h'){n=0;h+=`<h2>${E(b[1])}</h2>`}
+  else if(b[0]=='n'){h+=`<div class="note ${b[1]}">${b[1]=='d'?'📝 ':''}${E(b[2])}</div>`}
+  else if(b[0]=='l'){h+='<ul class="l">'+b[1].map(x=>`<li>${E(x)}</li>`).join('')+'</ul>'}
+  else if(b[0]=='b'){b[1].forEach(r=>h+=`<div class="row ${r[2]}"><div class="lb">${r[0]}</div><div>${E(r[1])}</div></div>`)}
+  else if(b[0]=='q'){h+=`<div class="q"><b>📝 まだ確認できていないこと（確認して確定する）</b><ul>`+b[1].map(x=>`<li>${E(x)}</li>`).join('')+'</ul></div>'}
+  else if(b[0]=='html'){h+=b[1]}
+  else if(b[0]=='goal'){h+=`<div class="goal"><span>🎯</span><div>${E(b[1])}</div></div>`}
+  else if(b[0]=='ask'){h+=`<div class="qcard"><b>❓ ${E(b[1])}</b>${b[2]?`<small>${E(b[2])}</small>`:''}</div>`}
+  else if(b[0]=='a'){h+='<div class="ans">'+b[1].map(r=>{const inner=`<div class="t">${E(r[0])}</div><div><b>${E(r[2])}</b>${r[3]?`<p>${E(r[3])}</p>`:''}</div>${r[4]?'<div class="go">›</div>':''}`;return r[4]?`<a class="ac ${r[1]}" href="#${r[4]}">${inner}</a>`:`<div class="ac ${r[1]}">${inner}</div>`}).join('')+'</div>'}
+  else if(b[0]=='do'){h+=`<div class="dobox">${b[1]?`<b>${E(b[1])}</b>`:''}<ul>`+b[2].map(x=>`<li>${E(x)}</li>`).join('')+'</ul></div>'}
+  else if(b[0]=='extraimg'){h+=`<h2>${E(b[1])}</h2>`+shots(b[2])}
+  else if(b[0]=='auto'){const ps=Object.values(D).filter(p=>p.status!='ok'&&p.status!='prep'&&p.id!='chk'&&!DX(p.id));h+=`<div class="note i">いま、確認が必要なページは ${ps.length} ページです。確認して「確認済み」になると、ここから消えます。</div>`;CATS.forEach(c=>{const x=ps.filter(p=>p.cat==c[0]);if(x.length){h+=`<h2 class="grp">${c[2]} ${E(c[1])}（${x.length}）</h2>`;x.forEach(p=>h+=pageCard(p))}})}
+  else if(b[0]=='m'){h+=`<p class="mainp">${E(b[1])}</p>`}
+  else if(b[0]=='p'){h+=`<p class="fp">${E(b[1])}</p>`}
+  else if(b[0]=='small'){h+=`<p class="smallp">${E(b[1])}</p>`}
+  else if(b[0]=='sh'){h+=`<div class="subh">${E(b[1])}</div>`}
+  else if(b[0]=='mini'){h+=`<div class="mini"><span class="mn">${E(b[1])}</span><b>${E(b[2])}</b></div>`}
+  else if(b[0]=='img'){h+=shots(b[1])+(b[2]?`<div class="cap">${E(b[2])}</div>`:'')}
+  else if(b[0]=='fl'){h+=`<div class="flw">${items(b[1],true)}</div>`}
+  else if(b[0]=='br'){h+=`<div class="brx ${b[1]}"><div class="lab">${E(b[2])}</div><div class="bd">${items(b[3],b[4])}${b[5]?`<p class="fp">${E(b[5])}</p>`:''}</div></div>`}
+  else if(b[0]=='pair'){h+='<div class="pairx">'+b[1].map(x=>`<div><b class="pt">${E(x[0])}</b>${E(x[1])}</div>`).join('')+'</div>'}
+  else if(b[0]=='one'){h+=`<div class="one"><span>ひとこと</span>${E(b[1])}</div>`}
+  else if(b[0]=='map'){h+=mapHTML()}
+  else if(b[0]=='tbl'){h+='<div class="tblw"><table class="tblx"><thead><tr>'+b[1].map(x=>`<th>${E(x)}</th>`).join('')+'</tr></thead><tbody>'+b[2].map(r=>'<tr>'+r.map(x=>`<td>${E(x)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>'}
+  else if(b[0]=='links'){h+=relHTML(b[1])}
+ });
+
+ if(DNK(id)){const k=+DN.exec(id)[1];h+='<div class="pn">'+`<a class="pv" href="#${k>1?'dn'+(k-1):'dn0'}">‹ ${k>1?'前へ':'手順の目次'}</a>`+(k<9?`<a href="#dn${k+1}">次へ ›</a>`:`<a href="#dn0">手順の目次へ</a>`)+'</div>'}
+ h+=qboxButton(p.title);
+ app.innerHTML=h;}
+let NAV=[];try{NAV=JSON.parse(sessionStorage.getItem('aoiNav')||'[]')}catch(e){}
+let navSkip=false;
+function navSave(){try{sessionStorage.setItem('aoiNav',JSON.stringify(NAV))}catch(e){}}
+function navPush(h){if(navSkip){navSkip=false;return}if(NAV[NAV.length-1]!==h)NAV.push(h);if(NAV.length>60)NAV.shift();navSave()}
+const UKE=new Set(["r1","r2","r3","r4","r5","rf","r6","rw","r7","r8","r9","r10","pz3","pz4","map","f0"]); // 受付の目次（c1）からつながるページ。もどる先がないときは受付へ
+const NYU=new Set(GRP[11].slice(1,5).flatMap(g=>g[1]).concat('n1','n2','tk1','e9')); // 入力（c2）へもどるページ
+function goBack(){const cur=(location.hash||'#home').slice(1);NAV.pop();let p=NAV[NAV.length-1];
+ if(!p||p===cur){p=D[cur]?(DX(cur)?'dn0':UKE.has(cur)?'c1':NYU.has(cur)?'c2':'c'+D[cur].cat):(cur=='home'?'':'home');NAV=[];}
+ navSave();if(!p)return;location.hash=p}
+function route(){const h=(location.hash||'#home').slice(1);window.scrollTo(0,0);navPush(h);
+ if(h=='home')home();else if(h=='search')search();else if(h[0]=='c'&&/^c\d+$/.test(h))cat(h.slice(1));else if(D[h])page(h);else home();
+ const c=/^c(\d+)$/.exec(h);const t=D[h]?D[h].title:h=='search'?'さがす':c?(CATS.find(x=>x[0]==c[1])||[0,'ホーム'])[1]+'（目次）':'ホーム';qboxSync(t);logOpen(t)}
+window.addEventListener('hashchange',route);route();
+</script><script src="oshirase.js"></script></body></html>

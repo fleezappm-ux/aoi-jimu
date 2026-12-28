@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>受付｜あおい薬局 事務マニュアル</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#1f4e8c;--bg:#f3f6fa;--ink:#1d2433;--sub:#55627a;--line:#d5dbe6;--hl:#e0452e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg);word-break:auto-phrase;line-break:strict;overflow-x:clip}
+header{background:var(--b);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header b{font-size:18px}
+.mode{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:22px;padding:6px 6px 6px 12px;font-family:inherit;cursor:pointer;min-height:44px}
+header .mode{margin-left:auto}
+header .bk{border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:4px 8px;min-height:36px;cursor:pointer;white-space:nowrap}
+header .hm{margin-left:auto;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.toidx{display:block;margin:14px 0 24px;padding:12px 14px;border:2px solid var(--b);border-radius:12px;color:var(--b);font-weight:700;text-decoration:none;background:#fff}
+.sw{width:46px;height:26px;border-radius:13px;background:#8fa3c2;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.on .sw{background:#ffd84d}.on .sw::after{left:23px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+.memo{font-size:13px;color:var(--sub);background:#fff;border:1px dashed #b8c6da;border-radius:10px;padding:6px 10px;margin-bottom:12px}
+h1{font-size:24px;margin:4px 0 2px;line-height:1.35}
+.lead{color:var(--sub);font-size:15px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 8px;color:var(--b);border-left:6px solid var(--b);padding-left:10px;line-height:1.4;scroll-margin-top:80px}
+h2 small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+/* ナビ 1〜6 */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:10px;position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0}
+.strip button{border:0;background:#fff;border-radius:10px;padding:16px 1px 5px;box-shadow:0 1px 2px rgba(0,0,0,.12);cursor:pointer;font-size:11.5px;line-height:1.25;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;position:relative}
+.strip button svg{width:32px;height:32px}
+.strip button .n{position:absolute;top:2px;left:5px;font-weight:700;color:var(--b);font-size:13px}
+.strip button.here{outline:3px solid var(--b);background:#e8f1ff}
+.strip button.r{background:#fff4d6}
+/* アニメ */
+.anim{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+.anim .top{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:#e8f1ff}
+.anim .top b{font-size:16px;color:var(--b)}
+.anim .top .mode{margin-left:auto;background:var(--b)}
+.stage{display:block;width:100%;background:#fdf8ee}
+.cap{padding:8px 14px 4px}
+.cap .st{font-size:13px;font-weight:700;color:var(--hl)}
+.cap h3{margin:0;font-size:22px;line-height:1.4}
+.cap p{margin:2px 0 0;font-size:17px;line-height:1.6;color:#33405a}
+@media(max-width:600px){main .anim{margin:0 -14px;border-radius:0}.cap{padding:10px 16px 4px}}
+header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;align-items:center;gap:6px;padding:6px 10px 10px}
+.ctl button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:16px;cursor:pointer;padding:0 10px}
+.ctl .pl{background:var(--b);color:#fff}
+.ctl .vo{font-size:14.5px;padding:0 8px;white-space:nowrap}
+.ctl .vo.on{background:#fff4d6;border-color:#e0b84a;color:#7a5200}
+.ctl .dots{display:flex;gap:4px;margin-left:auto}
+.ctl .dots i{width:10px;height:10px;border-radius:50%;background:#cfdbeb}
+.ctl .dots i.cur{background:var(--b)}
+.anim.offm .stage,.anim.offm .cap,.anim.offm .ctl,.anim.offm .endb{display:none!important}
+.endb{display:none;gap:8px;padding:4px 10px 12px}
+.endb.show{display:flex;flex-wrap:wrap}
+.navh{width:100%;margin:0 0 2px;font-weight:700;color:var(--hl);font-size:15.5px}
+.endb.show button.go{min-height:56px;font-size:17px;animation:pul2 .9s ease-in-out infinite alternate}@keyframes pul2{to{background:#ff7a5c;border-color:#ff7a5c}}
+.endb button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:15.5px;cursor:pointer;line-height:1.3;padding:6px}
+.endb button.go{background:#e0452e;border-color:#e0452e;color:#fff}
+main>.endb{padding:16px 0 0}
+.cbr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 10px 10px}.cbr span{width:100%;font-size:13.5px;font-weight:700;color:var(--hl)}.cbr button{min-height:44px;flex:1;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:15px;cursor:pointer}.cbr button.cur{background:var(--b);color:#fff}
+.anim.offm .cbr,.cbr[hidden]{display:none}
+.cbr.ask{background:#fff4d6;border-top:3px solid #e0b84a;padding-top:10px}.cbr.ask span{font-size:16px}.cbr.ask button{animation:pul 1.2s ease-in-out infinite alternate}@keyframes pul{to{background:#e8f1ff}}
+.backb{border:0;background:none;color:var(--b);font-weight:700;font-size:16px;padding:8px 0;min-height:44px;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.cgrid button{border:0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:8px 4px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:700;line-height:1.3;color:inherit;position:relative}
+.cgrid button .n{width:26px;height:26px;border-radius:50%;background:#e0452e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cgrid button.wip{color:#8a93a3}.cgrid button.wip .n{background:#c2c8d2}
+.cgrid button.here{outline:3px solid var(--b);background:#e8f1ff}
+.pts{background:#fff;border-radius:12px;padding:10px 12px 10px 30px;margin:0;font-size:16px}
+.pts li{margin:6px 0}
+.offtxt{display:none;padding:10px 14px;font-size:14.5px;color:var(--sub)}
+.anim.offm .offtxt{display:block}
+/* SVG の動き */
+.fi{opacity:0;animation:fi .8s ease forwards;animation-delay:calc(var(--d,0s) * 1.6)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mv{animation:mv 2s ease both;animation-delay:calc(var(--d,0s) * 1.6)}
+@keyframes mv{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}
+.bob{animation:bob 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes bob{to{transform:translateY(-3px)}}
+.zm{animation:zm 1.2s ease both;transform-box:fill-box;transform-origin:30% 75%}
+@keyframes zm{from{transform:scale(.3);opacity:.3}to{transform:none;opacity:1}}
+.typ{animation:typ .35s steps(2) infinite alternate}
+@keyframes typ{to{transform:translateY(3px)}}
+.blink{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+/* 処方箋 */
+.rxwrap{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rx{display:block;width:100%;max-width:420px;margin:0 auto}
+.rx .mk{cursor:pointer}
+.rx .mk circle{fill:var(--hl);stroke:#fff;stroke-width:2}
+.rx .mk text{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.rx .ar{fill:none;stroke:transparent;stroke-width:3}
+.rx .ar.sel{stroke:var(--hl);fill:rgba(224,69,46,.08)}
+.rxcap{text-align:center;font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.cb{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;cursor:pointer;color:inherit;font-size:16px;line-height:1.4;display:flex;gap:8px;align-items:flex-start;min-height:44px}
+.cb .m{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hl);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cb b{display:block}
+.cb small{display:none;color:var(--sub);font-size:13.5px;margin-top:3px}
+.pro .cb small{display:block}
+.cb.sel{border-color:var(--hl);background:#fff4f2}
+.cb .tk{margin-left:auto;flex:none;width:26px;height:26px;border-radius:6px;border:2px solid #b8c6da;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
+.cb.done .tk{background:#2e9e57;border-color:#2e9e57}
+.cka{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14.5px;color:var(--sub)}
+.cka span{flex:1}
+.cka button{min-height:44px;border-radius:12px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
+.offa .cka{display:none}
+.ckdone{display:none;margin:10px 0 0;background:#d8f3dc;color:#1b6b34;font-weight:700;border-radius:10px;padding:10px 14px;font-size:16px}
+.ckdone.show{display:block}
+#rxBub{transition:opacity .4s}
+.rare{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.rare a{display:block;background:#fff;border-radius:12px;padding:12px;text-decoration:none;color:var(--b);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:16.5px;line-height:1.4;min-height:44px}
+.rare a small{display:block;color:var(--sub);font-weight:400;font-size:12.5px;margin-top:2px}
+.end{margin-top:12px;background:#eef3fa;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#33405a}
+/* ポップ */
+#pop{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(20,30,50,.45)}
+#pop.show{display:flex}
+#pop .bx{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+#pop .ill{display:flex;justify-content:center;background:#e8f1ff;border-radius:14px;padding:10px;margin-bottom:10px}
+#pop .ill svg{width:120px;height:120px}
+#pop .lbl{font-size:13px;font-weight:700;color:var(--hl)}
+#pop h3{margin:0 0 4px;font-size:21px;line-height:1.4}
+#pop p{margin:0 0 6px;font-size:16.5px;color:#33405a}
+#pop .ok{width:100%;margin-top:8px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:17px;border-radius:12px;padding:12px;cursor:pointer}
+#pop .off{width:100%;margin-top:6px;border:0;background:none;color:var(--sub);font-size:14px;padding:10px;cursor:pointer;text-decoration:underline}
+.hint{display:none;background:#fff8d9;border-left:6px solid #f0c400;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.beg .hint{display:block}
+#toast{position:fixed;left:12px;right:12px;bottom:20px;z-index:30;background:#123a6b;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:15px;display:none}
+.wait{color:#9a4a00;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bob,.typ,.blink{animation:none}}
+.pgo{margin-top:12px;padding:10px 14px;border:0;border-radius:10px;background:#1f4e8c;color:#fff;font-weight:700;font-size:15px}
+#aAgain,#cAgain{display:none}
+.qbx{margin:22px 0 28px}.qbx a{display:block;box-sizing:border-box;background:#2f7d4f;color:#fff;font-size:19px;font-weight:800;line-height:1.4;padding:16px;border-radius:20px;text-align:center;text-decoration:none}
+</style></head><body>
+<header><button class="bk" id="hBack">← もどる</button><b id="hT">受付</b><a class="hm" href="index.html#home">🏠 ホーム</a></header>
+<main id="pgU">
+<h1>受付の流れを動画で見る</h1>
+
+<nav class="strip" id="strip" aria-label="受付の流れ"></nav>
+
+<section class="anim" id="anim">
+<svg class="stage" id="stage" viewBox="0 0 360 220" role="img" aria-label="受付のようすの漫画"></svg>
+<div class="cap"><div class="st" id="aSt"></div><h3 id="aT"></h3><p id="aD"></p></div>
+<div class="ctl"><button id="aPv" aria-label="前の場面">◀</button><button class="pl" id="aPl">一時停止</button><button id="aNx" aria-label="次の場面">▶</button><button class="vo" aria-pressed="false">🔇 音なし</button><span class="dots" id="aDots"></span></div>
+<div class="endb" id="aEnd"><p class="navh">▼ 次へ進むときは、この赤いボタンを押してください</p><button id="aAgain">もう一度見る</button><button class="go" id="aGo">注意すべき例へ進む →</button></div>
+</section>
+
+<div hidden><div id="rx"></div><div id="chk"></div><p id="ckDone"></p><span id="ckMsg"></span><button id="ckPl"></button><button id="mode"></button></div>
+<div class="end">④の入力のあと、鑑査・服薬指導・会計・お渡しは、薬剤師の仕事です。</div>
+
+<div class="endb show"><button class="go" id="goC2">⑥ 注意すべき例を見る →</button></div>
+<a class="toidx" href="index.html#c1">受付のくわしいページ（文字の手順）へ →</a>
+<div class="qbx"><a data-qb="受付の動画">💬 このページのご意見・質問・まちがいの訂正</a></div>
+</main>
+<main id="pgC" hidden>
+<button class="backb" id="backU">← 受付へもどる</button>
+<h1>注意すべき例</h1>
+<section class="anim" id="canim">
+<div class="top"><b id="cTop"></b></div>
+<svg class="stage" id="cstage" viewBox="0 0 360 220" role="img" aria-label="注意すべき例の漫画"></svg>
+<div class="cap"><div class="st" id="cSt"></div><h3 id="cT"></h3><p id="cD"></p></div>
+<div class="cbr" id="cBr" hidden></div>
+<div class="ctl"><button id="cPv" aria-label="前の場面">◀</button><button class="pl" id="cPl">一時停止</button><button id="cNx" aria-label="次の場面">▶</button><button class="vo" aria-pressed="false">🔇 音なし</button><span class="dots" id="cDots"></span></div>
+<div class="endb" id="cEnd"><p class="navh">▼ 次へ進むときは、この赤いボタンを押してください</p><button id="cAgain">もう一度見る</button><button class="go" id="cNext">次の例へ →</button></div>
+</section>
+<h2>ほかの例を選ぶ</h2>
+<nav class="cgrid" id="cgrid" aria-label="注意すべき例"></nav>
+<h2>この例のポイント</h2>
+<ul class="pts" id="cPts"></ul>
+<div class="qbx"><a data-qb="注意すべき例の動画">💬 このページのご意見・質問・まちがいの訂正</a></div>
+</main>
+
+<div id="pop" role="dialog" aria-modal="true"><div class="bx">
+<div class="ill" id="pIll"></div><div class="lbl" id="pLbl"></div>
+<h3 id="pT"></h3><p id="pD"></p>
+<button class="ok" id="pOk">わかった</button>
+<button class="off" id="pOff">慣れたので、もう出さない（初心者モードを切る）</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S='stroke="#1f4e8c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+look:`<svg viewBox="0 0 64 64"><rect x="8" y="6" width="32" height="44" rx="3" fill="#fff" stroke="#1f4e8c" stroke-width="3"/><path d="M14 16h20M14 24h20M14 32h12" stroke="#9db3d3" stroke-width="3"/><circle cx="40" cy="40" r="11" fill="#e8f1ff" stroke="#1f4e8c" stroke-width="3"/><path d="M48 48l9 9" stroke="#1f4e8c" stroke-width="4" stroke-linecap="round"/></svg>`,
+rx:`<svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="50" rx="3" fill="#fff" ${S}/><path d="M21 16h22M21 24h22M21 32h16M21 40h10" ${S}/><circle cx="44" cy="46" r="8" fill="#e0452e"/><path d="M40 46l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
+card:`<svg viewBox="0 0 64 64"><rect x="4" y="14" width="34" height="22" rx="3" fill="#fff" ${S}/><circle cx="13" cy="25" r="4" ${S}/><path d="M21 22h12M21 28h9" ${S}/><rect x="30" y="30" width="28" height="26" rx="3" fill="#d8f3dc" ${S}/><path d="M44 30v26" ${S}/></svg>`,
+pc:`<svg viewBox="0 0 64 64"><rect x="6" y="8" width="44" height="32" rx="3" fill="#fff" ${S}/><path d="M22 48h12M28 40v8" ${S}/><circle cx="44" cy="42" r="9" fill="#fff" ${S}/><path d="M51 49l7 7" ${S}/></svg>`,
+memo:`<svg viewBox="0 0 64 64"><rect x="12" y="10" width="34" height="46" rx="3" fill="#fff" ${S}/><rect x="22" y="6" width="14" height="8" rx="2" fill="#dbe8fb" ${S}/><path d="M19 24l3 3 5-5M19 36l3 3 5-5" ${S}/><path d="M31 25h9M31 37h9" ${S}/></svg>`,
+key:`<svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="30" rx="3" fill="#fff" ${S}/><path d="M15 15h18M15 22h26" ${S}/><rect x="4" y="42" width="56" height="16" rx="3" fill="#dbe8fb" ${S}/><path d="M11 48h4M20 48h4M29 48h4M38 48h4M47 48h4M18 53h28" ${S}/></svg>`,
+rare:`<svg viewBox="0 0 64 64"><circle cx="28" cy="28" r="17" fill="#fff" ${S}/><path d="M41 41l14 14" ${S}/><path d="M28 19v11M28 36v1" stroke="#e0452e" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const FLOW=[
+{ic:'rx',nv:'受け取りに行く',t:'処方箋を受け取りに行く',d:'あおい薬局では、処方箋を受け取りに行きます。受け取るときに、お薬手帳も聞きます。事務が入力中なら、薬剤師が受け取りに行きます。'},
+{ic:'look',nv:'内容を確認',t:'処方箋の内容を確認する',d:'まず処方日（4日以内か）を見て、そのあと各項目をチェックします。見る所は6つ。アニメで1つずつ見ていきます。'},
+{ic:'card',nv:'マイナ・電子',t:'マイナカード・資格確認書／電子処方箋かを確認',d:'受付できる処方箋とわかったら、電子処方箋かどうかを確認し、マイナカードか資格確認書を持っているか聞きます。マイナカードがあれば、マイナ受付をお願いします。'},
+{ic:'key',nv:'レセコン入力',t:'レセコン入力',d:'患者さんを呼び出してから、入力を始めます。'},
+{ic:'rare',nv:'注意すべき例',t:'注意すべき例',d:''}
+];
+const CHK=[
+{t:'患者情報',d:'名前や性別などを見て、本人の処方箋か確かめます。',a:'あおい 太郎さん、本人かな？'},
+{t:'処方日',d:'処方日（交付年月日）を見て、有効期限（4日以内）が切れていないか確かめます。切れていたら、患者さんに説明して、薬剤師に相談します。',a:'4日以内かな？'},
+{t:'電子処方箋か',d:'電子処方箋かどうかを確かめます。',a:'今回は紙の処方箋',go:0},
+{t:'保険／それ以外',d:'保険か、公費・保険外（自賠・労災・学校のけが・自費）かを確かめます。',a:'今回は保険'},
+{t:'リフィルの有無',d:'リフィル処方箋かどうかを確かめます。',a:'リフィルではない'},
+{t:'備考欄',d:'備考欄に、一包化などの指示がないかを確かめます。',a:'指示はある？'}
+];
+const RARE=[['電子処方箋','電子の入力'],['公費','公費ってなに？'],['自賠','自動車事故のとき'],['労災','仕事中のけが'],['学校のけが','書類のやり取りは事務'],['自費','保険を使わない'],['リフィル','リフィルの入力'],['一包化','指示があるとき'],['散薬','粉薬のとき']];
+const N='①②③④⑤⑥';
+let beg=true,anim=true;
+beg=false;anim=true;
+
+/* ナビ・処方箋・まれな例 */
+$('strip').innerHTML=FLOW.map((f,i)=>`<button data-f="${i}" class="${i===4?'r':''}" aria-label="${N[i]} ${f.t}"><span class="n">${i+1}</span>${IC[f.ic]}<span>${f.nv}</span></button>`).join('');
+const ln=(x,y,w)=>`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#c3ccd9" stroke-width="2"/>`;
+const RXB=`<rect x="4" y="4" width="312" height="422" rx="6" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/>
+<text x="160" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2433" letter-spacing="8">処方箋</text>
+<g font-size="10" fill="#55627a">
+<rect x="16" y="52" width="140" height="40" fill="none" stroke="#8a97ab"/><text x="22" y="66">公費負担者番号</text>${ln(22,82,126)}
+<rect x="164" y="52" width="140" height="40" fill="none" stroke="#8a97ab"/><text x="170" y="66">保険者番号</text>${ln(170,82,126)}
+<rect x="16" y="98" width="140" height="66" fill="none" stroke="#8a97ab"/><text x="22" y="112">患者</text><text x="22" y="132" font-size="13" fill="#1d2433">あおい 太郎</text><text x="22" y="152">生年月日　　年　月　日</text><text x="128" y="132" font-size="12" fill="#1d2433">男</text>
+<rect x="164" y="98" width="140" height="66" fill="none" stroke="#8a97ab"/><text x="170" y="112">保険医療機関</text>${ln(170,132,120)}${ln(170,152,90)}
+<rect x="16" y="170" width="288" height="26" fill="none" stroke="#8a97ab"/><text x="22" y="187">交付年月日</text><text x="92" y="188" font-size="12" fill="#1d2433">令和　年　月　日</text>
+<rect x="16" y="202" width="288" height="128" fill="none" stroke="#8a97ab"/><text x="22" y="218">処方</text>${ln(56,234,200)}${ln(56,254,220)}${ln(56,274,180)}${ln(56,294,210)}
+<rect x="22" y="308" width="11" height="11" fill="#fff" stroke="#8a97ab"/><text x="38" y="318">リフィル可</text>
+<rect x="16" y="336" width="288" height="76" fill="none" stroke="#8a97ab"/><text x="22" y="352">備考</text>${ln(56,370,200)}${ln(56,390,160)}
+</g>
+`;
+const AREAS=[[12,94,148,74],[12,166,296,34],[100,10,120,36],[12,48,296,48],[16,302,110,24],[12,332,296,84]],MKS=[[150,104],[290,183],[240,28],[300,62],[140,314],[290,350]];
+$('rx').innerHTML=`<svg class="rx" viewBox="0 0 320 430" role="img" aria-label="処方箋のイメージ図">
+${RXB}<rect class="ar" data-k="0" x="12" y="94" width="148" height="74"/>
+<rect class="ar" data-k="1" x="12" y="166" width="296" height="34"/>
+<rect class="ar" data-k="2" x="100" y="10" width="120" height="36"/>
+<rect class="ar" data-k="3" x="12" y="48" width="296" height="48"/>
+<rect class="ar" data-k="4" x="16" y="302" width="110" height="24"/>
+<rect class="ar" data-k="5" x="12" y="332" width="296" height="84"/>
+${[[150,104,0],[290,183,1],[240,28,2],[300,62,3],[140,314,4],[290,350,5]].map(([x,y,k])=>`<g class="mk" data-k="${k}" tabindex="0" role="button" aria-label="${CHK[k].t}"><circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${k+1}</text></g>`).join('')}
+<g id="rxBub" opacity="0"><rect x="10" y="226" width="300" height="44" rx="10" fill="#1f4e8c"/><text id="rxBubT" x="160" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#fff"></text></g>
+</svg>`;
+$('chk').innerHTML=CHK.map((c,i)=>`<button class="cb" data-k="${i}"><span class="m">${i+1}</span><span><b>${c.t}</b><small>${c.d}</small></span><span class="tk">✔</span></button>`).join('');
+
+/* 漫画の部品 */
+const d=s=>`style="--d:${s}s"`;
+const granny=(x,arm)=>`<g transform="translate(${x},0)"><g class="bob">
+<path d="M-30 200 q0-52 30-52 q30 0 30 52z" fill="#b07cc6"/><path d="M-10 150 l10 14 l10-14" fill="#fff"/>
+<circle cx="0" cy="118" r="26" fill="#f6d5b8"/>
+<path d="M-27 116 q2-34 27-34 q25 0 27 34 q-8-14-27-16 q-19 2-27 16z" fill="#dcdcdc"/><circle cx="0" cy="84" r="11" fill="#dcdcdc"/>
+<circle cx="-9" cy="120" r="6.5" fill="none" stroke="#6b5a4a" stroke-width="2"/><circle cx="9" cy="120" r="6.5" fill="none" stroke="#6b5a4a" stroke-width="2"/><path d="M-2.5 120h5" stroke="#6b5a4a" stroke-width="2"/>
+<circle cx="-9" cy="120" r="1.8" fill="#333"/><circle cx="9" cy="120" r="1.8" fill="#333"/>
+<path d="M-6 132 q6 5 12 0" stroke="#a0524a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-16" cy="130" r="4" fill="#f4a9a0" opacity=".6"/><circle cx="16" cy="130" r="4" fill="#f4a9a0" opacity=".6"/>
+${arm?'<path d="M18 168 q22 -4 34 -14" stroke="#b07cc6" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="54" cy="152" r="6" fill="#f6d5b8"/>':''}
+</g></g>`;
+const clerk=(x,look)=>`<g transform="translate(${x},0)"><g class="bob" style="animation-delay:.5s">
+<path d="M-30 200 q0-52 30-52 q30 0 30 52z" fill="#1f4e8c"/><path d="M-10 150 l10 14 l10-14" fill="#fff"/><rect x="8" y="170" width="14" height="8" rx="2" fill="#fff"/>
+<circle cx="0" cy="118" r="25" fill="#f8dcc2"/>
+<path d="M-26 118 q-2-36 26-36 q28 0 26 36 q-4-16-18-20 q-10 10-34 20z" fill="#4a3222"/>
+<circle cx="${look?-12:-8}" cy="120" r="2.4" fill="#333"/><circle cx="${look?4:8}" cy="120" r="2.4" fill="#333"/>
+<path d="M-6 131 q6 5 12 0" stroke="#a0524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g>`;
+const pharm=(x)=>`<g transform="translate(${x},0)"><g class="bob" style="animation-delay:.8s">
+<path d="M-30 200 q0-52 30-52 q30 0 30 52z" fill="#ffffff" stroke="#b8c6da" stroke-width="1.5"/><path d="M-8 150 l8 22 l8-22z" fill="#5fae7a"/><path d="M-8 150 l-6 30M8 150 l6 30" stroke="#b8c6da" stroke-width="1.5"/><rect x="10" y="176" width="12" height="7" rx="1.5" fill="#5fae7a"/>
+<circle cx="0" cy="118" r="25" fill="#f6d5b8"/>
+<path d="M-26 114 q0-34 26-34 q26 0 26 34 q-6-12-26-14 q-20 2-26 14z" fill="#2b2b33"/>
+<circle cx="-8" cy="120" r="2.4" fill="#333"/><circle cx="8" cy="120" r="2.4" fill="#333"/>
+<path d="M-6 131 q6 5 12 0" stroke="#a0524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g>`;
+const rxMini=(clin,rows,hy)=>`<g class="zm"><rect x="8" y="32" width="156" height="182" rx="5" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/><text x="86" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433" letter-spacing="4">処方箋</text><text x="16" y="66" font-size="8.5" fill="#55627a">${clin}</text><rect x="14" y="72" width="144" height="${rows.length*24+14}" fill="none" stroke="#8a97ab"/><text x="18" y="84" font-size="8" fill="#55627a">処方</text>
+${rows.map((r,i)=>`<text x="18" y="${100+i*24}" font-size="8.5" font-weight="700" fill="#1f4e8c">${r[0]}</text><text x="40" y="${100+i*24+(r[2]==1?3:0)}" font-size="${r[2]==1?15:r[1].length>11?8:9}" font-weight="${r[2]?700:400}" fill="${r[2]==2?'#e0452e':'#1d2433'}">${r[1]}</text>`).join('')}
+<rect class="fi" ${d(1.2)} x="36" y="88" width="120" height="${rows.filter(r=>r[2]==1).length*24}" rx="3" fill="rgba(224,69,46,.1)" stroke="#e0452e" stroke-width="2.5"/></g>`;
+const kidM=(x)=>`<g transform="translate(${x},0)"><g class="bob" style="animation-delay:.3s">
+<path d="M-20 200 q0-38 20-38 q20 0 20 38z" fill="#f2a65a"/><path d="M-6 163 l6 8 l6-8" fill="#fff"/>
+<circle cx="0" cy="140" r="18" fill="#f8dcc2"/><path d="M-19 136 q0-22 19-22 q19 0 19 22 q-8-8-19-9 q-11 1-19 9z" fill="#2b2b2b"/>
+<circle cx="-6" cy="138" r="2" fill="#333"/><circle cx="6" cy="138" r="2" fill="#333"/>
+<rect x="-12" y="143" width="24" height="13" rx="4" fill="#fff" stroke="#b8c6da" stroke-width="1.5"/><path d="M-12 146 l-6 -5M12 146 l6 -5" stroke="#b8c6da" stroke-width="1.2"/><path d="M-8 148h16M-8 152h16" stroke="#e3e8ef" stroke-width="1"/>
+</g></g>`;
+const counter=`<rect x="0" y="176" width="360" height="44" fill="#d9b98c"/><rect x="0" y="172" width="360" height="8" fill="#c49a64"/>`;
+const bg=`<rect width="360" height="220" fill="#fdf8ee"/><rect x="0" y="0" width="360" height="26" fill="#e3eef9"/><text x="180" y="18" text-anchor="middle" font-size="12" fill="#1f4e8c" font-weight="700">あおい薬局　受付</text>`;
+function bub(x,y,w,lines,tail,dl,think){
+ const h=lines.length*17+12;
+ const tx=tail==='l'?x+18:x+w-18;
+ const tl=think?`<circle cx="${tx}" cy="${y+h+6}" r="4" fill="#fff4d6" stroke="#e0b84a" stroke-width="1.5"/><circle cx="${tx+(tail==='l'?-6:6)}" cy="${y+h+14}" r="2.5" fill="#fff4d6" stroke="#e0b84a" stroke-width="1.5"/>`
+ :`<path d="M${tx-7} ${y+h-1} L${tx+(tail==='l'?-8:8)} ${y+h+14} L${tx+7} ${y+h-1}" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M${tx-6} ${y+h-1.5} h12" stroke="#fff" stroke-width="3"/>`;
+ return `<g class="fi" ${d(dl)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${think?14:10}" fill="${think?'#fff4d6':'#fff'}" stroke="${think?'#e0b84a':'#555'}" stroke-width="${think?2:1.5}"/>${tl}
+ ${lines.map((t,i)=>`<text x="${x+10}" y="${y+21+i*17}" font-size="13.5" fill="#1d2433" font-weight="700">${t}</text>`).join('')}</g>`}
+const paper=(x,y)=>`<g transform="translate(${x},${y})"><rect width="26" height="34" rx="2" fill="#fff" stroke="#8a97ab"/><path d="M5 8h16M5 14h16M5 20h11" stroke="#c3ccd9" stroke-width="2"/></g>`;
+const mcard=(x,y)=>`<g transform="translate(${x},${y})"><rect width="34" height="22" rx="3" fill="#f3c9d6" stroke="#b06a84"/><circle cx="9" cy="11" r="5" fill="#fff"/><path d="M17 8h12M17 14h9" stroke="#fff" stroke-width="2"/></g>`;
+const techo=(x,y)=>`<g transform="translate(${x},${y})"><rect width="26" height="32" rx="2" fill="#9fd3a8" stroke="#3f8a4d"/><rect x="5" y="6" width="16" height="9" rx="1" fill="#fff"/></g>`;
+const pc=(x,txt,dl)=>`<g transform="translate(${x},0)"><rect x="0" y="120" width="78" height="54" rx="4" fill="#3a4357"/><rect x="5" y="125" width="68" height="44" fill="#eaf3ff"/><rect x="34" y="174" width="10" height="4" fill="#3a4357"/>${txt}</g>`;
+const clip=(x,y)=>`<g transform="translate(${x},${y})"><rect width="30" height="38" rx="3" fill="#fff" stroke="#8a6a3a" stroke-width="2"/><rect x="9" y="-4" width="12" height="7" rx="2" fill="#c49a64"/><path d="M6 12h18M6 19h18M6 26h12" stroke="#c3ccd9" stroke-width="2"/><text x="15" y="10" font-size="6" text-anchor="middle" fill="#8a6a3a">問診票</text></g>`;
+
+function closeup(k){
+ const hl=k>=0&&k<6?`<rect x="${AREAS[k][0]}" y="${AREAS[k][1]}" width="${AREAS[k][2]}" height="${AREAS[k][3]}" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/><circle cx="${MKS[k][0]}" cy="${MKS[k][1]}" r="20" fill="#e0452e"/><text x="${MKS[k][0]}" y="${MKS[k][1]+8}" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">${k+1}</text>`:'';
+ const head=k<0?'クローズアップ：処方箋の6つの所を見る':k>5?'6つ、ぜんぶチェックOK！':`${k+1} ${CHK[k].t}：${CHK[k].a}`;
+ const rows=CHK.map((c,i)=>{const y=34+i*30,on=i===k,done=i<k||k>5;
+  return `<g><rect x="166" y="${y}" width="186" height="26" rx="6" fill="${on?'#fff4f2':done?'#eaf7ee':'#fff'}" stroke="${on?'#e0452e':'#d5dbe6'}" stroke-width="${on?2:1}"/>
+  <circle cx="180" cy="${y+13}" r="9" fill="#e0452e"/><text x="180" y="${y+17}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i+1}</text>
+  <text x="194" y="${y+18}" font-size="12.5" font-weight="700" fill="#1d2433">${c.t}</text>
+  <rect x="326" y="${y+4}" width="18" height="18" rx="4" fill="${done?'#2e9e57':'#fff'}" stroke="${done?'#2e9e57':'#b8c6da'}" stroke-width="2"/>
+  ${done?`<text x="335" y="${y+18}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✔</text>`:''}
+  ${on?`<g class="fi" ${d(.9)}><rect x="326" y="${y+4}" width="18" height="18" rx="4" fill="#2e9e57"/><text x="335" y="${y+18}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✔</text></g>`:''}</g>`}).join('');
+ return `<rect width="360" height="220" fill="#fdf8ee"/><rect width="360" height="26" fill="${k>5?'#2e9e57':'#1f4e8c'}"/><text x="180" y="18" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">${head}</text>
+ <g class="${k<0?'zm':''}"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}${hl}</svg></g>${rows}`;
+}
+function closeStep(k){
+ $('stage').innerHTML=closeup(k);
+ if(!(playing&&anim))return;
+ if(k>=0&&k<=5)say(`${k+1}、${CHK[k].t}。${CHK[k].a}`);
+ if(k>5)tm=vt(()=>scene(1),2200);
+ else tm=vt(()=>closeStep(k+1),k<0?1800:3000);
+}
+const SC=[
+()=>bg+`<rect x="14" y="166" width="140" height="10" rx="3" fill="#c49a64"/><rect x="22" y="176" width="8" height="34" fill="#a07a4a"/><rect x="138" y="176" width="8" height="34" fill="#a07a4a"/><text x="84" y="44" text-anchor="middle" font-size="10" fill="#8a97ab">待合</text>`+granny(84,true)
+ +`<g class="mv" style="--fx:130px;--fy:0px;--d:0s">${clerk(238)}</g>`
+ +bub(176,30,178,['処方箋、お預かりします。','お薬手帳は','お持ちですか？'],'l',1.2)
+ +bub(8,52,110,['はい、どうぞ'],'r',2.4)
+ +`<g class="mv" style="--fx:-96px;--fy:0px;--d:3.0s">${paper(196,150)}</g><g class="mv" style="--fx:-60px;--fy:4px;--d:3.2s">${techo(158,150)}</g>`
+ +`<g class="fi" ${d(4.0)}><rect x="20" y="190" width="320" height="24" rx="12" fill="#e0452e"/><text x="180" y="207" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">事務が入力中なら、薬剤師が受け取りに行く</text></g>`,
+()=>bg+granny(78,false)+clerk(286)+counter
+ +bub(176,30,176,['マイナカードか、','資格確認書は','お持ちですか？'],'r',.1)
+ +bub(8,40,128,['マイナカード、','あります'],'l',1.2)
+ +`<g class="mv" style="--fx:-106px;--fy:0px;--d:1.8s">${mcard(204,152)}</g>`
+ +bub(176,30,176,['では、','マイナ受付を','お願いします'],'r',2.6)
+ +`<g class="fi" ${d(3.4)}><rect x="8" y="186" width="344" height="28" rx="12" fill="#2e9e57"/><text x="180" y="205" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">電子処方箋の人は、マイナカードを持っていることが多い</text></g>`,
+()=>bg+clerk(300,true)+pc(196,`<text x="39" y="142" font-size="10" text-anchor="middle" fill="#1f4e8c" font-weight="700">患者検索</text><rect x="12" y="148" width="54" height="12" rx="2" fill="#fff" stroke="#9db3d3"/><text x="15" y="157" font-size="8" fill="#555" class="blink">QR・名前…</text>`)+counter
+ +bub(10,34,170,['QRコードか、','名前や生年月日で','呼び出す'],'r',.3,true)
+ +`<g class="fi" ${d(2.0)}><rect x="14" y="112" width="150" height="56" rx="10" fill="#fff4d6" stroke="#e0b84a" stroke-width="2"/><text x="89" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a5200">呼び出せない</text><text x="89" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a5200">→ 新患です</text></g>`,
+()=>bg+granny(78,false)+clerk(286)+counter
+ +bub(170,30,182,['はじめての方ですね。','ジェネリックの','ご希望はありますか？'],'r',.1)
+ +bub(10,34,130,['ジェネリックで','いいですよ'],'l',1.8)
+ +bub(170,30,182,['ありがとうございます。','こちらの問診票を','お願いします'],'r',3.0)
+ +`<g class="mv" style="--fx:120px;--fy:0px;--d:3.6s">${clip(120,140)}</g>`,
+()=>bg+clerk(300,true)+pc(196,`<g class="fi" ${d(.4)}><path d="M12 136h40M12 145h50M12 154h34M12 163h44" stroke="#9db3d3" stroke-width="3"/></g>`)+counter
+ +`<g class="typ"><rect x="196" y="182" width="80" height="12" rx="3" fill="#56607a"/></g>`
+ +bub(10,34,150,['指示書やコピーを','見ながら入力'],'r',.2)
+ +`<g class="fi" ${d(2.2)}><rect x="12" y="110" width="130" height="50" rx="10" fill="#e8f1ff" stroke="#1f4e8c" stroke-width="2"/><text x="77" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">事務は入力まで。</text><text x="77" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">このあとは薬剤師へ</text></g>`
+];
+
+
+/* ⑤レセコン入力のつづき */
+const hd5=t=>`<rect width="360" height="220" fill="#fdf8ee"/><rect width="360" height="26" fill="#1f4e8c"/><text x="180" y="18" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">${t}</text>`;
+const ES=[
+{t:'レセコンは、ふだん「引換番号あり」',d:'いまは電子処方箋が多いので、レセコンは、ふだん「引換番号あり」になっています。電子処方箋以外のときは、「なし」に変えてから、QRを読むか、手打ちで患者検索をします。',ms:12000,
+ f:()=>hd5('④ レセコン入力：電子以外なら「なし」に変える')
+ +`<rect x="12" y="34" width="226" height="138" rx="6" fill="#3a4357"/><rect x="19" y="41" width="212" height="122" fill="#eaf3ff"/><rect x="118" y="178" width="14" height="10" fill="#3a4357"/><rect x="96" y="186" width="58" height="6" rx="2" fill="#3a4357"/>
+ <text x="28" y="60" font-size="11" font-weight="700" fill="#1f4e8c">患者検索</text>
+ <rect x="104" y="48" width="58" height="22" rx="4" fill="#1f4e8c"/><text x="133" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">引換番号あり</text>
+ <rect x="166" y="48" width="58" height="22" rx="4" fill="#fff" stroke="#9db3d3"/><text x="195" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#55627a">引換番号なし</text>
+ <g class="fi" ${d(.3)}><rect x="30" y="84" width="190" height="34" rx="8" fill="#fff" stroke="#1f4e8c" stroke-width="1.5"/><text x="125" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#1f4e8c">ふだんは「あり」</text><text x="125" y="112" text-anchor="middle" font-size="10" fill="#1d2433">（電子処方箋が多いから）</text></g>
+ <g class="fi" ${d(2.6)}><rect x="104" y="48" width="58" height="22" rx="4" fill="#fff" stroke="#9db3d3"/><text x="133" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#55627a">引換番号あり</text><rect x="166" y="48" width="58" height="22" rx="4" fill="#e0452e"/><text x="195" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">引換番号なし</text><rect x="162" y="44" width="66" height="30" rx="7" fill="none" stroke="#e0452e" stroke-width="2.5" class="blink"/></g>
+ <g class="fi" ${d(3.4)}><rect x="30" y="126" width="190" height="30" rx="8" fill="#fff4d6" stroke="#e0b84a" stroke-width="1.5"/><text x="125" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#7a5200" class="blink">QRを読む／手打ちで患者検索</text></g>`
+ +clerk(306,true)+`<g class="mv" style="--fx:60px;--fy:0px;--d:1.0s">${paper(250,150)}<text x="263" y="196" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2433">紙</text></g>`
+ +bub(242,32,112,['紙だから、','「なし」に','変える'],'r',1.6,true)},
+{t:'指示書：電子は自動、紙はコピー',d:'電子処方箋なら、指示書が自動で出てきます。電子以外は出てこないので、処方箋のコピーをとります。',ms:11000,
+ f:()=>hd5('④ レセコン入力：指示書は？')
+ +`<rect x="8" y="34" width="168" height="178" rx="10" fill="#eaf2ff"/><rect x="8" y="34" width="168" height="26" rx="10" fill="#2f7de1"/><text x="92" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">電子処方箋</text>
+ <rect x="44" y="104" width="96" height="46" rx="6" fill="#56607a"/><rect x="54" y="96" width="76" height="10" rx="2" fill="#3a4357"/><rect x="58" y="140" width="68" height="4" fill="#2b3142"/><circle cx="128" cy="118" r="3" fill="#7be38f"/>
+ <g class="mv" style="--fx:0px;--fy:-34px;--d:.6s"><rect x="62" y="144" width="60" height="40" rx="2" fill="#fff" stroke="#8a97ab"/><path d="M68 154h48M68 162h48M68 170h32" stroke="#c3ccd9" stroke-width="2"/></g>
+ <g class="fi" ${d(1.6)}><rect x="20" y="186" width="144" height="22" rx="11" fill="#2e9e57"/><text x="92" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">指示書が 自動で出る</text></g>
+ <rect x="184" y="34" width="168" height="178" rx="10" fill="#f4efe6"/><rect x="184" y="34" width="168" height="26" rx="10" fill="#8a6d3b"/><text x="268" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">電子以外（紙）</text>
+ <g class="fi" ${d(2.2)}><text x="268" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b3261e">指示書は 出ない</text></g>
+ <g class="fi" ${d(2.8)}><rect x="216" y="104" width="104" height="44" rx="6" fill="#cfd6e2" stroke="#7d889c"/><rect x="222" y="96" width="92" height="10" rx="2" fill="#9aa6ba"/><text x="268" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#3a4357">コピー機</text></g>
+ <g class="mv" style="--fx:0px;--fy:-30px;--d:3.4s">${paper(230,150)}${paper(272,150)}</g>
+ <g class="fi" ${d(3.9)}><rect x="196" y="186" width="144" height="22" rx="11" fill="#e0452e"/><text x="268" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">コピーをとる</text></g>`},
+{t:'○・×・メーカー名を書いて、調剤室へ',d:'薬局の決まりごとにしたがって、処方箋に、○や×、メーカー名などを、鉛筆で書きます。書いたら、原本を調剤室へ回します。',ms:12500,
+ f:()=>hd5('④ 書きこんで、原本を調剤室へ回す')
+ +`<g class="mv" style="--fx:0px;--fy:0px;--d:0s"><rect x="14" y="36" width="130" height="170" rx="4" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/><text x="79" y="54" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="3" fill="#1d2433">処方箋</text>
+ <text x="22" y="82" font-size="9" font-weight="700" fill="#1f4e8c">Rp1</text><text x="44" y="82" font-size="8.5" fill="#1d2433">【般】〇〇錠</text><text x="22" y="110" font-size="9" font-weight="700" fill="#1f4e8c">Rp2</text><text x="44" y="110" font-size="8.5" fill="#1d2433">△△カプセル</text><text x="22" y="138" font-size="9" font-weight="700" fill="#1f4e8c">Rp3</text><text x="44" y="138" font-size="8.5" fill="#1d2433">□□テープ</text>
+ <g class="fi" ${d(.5)}><circle cx="126" cy="50" r="10" fill="none" stroke="#555" stroke-width="2.5"/></g>
+ <g class="fi" ${d(1.1)}><text x="104" y="152" font-size="11" font-weight="700" fill="#555">カケン</text></g>
+ <g class="fi" ${d(.4)}><path d="M138 30 l14 -14 l6 6 l-14 14 z" fill="#f2c14e" stroke="#7a5a12"/><path d="M138 30 l-4 10 l10 -4" fill="#555"/></g></g>
+ <g class="fi" ${d(.8)}><rect x="152" y="36" width="200" height="104" rx="10" fill="#fff" stroke="#d5dbe6" stroke-width="1.5"/>
+ <text x="164" y="58" font-size="12" font-weight="700" fill="#1d2433">鉛筆で書く（決まりごと）</text>
+ <circle cx="172" cy="78" r="7" fill="none" stroke="#555" stroke-width="2"/><text x="186" y="83" font-size="11.5" fill="#1d2433">ジェネリック希望</text>
+ <text x="166" y="107" font-size="16" font-weight="700" fill="#555">×</text><text x="186" y="105" font-size="11.5" fill="#1d2433">先発希望</text>
+ <text x="164" y="129" font-size="10.5" font-weight="700" fill="#555">トーワ</text><text x="200" y="129" font-size="11.5" fill="#1d2433">など メーカー名</text></g>
+ <g class="fi" ${d(2.6)}><path d="M152 172 h92" stroke="#e0452e" stroke-width="4" marker-end="url(#ar5)"/><defs><marker id="ar5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0452e"/></marker></defs><text x="198" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#e0452e">調剤室へ</text></g>
+ <g class="fi" ${d(2.9)}><rect x="250" y="146" width="102" height="66" rx="6" fill="#e6f6ec" stroke="#8fd1a7" stroke-width="2"/><text x="301" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e6b3a">調剤室</text><text x="301" y="184" text-anchor="middle" font-size="10.5" fill="#1d2433">原本を見て</text><text x="301" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d2433">薬剤師が薬を拾う</text></g>`}
+];
+let ek=0;
+function endStep(k){
+ ek=k;const e=ES[k];$('aEnd').classList.remove('show');
+ $('stage').innerHTML=e.f();$('aT').textContent=e.t;$('aD').textContent=e.d;say(e.t+'。'+e.d);
+ $('aSt').textContent=`${N[4]}　5 / 5（${k+1}/${ES.length}）`;
+ clearTimeout(tm);if(!(playing&&anim))return;
+ tm=vt(()=>{if(k<ES.length-1)endStep(k+1);else{playing=false;$('aPl').textContent='もう一度見る';$('aEnd').classList.add('show');say('注意すべき例へ進むときは、下の赤いボタンを押してください。')}},e.ms)}
+
+/* ナレーション（ブラウザの読み上げ） */
+const SS=window.speechSynthesis;let voice=false,vgen=0;
+try{voice=!!SS&&localStorage.getItem('uk-voice')==='1'}catch(e){}
+function jv(){if(!SS)return null;const vs=SS.getVoices().filter(v=>/^ja/i.test(v.lang));return vs.find(v=>/Kyoko|Otoya|Google|Nanami|Haruka/i.test(v.name))||vs[0]||null}
+function say(t){if(!voice||!SS)return;SS.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[→↓▼]/g,'、').replace(/[／（）()]/g,'、'));u.lang='ja-JP';u.rate=1.05;const v=jv();if(v)u.voice=v;SS.speak(u)}
+function vstop(){vgen++;if(SS)SS.cancel()}
+function vt(fn,ms){const g=++vgen;const go=()=>{if(g!==vgen)return;if(voice&&SS&&(SS.speaking||SS.pending))setTimeout(go,300);else fn()};return setTimeout(go,ms)}
+function vbtn(){document.querySelectorAll('.vo').forEach(b=>{b.classList.toggle('on',voice);b.setAttribute('aria-pressed',voice);b.textContent=voice?'🔊 音あり':'🔇 音なし'})}
+function vnow(){if(page==='c'){const c=CASES[cc];if(c.sc){const sc=L()[cs];say(sc.t+'。'+sc.d)}}else{const e=SEQ[cur];say(e.v||e.t+'。'+e.d)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(!b)return;if(!SS){toast('この機械では、読み上げが使えません');return}
+ voice=!voice;try{localStorage.setItem('uk-voice',voice?'1':'0')}catch(e){}vbtn();if(voice)vnow();else SS.cancel()});
+if(SS&&SS.onvoiceschanged!==undefined)SS.onvoiceschanged=()=>{};
+
+/* アニメの動かし方 */
+let cur=0,playing=true,tm=null;
+const SEQ=[
+{s:0,t:FLOW[0].t,d:FLOW[0].d,f:SC[0],ms:11500},
+...[-1,0,1,2,3,4,5,6].map(k=>({s:1,t:FLOW[1].t,d:k>=0&&k<6?CHK[k].d:FLOW[1].d,f:()=>closeup(k),ms:k<0?6500:k>5?2600:3200,v:k<0?FLOW[1].t+'。'+FLOW[1].d:k>5?'6つ、ぜんぶチェックできました。':`${k+1}、${CHK[k].t}。${CHK[k].a}`})),
+{s:2,t:FLOW[2].t,d:FLOW[2].d,f:SC[1],ms:12000},
+{s:3,t:ES[0].t,d:ES[0].d,f:ES[0].f,ms:ES[0].ms},
+{s:3,t:'レセコンで患者さんを呼び出す',d:'QRコード又は患者名や生年月日から呼び出します（呼び出せない場合は新患です）。前に来た人なら、画面右側の「患者コメント」を見ます。',f:SC[2],ms:8000},
+{s:3,t:'新患なら、問診票の記入をお願いする',d:'新患とわかったら、問診票を渡して記入してもらいます。先に、ジェネリック希望の有無を聞きます。',f:SC[3],ms:9500},
+{s:3,t:ES[1].t,d:ES[1].d,f:ES[1].f,ms:ES[1].ms},
+{s:3,t:ES[2].t,d:ES[2].d,f:ES[2].f,ms:ES[2].ms},
+{s:3,t:'指示書やコピーを見ながら入力する',d:'指示書や処方箋のコピーを見ながら、レセコンに入力します。事務の仕事は、入力までです。',f:SC[4],ms:8000}
+];
+$('aDots').innerHTML=FLOW.slice(0,4).map(()=>'<i></i>').join('');
+function scene(i){
+ cur=Math.max(0,Math.min(SEQ.length-1,i));$('aEnd').classList.remove('show');
+ const e=SEQ[cur],n=SEQ.filter(x=>x.s===e.s),k=n.indexOf(e);
+ $('stage').innerHTML=e.f();
+ $('aSt').textContent=`${N[e.s]}　${e.s+1} / 4`+(n.length>1&&e.s!==1?`（${k+1}/${n.length}）`:'');
+ $('aT').textContent=e.t;
+ $('aD').textContent=e.d;
+ say(e.v||e.t+'。'+e.d);
+ [...$('aDots').children].forEach((x,j)=>x.classList.toggle('cur',j===e.s));
+ mark(e.s);
+ clearTimeout(tm);
+ $('aPl').textContent=playing?'一時停止':'再生';
+ if(playing&&anim)tm=vt(()=>{if(cur<SEQ.length-1)scene(cur+1);else{playing=false;$('aPl').textContent='もう一度見る';$('aEnd').classList.add('show');say('注意すべき例へ進むときは、下の赤いボタンを押してください。')}},e.ms);
+}
+const stepStart=s=>SEQ.findIndex(x=>x.s===s);
+function mark(i){[...$('strip').children].forEach((b,k)=>b.classList.toggle('here',k===i))}
+$('aPv').onclick=()=>scene(cur-1);
+$('aNx').onclick=()=>scene(cur+1);
+$('aPl').onclick=()=>{if($('aPl').textContent==='もう一度見る'){playing=true;scene(0);return}playing=!playing;if(playing)scene(cur);else{clearTimeout(tm);vstop();$('aPl').textContent='再生'}};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+function setAnim(v){anim=v;document.body.classList.toggle('offa',!v);if(!v)ckStop();$('anim').classList.toggle('offm',!v);$('canim').classList.toggle('offm',!v);document.querySelectorAll('#amode,.amode').forEach(b=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+ try{localStorage.setItem('uk-anim',v?'1':'0')}catch(e){}
+ if(v){if(page==='u')scene(cur);else cgo(cc,0)}else{clearTimeout(tm);clearTimeout(ctm);mark(-1)}}
+
+/* 処方箋チェックのアニメ */
+let ck=-1,ckT=null;
+function selK(k){document.querySelectorAll('.ar').forEach(a=>a.classList.toggle('sel',+a.dataset.k===k));document.querySelectorAll('.cb').forEach(c=>c.classList.toggle('sel',+c.dataset.k===k))}
+function ckStep(){
+ ck++;
+ if(ck>5){selK(-1);$('rxBub').setAttribute('opacity',0);$('ckDone').classList.add('show');$('ckPl').textContent='もう一度見る';$('ckMsg').textContent='チェックできました';ck=-1;return}
+ selK(ck);
+ $('rxBubT').textContent=`${ck+1} ${CHK[ck].t}：${CHK[ck].a}`;
+ $('rxBub').setAttribute('opacity',1);
+ $('ckMsg').textContent=`${ck+1} / 6　${CHK[ck].t}`;
+ ckT=setTimeout(()=>{document.querySelector(`.cb[data-k="${ck}"]`).classList.add('done');ckT=setTimeout(ckStep,1600)},2400);
+}
+function ckStart(){ckStop();document.querySelectorAll('.cb').forEach(c=>c.classList.remove('done'));$('ckDone').classList.remove('show');$('ckPl').textContent='止める';ck=-1;ckStep()}
+function ckStop(){clearTimeout(ckT);ckT=null;if(ck>=0){selK(-1);$('rxBub').setAttribute('opacity',0);$('ckPl').textContent='▶ 見る';$('ckMsg').textContent='もう一度、1つずつ見たいときは';ck=-1}}
+$('ckPl').onclick=()=>{if(ckT)ckStop();else ckStart()};
+
+/* ポップ */
+const pop=$('pop');
+function open(kind,i){
+ const f=kind==='f'?FLOW[i]:CHK[i];
+ $('pIll').innerHTML=kind==='f'?IC[f.ic]:IC.rx;
+ $('pLbl').textContent=kind==='f'?`大きな流れ ${N[i]}`:`処方箋を見る所 ${i+1}`;
+ $('pT').textContent=f.t;
+ $('pD').innerHTML=f.d.replace(/確認待ち。?/,'<span class="wait">確認待ち</span>')+(f.go!=null?`<br><button class="pgo" data-go="${f.go}">注意すべき例 ${'①②③④⑤⑥⑦'[f.go]} ${CASES[f.go].t}へ →</button>`:'');
+ pop.classList.add('show');$('pOk').focus();
+}
+const close=()=>pop.classList.remove('show');
+$('pOk').onclick=close;
+$('pD').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;close();goPage('c');cplay=true;cgo(+b.dataset.go,0,-1);$('canim').scrollIntoView({block:'start'})});
+pop.addEventListener('click',e=>{if(e.target===pop)close()});
+$('pOff').onclick=()=>{close();setBeg(false)};
+const toast=t=>{const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2400)};
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mk')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+document.querySelector('main').addEventListener('click',e=>{
+ const r=e.target.closest('[data-r]');
+ if(r){e.preventDefault();location.href='index.html#'+r.dataset.r;return}
+ const f=e.target.closest('[data-f]');
+ if(f){const i=+f.dataset.f;
+  if(i===4){goPage('c');return}
+  if(anim){scene(stepStart(i));$('anim').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  else if(beg){mark(i);open('f',i)}
+  else{mark(i);toast(`${N[i]} ${FLOW[i].t}`)}
+  if(i===0&&!anim)$('sec-rx').scrollIntoView({behavior:'smooth'});
+  return}
+ const m=e.target.closest('[data-k]');
+ if(m){const k=+m.dataset.k;
+  if(ckT)ckStop();selK(k);
+  if(beg)open('c',k)}
+});
+
+/* 注意すべき例 */
+const eslip=(x,y)=>`<g transform="translate(${x},${y})"><rect width="30" height="38" rx="2" fill="#fff" stroke="#8a97ab"/><rect x="5" y="16" width="14" height="14" fill="#1d2433"/><rect x="8" y="19" width="3" height="3" fill="#fff"/><rect x="13" y="24" width="3" height="3" fill="#fff"/><path d="M5 9h20" stroke="#c3ccd9" stroke-width="2"/></g>`;
+const box=(x,y,w,h,fill,stroke,lines,dl,fs)=>`<g class="fi" ${d(dl)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${lines.map((t,i)=>`<text x="${x+w/2}" y="${y+(h-lines.length*16)/2+13+i*16}" text-anchor="middle" font-size="${fs||12}" font-weight="700" fill="#1d2433">${t}</text>`).join('')}</g>`;
+const hd=(t,c)=>`<rect width="360" height="220" fill="#fdf8ee"/><rect width="360" height="26" fill="${c||'#1f4e8c'}"/><text x="180" y="18" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">${t}</text>`;
+const tcard=(a,b)=>`<rect width="360" height="220" fill="#1f4e8c"/><g class="zm"><rect x="30" y="60" width="300" height="100" rx="14" fill="#fff"/><text x="180" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#e0452e">${a}</text><text x="180" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">${b}</text></g>`;
+const steps=(arr,d0)=>{const n=arr.length,h=Math.min(34,(186-(n-1)*6)/n);return arr.map((t,i)=>{const y=32+i*(h+6);const hl=t[0]==='!';if(hl)t=t.slice(1);const tx=t.replace(/\*\*(.+?)\*\*/g,'<tspan fill="#e0452e">$1</tspan>');return `<g class="fi" ${d(d0+i*1.3)}><rect x="10" y="${y}" width="340" height="${h}" rx="8" fill="${hl?'#fff4f2':'#fff'}" stroke="${hl?'#e0452e':'#1f4e8c'}" stroke-width="${hl?3:2}"/><circle cx="${10+h/2+2}" cy="${y+h/2}" r="${h/2-5}" fill="#1f4e8c"/><text x="${10+h/2+2}" y="${y+h/2+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text><text x="${18+h}" y="${y+h/2+4.5}" font-size="12" font-weight="700" fill="#1d2433">${tx}</text></g>`}).join('')};
+const win=(x,y,w,h,title)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#e9edf3" stroke="#8a97ab" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="14" fill="#3a4357"/><text x="${x+6}" y="${y+10.5}" font-size="8.5" fill="#fff">${title}</text>`;
+const SC_REG={t:'レセコン：自費（00）の枠を作る',d:'新患なら患者登録、既存の患者さんなら別保険登録で保険の枠を増やします。保険種別のコードに「00」を入れます。',ms:16000,
+ f:()=>hd('レセコン：自費（00）の枠を作る')
+  +box(10,34,165,72,'#e8f1ff','#1f4e8c',['新患','→ 患者登録'],.3,13)+box(185,34,165,72,'#eaf7ee','#2e9e57',['既存の患者さん','→ 別保険登録で','保険の枠を増やす'],1.6,12.5)
+  +`<g class="fi" ${d(3.0)}>${win(60,118,240,94,'レセコン')}<text x="74" y="152" font-size="11" font-weight="700" fill="#1d2433">保険種別コード</text><rect x="174" y="138" width="60" height="22" fill="#fff" stroke="#8a97ab"/><text x="204" y="154" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">00</text><rect x="166" y="132" width="76" height="34" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/><text x="180" y="190" text-anchor="middle" font-size="11" fill="#55627a">00 ＝ 自費</text></g>`};
+const scFix=(code,name)=>({t:`保険種別の変更：00 → ${code}（${name}）`,d:`患者を呼び出し、前回作った自費の保険枠を選んでから患者訂正をします。過去に自費で入れた分も、この枠で書き換えてから返金します。`,ms:20000,
+ f:()=>hd(`保険種別の変更：00 → ${code}（${name}）`,'#e0452e')+steps(['名前か生年月日で、患者を呼び出して選ぶ','!**前回作った自費の保険枠**を選択後、患者訂正',`!**保険種別コード：00 → ${code}**`,'過去に自費で入れた分を、この枠で書き換える','書き換えたあとに、返金'],.3)});
+const SC_MEMO={t:'保険会社と担当者名は、患者コメントに控える',d:'自賠で聞いた相手の保険会社と担当者名は、レセコンの患者コメントに控えておきます。',ms:10000,
+ f:()=>hd('保険会社と担当者名をメモする')+`<g class="zm">${win(20,36,320,120,'レセコン')}<rect x="30" y="58" width="150" height="90" fill="#fff" stroke="#c3ccd9"/><path d="M38 72h110M38 86h130M38 100h90M38 114h120" stroke="#d5dbe6" stroke-width="3"/><text x="190" y="68" font-size="10" font-weight="700" fill="#1d2433">患者コメント</text><rect x="190" y="74" width="140" height="74" fill="#fffdf0" stroke="#8a97ab"/></g>`
+  +`<g class="fi" ${d(1.4)}><text x="198" y="96" font-size="11" fill="#1d2433">自賠：○○保険</text><text x="198" y="116" font-size="11" fill="#1d2433">担当：○○さん</text></g><rect class="fi" ${d(2.2)} x="186" y="70" width="148" height="82" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/>`
+  +box(40,166,280,40,'#fff4f2','#e0452e',['保険会社と担当者名 → 患者コメントへ'],3.0,12.5)};
+const parent=(x)=>`<g transform="translate(${x},0)"><g class="bob">
+<path d="M-28 200 q0-50 28-50 q28 0 28 50z" fill="#e8a33d"/>
+<path d="M-27 140 q-4-58 27-58 q31 0 27 58 l-8 0 q2-30-19-36 q-21 6-19 36z" fill="#5a3a24"/>
+<circle cx="0" cy="118" r="24" fill="#f8dcc2"/><path d="M-24 112 q4-26 24-26 q20 0 24 26 q-12-10-24-12 q-12 2-24 12z" fill="#5a3a24"/>
+<circle cx="-8" cy="120" r="2.4" fill="#333"/><circle cx="8" cy="120" r="2.4" fill="#333"/><path d="M-6 130 q6 4 12 0" stroke="#a0524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g>`;
+const kid=(x)=>`<g transform="translate(${x},0)"><g class="bob" style="animation-delay:.3s">
+<path d="M-20 200 q0-38 20-38 q20 0 20 38z" fill="#fff" stroke="#c3ccd9"/><path d="M-20 186 h40" stroke="#1f4e8c" stroke-width="5"/>
+<circle cx="0" cy="140" r="18" fill="#f8dcc2"/><path d="M-19 136 q0-22 19-22 q19 0 19 22 q-8-8-19-9 q-11 1-19 9z" fill="#2b2b2b"/>
+<rect x="-20" y="122" width="40" height="7" rx="3" fill="#e0452e"/>
+<circle cx="-6" cy="142" r="2" fill="#333"/><circle cx="6" cy="142" r="2" fill="#333"/><path d="M-4 150 q4 3 8 0" stroke="#a0524a" stroke-width="1.8" fill="none"/>
+<rect x="8" y="148" width="9" height="6" rx="2" fill="#fff" stroke="#e0b84a"/>
+</g></g>`;
+const CASES=[
+{t:'電子処方箋',sc:[
+ {t:'電子処方箋入力における注意事項',d:'電子処方箋を受け取ったときに、気をつけることを見ていきます。',ms:4000,
+  f:()=>`<rect width="360" height="220" fill="#1f4e8c"/><g class="zm"><rect x="30" y="60" width="300" height="100" rx="14" fill="#fff"/><text x="180" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#e0452e">注意すべき例 ①</text><text x="180" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">電子処方箋入力における注意事項</text></g>`},
+ {t:'受け取って、電子処方箋だと気づく',d:'受け取ったら、電子か紙かを目で見て確かめます。',ms:8000,
+  f:()=>bg+granny(78,true)+clerk(286)+counter+`<g class="mv" style="--fx:-90px;--fy:-20px;--d:.9s">${eslip(196,146)}</g>`+bub(10,32,150,['処方箋、','お願いします'],'l',.2)+bub(196,32,150,['お預かりします。'],'r',1.8)+bub(132,84,124,['あ、電子処方箋だ'],'r',3.2,true)},
+ {t:'2種類あるが、やることは同じ',d:'「電子処方箋対応」で引換番号とQRがあるものと、引換番号だけのものがあります。どちらでも、最初にやることは同じです。',ms:13000,
+  f:()=>hd('クローズアップ：電子処方箋は2種類')
+   +`<g class="zm"><rect x="16" y="36" width="156" height="128" rx="4" fill="#fff" stroke="#8a97ab" stroke-width="2"/><text x="94" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">電子処方箋対応</text><text x="26" y="80" font-size="11" fill="#1d2433">引換番号</text><text x="26" y="98" font-size="12" fill="#1d2433">●●●●●●</text><rect x="104" y="70" width="58" height="58" fill="#1d2433"/><rect x="110" y="76" width="14" height="14" fill="#fff"/><rect x="142" y="76" width="14" height="14" fill="#fff"/><rect x="110" y="108" width="14" height="14" fill="#fff"/><rect x="129" y="96" width="7" height="7" fill="#fff"/><text x="94" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#55627a">引換番号＋QR</text></g>`
+   +`<g class="fi" ${d(.8)}><rect x="188" y="36" width="156" height="128" rx="4" fill="#fff" stroke="#8a97ab" stroke-width="2"/><text x="198" y="80" font-size="11" fill="#1d2433">引換番号</text><text x="198" y="98" font-size="12" fill="#1d2433">●●●●●●</text><path d="M198 116h120M198 128h90" stroke="#c3ccd9" stroke-width="2"/><text x="266" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#55627a">引換番号だけ</text></g>`
+   +box(50,172,260,40,'#d8f3dc','#2e9e57',['どちらでも、最初にやることは同じ'],2.0,14)},
+ {t:'入力のときの注意：「引換番号あり」を選ぶ',d:'レセコン右上の「引換番号あり／なし」で「あり」を選びます。選ばないと、QRを読みこまず、引換番号を入れる欄も出ません。',ms:14000,
+  f:()=>hd('入力のときの注意（レセコンの画面）')
+   +`<rect x="10" y="32" width="340" height="132" rx="4" fill="#e9edf3" stroke="#8a97ab" stroke-width="2"/><rect x="10" y="32" width="340" height="16" fill="#3a4357"/><text x="18" y="44" font-size="9" fill="#fff">レセコン</text>`
+   +`<rect x="18" y="56" width="180" height="100" fill="#fff" stroke="#c3ccd9"/><path d="M26 70h120M26 84h150M26 98h100M26 112h140M26 126h90" stroke="#d5dbe6" stroke-width="3"/>`
+   +`<text x="210" y="66" font-size="10" font-weight="700" fill="#1d2433">引換番号</text><rect x="260" y="55" width="38" height="18" rx="3" fill="#fff" stroke="#8a97ab"/><text x="279" y="68" text-anchor="middle" font-size="10" fill="#1d2433">あり</text><rect x="302" y="55" width="38" height="18" rx="3" fill="#fff" stroke="#8a97ab"/><text x="321" y="68" text-anchor="middle" font-size="10" fill="#1d2433">なし</text>`
+   +`<rect class="fi" ${d(.4)} x="254" y="50" width="92" height="28" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/>`
+   +`<g class="fi" ${d(1.2)}><rect x="260" y="55" width="38" height="18" rx="3" fill="#1f4e8c"/><text x="279" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">あり</text><path d="M286 70l0 16 4-4 4 8 3-2-4-8 6 0z" fill="#fff" stroke="#1d2433" stroke-width="1.2"/></g>`
+   +`<g class="fi" ${d(2.2)}><text x="210" y="106" font-size="10" fill="#1d2433">引換番号</text><rect x="210" y="112" width="130" height="20" fill="#fff" stroke="#1f4e8c" stroke-width="2"/><text x="216" y="126" font-size="10" fill="#55627a" class="blink">｜</text><text x="210" y="150" font-size="10" fill="#2e9e57" font-weight="700">QRも読みこめる</text></g>`
+   +box(14,172,332,42,'#fff4f2','#e0452e',['選ばないと、QRを読みこまない。','引換番号を入れる欄も出ない。'],3.2,12.5)},
+ {t:'入り方は4つ',d:'新患か既存か、QRがあるかないかで、入り方が4つに分かれます。',ms:20000,
+  f:()=>hd('入り方は4つ（新患／既存 × QRあり／なし）')
+   +`<g transform="translate(92,31)"><rect width="16" height="16" fill="#1d2433"/><rect x="2" y="2" width="5" height="5" fill="#fff"/><rect x="9" y="2" width="5" height="5" fill="#fff"/><rect x="2" y="9" width="5" height="5" fill="#fff"/></g><text x="112" y="44" font-size="12" font-weight="700" fill="#1f4e8c">QRあり</text>`
+   +`<g transform="translate(222,31)"><rect width="24" height="16" rx="3" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><text x="12" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2433">123</text></g><text x="250" y="44" font-size="12" font-weight="700" fill="#1f4e8c">QRなし</text>`
+   +`<text x="24" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">新患</text><text x="24" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">既存</text>`
+   +box(44,52,152,80,'#e8f1ff','#1f4e8c',['QRを読む','→ 患者登録画面へ自動','（名前・保険が入る）','→ 確定で枠ができ、開示'],.3,10.5)
+   +box(200,52,152,80,'#e8f1ff','#1f4e8c',['F5「患者登録」で','名前・保険などを入れ確定','→ 枠ができる','→ 引換番号を入れて開示'],2.8,10.5)
+   +box(44,136,152,78,'#eaf7ee','#2e9e57',['QRを読む → 開示','保険が何種類かある人は','保険種別の選択画面'],5.3,10.5)
+   +box(200,136,152,78,'#eaf7ee','#2e9e57',['患者検索で呼び出す','→ 引換番号を入れて開示'],7.6,10.5)},
+ {t:'読みにいかないとき',d:'名前・保険番号・枝番・引換番号が違っていると、読みにいきません。',ms:12000,
+  f:()=>bg+clerk(300,true)+`<path class="fi" ${d(.6)} d="M322 96q5 8 0 12q-5-4 0-12z" fill="#7fc4ef"/>`+pc(196,`<text x="39" y="150" font-size="10" text-anchor="middle" fill="#e0452e" font-weight="700" class="blink">読みこまない</text>`)+counter
+   +bub(8,32,156,['QR、反応しないな？'],'r',.3,true)
+   +bub(172,30,180,['引換番号を入れても','読みこまないな？'],'r',2.4,true)
+   +box(10,112,180,56,'#fff4f2','#e0452e',['名前・保険番号・枝番・','引換番号が違っていると','読みにいかない'],4.2,11.5)},
+ {t:'合っているのに読めないとき',d:'入力を確かめなおして合っているのに読めないときは、別の理由が考えられます。薬剤師へ伝えます。',ms:16000,
+  f:()=>bg+clerk(312,true)+`<path class="fi" ${d(.6)} d="M334 96q5 8 0 12q-5-4 0-12z" fill="#7fc4ef"/>`+counter
+   +bub(8,30,250,['確かめなおして、合っているのに','読めないな？'],'r',.3,true)
+   +box(8,90,270,80,'#fff','#1f4e8c',['考えられること','FAXで、別の薬局に送られている','別の薬局で、引換番号が使われた','クリニックで訂正し、引換番号が変わった'],2.0,11)
+   +box(60,178,240,34,'#e0452e','#e0452e',['→ 薬剤師へ伝える'],4.6,15).replace('fill="#1d2433">→','fill="#fff">→')}
+ ],pts:['受け取ったら、電子か紙かを目で見て確かめる。','電子処方箋は、「電子処方箋対応」で引換番号＋QRのものと、引換番号だけのものがある。どちらでも、最初にやることは同じ。','レセコン右上の「引換番号あり／なし」で「あり」を選ぶ。選ばないと、QRを読みこまず、引換番号を入れる欄も出ない。','新患・QRあり：QRを読むと、患者登録画面まで自動で進む（名前・保険は自動で入っている）。確定すると枠ができ、処方情報が開示される。','新患・QRなし：F5「患者登録」で、名前や保険などを手で入れて確定すると枠ができる。そのあと引換番号を入れると、処方情報が開示される。','既存・QRあり：QRを読むと、処方情報が開示される。保険の枠をいくつか持っている人は、保険種別の選択画面になる。','既存・QRなし：患者検索して呼び出してから、引換番号を入れると、処方情報が開示される。','名前・保険番号・枝番・引換番号が違っていると、読みにいかない。','確かめなおして合っているのに読めないとき：FAXで別の薬局に送られている、別の薬局で引換番号が使われた、クリニックで訂正して引換番号が変わった、などが考えられる。薬剤師へ伝える。']},
+{t:'公費',sc:[
+ {t:'公費の処方箋を受け取ったとき',d:'公費の処方箋だと気づいたときに、受付ですることを見ていきます。',ms:4000,
+  f:()=>`<rect width="360" height="220" fill="#1f4e8c"/><g class="zm"><rect x="30" y="60" width="300" height="100" rx="14" fill="#fff"/><text x="180" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#e0452e">注意すべき例 ②</text><text x="180" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">公費の処方箋を受け取ったとき</text></g>`},
+ {t:'処方箋を受け取って、公費だと気づく',d:'受け取ったら、処方箋を見ます。',ms:8000,
+  f:()=>bg+granny(78,true)+clerk(286)+counter+`<g class="mv" style="--fx:-90px;--fy:-20px;--d:.9s">${paper(196,148)}</g>`+bub(10,32,150,['処方箋、','お願いします'],'l',.2)+bub(196,32,150,['お預かりします。'],'r',1.8)+bub(114,84,144,['あ、公費番号がある'],'r',3.2,true)},
+ {t:'公費番号があるか見る',d:'公費負担者番号の欄に、番号があるかを見ます。あれば公費の処方箋です。',ms:9000,
+  f:()=>hd('クローズアップ：公費番号はある？')+`<g class="zm"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}<rect x="12" y="48" width="148" height="48" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/><text x="24" y="86" font-size="13" font-weight="700" fill="#1d2433">●●●●●●●●</text></svg></g>`
+   +box(170,90,182,56,'#fff','#1f4e8c',['公費負担者番号に','番号がある → 公費'],2.2,12.5)},
+ {t:'受給者証をお預かりする',d:'「受給者証をお持ちですか？」と聞いて、お預かりします。',ms:9000,
+  f:()=>bg+granny(78,false)+clerk(286)+counter+bub(170,30,182,['受給者証は','お持ちですか？'],'r',.2)+bub(10,40,120,['はい、','どうぞ'],'l',1.6)
+   +`<g class="mv" style="--fx:-110px;--fy:0px;--d:2.4s"><g transform="translate(206,150)"><rect width="44" height="28" rx="3" fill="#c9b8e8" stroke="#7a62b0"/><text x="22" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#3d2a6e">受給者証</text></g></g>`+bub(170,30,182,['ありがとうございます。','お預かりします。'],'r',4.0)},
+ {t:'レセコンで撮影する',d:'受給者証を、レセコンで撮影します。撮影できなかったら、「控えを頂いても宜しいですか？」と一声かけてから、コピーします。',ms:11000,
+  f:()=>bg+clerk(300,true)+pc(196,`<g transform="translate(17,134)"><rect width="44" height="28" rx="3" fill="#c9b8e8" stroke="#7a62b0"/><text x="22" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#3d2a6e">受給者証</text></g><rect class="blink" x="12" y="129" width="54" height="38" fill="none" stroke="#e0452e" stroke-width="2"/>`)+counter
+   +bub(8,32,150,['レセコンで','撮影します'],'r',.3)+`<g class="fi" ${d(.3)}><g transform="translate(116,44)"><rect width="30" height="21" rx="4" fill="#3a4357"/><circle cx="15" cy="10.5" r="6" fill="#9db3d3" stroke="#fff" stroke-width="1.5"/><rect x="4" y="-4" width="8" height="5" rx="1" fill="#3a4357"/></g></g>`+box(8,92,176,80,'#fff4d6','#e0b84a',['撮影できなかったら、コピー','一声かける：','「控えを頂いても','宜しいですか？」'],2.2,12)},
+ {t:'公費の種類で、追加の確認',d:'公費の種類で、追加の確認をします。国の公費なら、上限管理票を確認します。自立支援で、はじめての方なら、指定薬局を確認します。福祉医療なら、松本市民かどうかを確認します。',ms:18000,
+  f:()=>hd('公費の種類で、追加の確認')
+   +box(10,36,340,52,'#e8f1ff','#1f4e8c',['国の公費','→ 上限管理票の確認'],.3,13)
+   +box(10,96,340,52,'#eaf7ee','#2e9e57',['自立支援（はじめての方）','→ 指定薬局の確認'],2.6,13)
+   +box(10,156,340,56,'#f3eefb','#7a62b0',['福祉医療（あじさい色・緑色）','→ 松本市民か確認'],4.9,13)},
+ {t:'こんなときは注意',d:'まず患者さんに聞き取りをして、合った対応をとります。わからなければ薬剤師へ。',ms:18000,
+  f:()=>hd('こんなときは注意','#e0452e')
+   +box(10,34,340,26,'#fff','#e0452e',['生活保護で、調剤券がない'],.3,12.5)
+   +box(10,64,340,26,'#fff','#e0452e',['受給者証の、指定薬局がちがう'],1.2,12.5)
+   +box(10,94,340,26,'#fff','#e0452e',['県外の人が、受給者証を出してきた'],2.1,12.5)
+   +box(10,126,340,40,'#fff4d6','#e0b84a',['転居・薬局の変更・知らずに出した、などがある','→ まず患者さんに聞き取り → 合った対応'],3.4,11.5)
+   +box(60,174,240,36,'#e0452e','#e0452e',['わからなければ 薬剤師へ'],5.2,15).replace('fill="#1d2433">わから','fill="#fff">わから')}
+ ],pts:['公費負担者番号の欄に番号があるかで、公費の処方箋だと気づく。','受給者証をお預かりし、レセコンで撮影する。撮影できなかったら、「控えを頂いても宜しいですか？」と一声かけてから、コピーする。','国の公費：上限管理票を確認する。','自立支援（はじめての方）：指定薬局を確認する。','福祉医療（あじさい色・緑色）：松本市民かを確認する。','松本市の福祉医療のあじさい色の受給者証は、窓口0円。ほかの市町村は、0円のところも500円のところもある。','生活保護で調剤券がない／指定薬局がちがう／県外の人が受給者証を出してきた：転居・薬局の変更・知らずに出した、などがあるので、まず患者さんに聞き取りをして、合った対応をとる。わからなければ薬剤師へ。','ここは受付まで。入力のしかたは、別のページ。']},
+{t:'保険番号がない処方箋',sc:[
+ {t:'保険番号がない処方箋（自費・自賠・労災）',d:'公費番号も保険番号もない処方箋を受け取ったときを見ていきます。',ms:4000,
+  f:()=>tcard('注意すべき例 ③','保険番号がない処方箋')},
+ {t:'処方箋を受け取る',d:'受け取ったら、処方箋を見ます。',ms:8000,
+  f:()=>bg+granny(78,true)+clerk(286)+counter+`<g class="mv" style="--fx:-90px;--fy:-20px;--d:.9s">${paper(196,148)}</g>`+bub(10,32,150,['処方箋、','お願いします'],'l',.2)+bub(196,32,150,['お預かりします。'],'r',1.8)+bub(108,84,148,['保険番号がない…？'],'r',3.2,true)},
+ {t:'公費番号も保険番号もない＝自費の処方箋',d:'いちばん大事なのは、公費番号も保険番号もないのを確かめることです。ここから分かれます。',ms:10000,
+  f:()=>hd('クローズアップ：番号はある？')+`<g class="zm"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}<rect x="12" y="48" width="296" height="48" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/></svg></g>`
+   +box(170,50,182,56,'#fff','#1f4e8c',['公費番号も、保険番号も','ない'],1.2,12.5)+box(170,120,182,56,'#fff4f2','#e0452e',['→ 自費の処方箋','ここから分かれる'],2.6,13)},
+ {t:'患者さんに聞く',d:'「自費ですが、事故ですか？ 労災ですか？」と聞きます。答えで、自費・自賠・労災に分かれます。',ms:12000,
+  f:()=>bg+granny(78,false)+clerk(286)+counter+bub(160,30,192,['自費ですが、事故ですか？','労災ですか？'],'r',.2)+bub(10,40,120,['ええと…'],'l',1.6,true)
+   +[['自費','薬をなくした など','#f1f1f1','#8a93a3'],['自賠','事故','#e8f1ff','#1f4e8c'],['労災','仕事中のけが','#eaf7ee','#2e9e57']].map((x,i)=>box(10+i*116,150,108,58,x[2],x[3],[x[0],x[1]],2.6+i*.6,12)).join('')}
+ ],
+ br:[
+ {t:'自費',sc:[
+  {t:'ただの自費のとき',d:'自費のコード「00」で枠を作ります。',ms:9000,
+   f:()=>hd('自費（薬をなくした など）','#8a93a3')+box(40,60,280,60,'#fff','#1f4e8c',['自費のコード「00」で','枠を作る'],.4,15)+box(40,140,280,46,'#f1f1f1','#aaa',['受付で、特に気をつけることはない'],1.6,12.5)},
+  SC_REG
+ ]},
+ {t:'自賠',sc:[
+  {t:'自賠（まだ決まっていない）',d:'自費コード00で枠を作って入力します。返金になるかもしれないので、領収書を取っておくよう説明します。クレジットは使えません。',ms:15000,
+   f:()=>bg+granny(78,false)+clerk(286)+counter+bub(10,30,140,['事故ですが、','まだ決まって','いないんです'],'l',.2)
+    +bub(8,28,320,['今回は自費になります。保険会社の支払いが','決まれば返金になるので、領収書は','なくさず取っておいてください。'],'r',2.4)
+    +box(96,176,168,34,'#fff4f2','#e0452e',['クレジットは使えない'],4.0,13)+box(8,176,84,34,'#fff','#1f4e8c',['00で枠'],1.0,13)},
+  SC_REG,
+  {t:'自賠が決まったら',d:'次に来たとき、相手の保険会社と担当者名を聞きます。そのあと、自費から自賠に変えて、前回分を返金します。',ms:18000,
+   f:()=>hd('自賠が決まったら')+steps(['次に来たとき、相手の保険会社と担当者名を聞く','患者訂正：自費コード00 → 自賠コード97','前回自費で入れた分も、処方訂正で変更','前回お支払いの分を返金','以後は、自賠の枠で入力・請求'],.3)},
+  scFix('97','自賠'),
+  SC_MEMO,
+  {t:'はじめから自賠が決まっている人',d:'保険会社と担当者名を聞いて、自賠（97）の枠を作って入力します。',ms:10000,
+   f:()=>hd('はじめから自賠が決まっている人')+steps(['相手の保険会社と担当者名を聞く','自賠（97）で枠を作って入力'],.3)}
+ ]},
+ {t:'労災',sc:[
+  {t:'労災（まだ決まっていない）',d:'はじめは自費コード00で枠を作り、自費で入力します。返金になるかもしれないので、領収書を取っておくよう説明します。クレジットは使えません。',ms:15000,
+   f:()=>bg+granny(78,false)+clerk(286)+counter+bub(10,30,140,['労災の','予定です'],'l',.2)
+    +bub(8,28,320,['今回は自費になります。次に返金になるかも','しれないので、領収書は','なくさず取っておいてください。'],'r',2.4)
+    +box(96,176,168,34,'#fff4f2','#e0452e',['クレジットは使えない'],4.0,13)+box(8,176,84,34,'#fff','#1f4e8c',['00で枠'],1.0,13)},
+  SC_REG,
+  {t:'労災が決まったら：2つに分かれる',d:'通常の労災か、公務労災（公務員のけが）かで、対応が変わります。',ms:16000,
+   f:()=>hd('労災が決まったら')+box(10,50,165,110,'#eaf7ee','#2e9e57',['通常の労災','','様式が決まっている','窓口は1つ','ネット請求もできる'],.4,12)+box(185,50,165,110,'#fff4d6','#e0b84a',['公務労災','（公務員のけが）','窓口は勤め先ごと','紙で請求','（電子はできない）'],1.6,12)+box(40,172,280,38,'#fff','#1f4e8c',['通常の労災のコードは「96」'],3.0,13)},
+  {t:'通常の労災',d:'前回作った自費の枠から患者訂正で労災に変えます。保険種別を変更してから、処方訂正で過去の処方を変更し、返金します。様式の提出をお願いします。',ms:18000,
+   f:()=>hd('通常の労災','#2e9e57')+steps(['!**前回作った自費の枠から**患者訂正：00→96','!**保険種別を変更してから**、処方訂正で過去分を変更','過去にお支払いの分を返金','様式の提出をお願いする','以後は、労災のコードで入力'],.3)},
+  scFix('96','労災'),
+  {t:'公務労災',d:'様式は勤め先から本人に渡されます。公務労災とわかったら、はじめに「返金まで時間がかかる」と説明します。自費から労災にする流れと返金は同じです。',ms:15000,
+   f:()=>bg+granny(78,false)+clerk(286)+counter+bub(158,30,194,['公務労災ですね。','返金までに、','時間がかかります'],'r',.3)
+    +box(8,30,140,52,'#fff4d6','#e0b84a',['様式は、勤め先から','本人に渡される'],1.8,11.5)+box(64,178,232,34,'#fff','#1f4e8c',['自費→労災の流れ・返金は同じ'],3.2,12.5)},
+  {t:'公務労災の支払いと返金',d:'認定後も10割を窓口で払ってもらいます。基本は治療が終わってから一括で請求・返金します。返金は基本、クリニックの方針に合わせます。',ms:20000,
+   f:()=>hd('公務労災の支払いと返金','#e0452e')
+    +box(10,34,340,40,'#fff','#1f4e8c',['認定後も、10割を窓口で払ってもらう','（患者さんから言われるまで、一時保留はしない）'],.3,11.5)
+    +box(10,80,340,40,'#e8f1ff','#1f4e8c',['基本：治療が終わってから、一括で返金'],1.8,12.5)
+    +box(10,126,340,48,'#fff','#2e9e57',['長く治療する人・患者さんの希望があり、','書類ができていれば → その都度か、月ごとに返金'],3.3,11.5)
+    +box(40,180,280,32,'#fff4f2','#e0452e',['返金は基本、クリニックの方針に合わせる'],4.8,12)},
+  {t:'公務労災：請求と返金のやり方',d:'請求は紙ですが、ログを残すため、レセコンも労災のときと同じ処理をします。レセコンで請求はしません。返金のやり方は、様式で選べます。',ms:22000,
+   f:()=>hd('公務労災：請求と返金のやり方','#e0452e')
+    +box(10,34,340,30,'#fff','#1f4e8c',['請求は、紙'],.3,13)
+    +box(10,70,340,40,'#e8f1ff','#1f4e8c',['レセコンも、労災のときと同じ処理をする','（ログを残すため）'],1.6,12)
+    +box(10,116,340,30,'#fff4f2','#e0452e',['ただし、レセコンで請求はしない'],3.0,13)
+    +`<text class="fi" ${d(4.2)} x="180" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">返金のやり方は、様式で選べる</text>`
+    +box(10,170,165,44,'#eaf7ee','#2e9e57',['受領委任','（薬局 → 患者さんへ返金）'],4.8,11.5)+box(185,170,165,44,'#eaf7ee','#2e9e57',['本人が','基金へ請求'],5.6,11.5)},
+  {t:'公務労災：メモしておくこと',d:'認定された傷病名と、治ゆ日をメモしておきます。',ms:12000,
+   f:()=>hd('公務労災：メモしておくこと')+box(10,40,165,80,'#fff','#1f4e8c',['認定された','傷病名'],.3,15)+box(185,40,165,80,'#fff','#1f4e8c',['治ゆ日'],1.2,15)+`<text class="fi" ${d(2.4)} x="180" y="150" text-anchor="middle" font-size="11" fill="#9a4a00" font-weight="700">メモする場所：確認待ち</text>`}
+ ]}
+ ],
+ pts:['公費番号も保険番号もない＝自費の処方箋。ここがいちばん大事。','「自費ですが、事故ですか？ 労災ですか？」と聞く。自費・自賠・労災に分かれる。','自費（薬をなくした など）：自費コード00で枠を作る。','自賠（予定）：00で枠を作って入力。「支払いが決まれば返金になるので、領収書をなくさず取っておいてください」と説明。クレジット不可。','自賠が決まったら：次に来たとき相手の保険会社と担当者名を聞く → 患者訂正で00→97 → 前回分も処方訂正 → 前回の支払いを返金 → 以後は自賠の枠で入力・請求。','はじめから自賠が決まっている人：保険会社と担当者名を聞く → 自賠の枠を作って入力。','労災（予定）：00で枠を作り、自費で入力。返金の可能性があるので領収書を取っておくよう説明。クレジット不可。','通常の労災：様式が決まっていて窓口は1つ、ネット請求も可。前回作った自費の枠から患者訂正で00→96 → 保険種別を変更してから、処方訂正で過去分を変更 → 返金 → 様式の提出をお願い → 以後は96で入力。','公務労災（公務員のけが）：窓口は勤め先ごと、紙で請求（様式は勤め先から本人へ。電子不可）。はじめに「返金まで時間がかかる」と説明。自費→労災の流れと返金は同じ。','公務労災：認定後も10割を窓口で（言われるまで一時保留しない）。基本は治療が終わってから一括請求・返金。長く治療する人・希望があり書類ができていれば、その都度か月ごとに返金。','公務労災の請求は紙。ログを残すため、レセコンも労災のときと同じ処理をするが、レセコンで請求はしない。返金のやり方は様式で選べる：受領委任（薬局→患者さんへ返金）／本人が基金へ請求。','公務労災：認定された傷病名と治ゆ日をメモしておく（メモする場所は確認待ち）。','労災・公務労災の返金は、基本、クリニックの方針に合わせる。','レセコン：00の枠は、新患なら患者登録、既存の患者さんなら別保険登録で保険の枠を増やし、保険種別のコードに00を入れる。','レセコン：保険種別の変更（00→97／96）は、名前か生年月日で患者を呼び出し、前回作った自費の保険枠を選択後、患者訂正。過去に自費で入れた分をその枠で書き換えてから返金。','自賠の保険会社と担当者名は、患者コメントに控える。']},
+{t:'学校のけが',sc:[
+ {t:'学校のけが',d:'学校のけがの処方箋を受け取ったときを見ていきます。',ms:4000,f:()=>tcard('注意すべき例 ④','学校のけが')},
+ {t:'昼に、運動着の子どもと親が来る',d:'昼の時間に、運動着の子どもを連れた親や、先生っぽい人が来たら、念のため聞きます。',ms:9000,
+  f:()=>`<rect width="360" height="220" fill="#fdf8ee"/><rect width="360" height="26" fill="#e3eef9"/><text x="180" y="18" text-anchor="middle" font-size="12" fill="#1f4e8c" font-weight="700">あおい薬局　受付　（お昼）</text><circle cx="330" cy="46" r="12" fill="#ffd84d"/>`+parent(70)+kid(128)+clerk(296)+counter+`<g class="mv" style="--fx:-80px;--fy:-20px;--d:.9s">${paper(214,148)}</g>`+bub(8,32,150,['処方箋、','お願いします'],'l',.2)+bub(200,32,152,['お預かりします。'],'r',1.8)+bub(150,84,122,['運動着の子…？'],'r',3.2,true)},
+ {t:'18歳以下なのに、福祉の番号がない',d:'18歳以下なのに福祉の公費番号がないと、学校のけがを疑います。福祉番号が入っていても、本来なら学校の時間なのに運動着で来たなど、怪しいなと思ったら念のため聞きます。',ms:12000,
+  f:()=>hd('クローズアップ：福祉の番号はある？')+`<g class="zm"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}<rect x="12" y="48" width="148" height="48" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/><rect x="12" y="94" width="148" height="74" fill="none" stroke="#1f4e8c" stroke-width="5" rx="4"/></svg></g>`
+   +box(170,40,182,50,'#fff','#1f4e8c',['18歳以下','（生年月日で見る）'],.8,12.5)+box(170,98,182,50,'#fff4f2','#e0452e',['福祉の公費番号がない','→ 学校のけが？'],2.0,12.5)+box(170,152,182,58,'#fff4d6','#e0b84a',['福祉番号が入っていても、','学校の時間に運動着で来た','など、怪しければ念のため聞く'],3.4,10.5)},
+ {t:'「学校でのけがですか？」と聞く',d:'患者さん（親）に、学校でのけがか、スポーツ保険を使うかを聞きます。',ms:13000,
+  f:()=>bg+parent(70)+kid(128)+clerk(296)+counter+bub(176,30,176,['学校での','けがですか？'],'r',.2)+bub(8,30,140,['はい、体育の','時間に…'],'l',1.8)+bub(176,30,176,['スポーツ保険は','使われますか？'],'r',3.4)+bub(8,30,140,['はい、使う','予定です'],'l',5.0)},
+ {t:'学校のけがなら：3割・別枠',d:'福祉は使わず、3割（未就学児は2割）をもらいます。レセコンは、別保険登録で別の枠を作り、福祉は入れず、保険の番号だけを入れます。',ms:15000,
+  f:()=>hd('学校のけがのとき')
+   +box(10,36,340,44,'#fff4f2','#e0452e',['福祉は使わない → 3割をもらう','（未就学児は2割）'],.3,13)
+   +`<g class="fi" ${d(1.8)}>${win(10,88,340,80,'レセコン')}<rect x="22" y="110" width="150" height="48" rx="4" fill="#fff" stroke="#8a97ab"/><text x="97" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2433">いつもの枠</text><text x="97" y="148" text-anchor="middle" font-size="10" fill="#55627a">保険＋福祉</text><rect x="188" y="110" width="150" height="48" rx="4" fill="#fff4f2" stroke="#e0452e" stroke-width="2.5"/><text x="263" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#e0452e">あえて別枠を作る</text><text x="263" y="148" text-anchor="middle" font-size="10" fill="#55627a">保険だけ（福祉なし）</text></g>`
+   +box(10,176,340,36,'#fff','#1f4e8c',['ふだん福祉で来ている患者さんも、ここで福祉を外す'],3.4,11.5)},
+ {t:'学校の用紙「調剤報酬明細書」',d:'薬局用の用紙は「調剤報酬明細書（別紙3(7)）」です。事務さんが手書きして、はんこを押して渡します。持っていない人には、学校からもらって、持ってきてもらうように伝えます。クリニック用を持ってきたら「様式がちがいます」と伝えます。',ms:10000,
+  f:()=>bg+parent(70)+kid(128)+clerk(296)+counter+bub(150,30,202,['用紙をお持ちでなければ、','学校で先生に','もらってください'],'r',.3)
+   +`<g class="fi" ${d(1.6)}><g transform="translate(16,40)"><rect width="76" height="54" rx="3" fill="#fff" stroke="#8a97ab" stroke-width="1.5"/><text x="38" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#1d2433">調剤報酬明細書</text><path d="M8 28h60M8 36h60M8 44h40" stroke="#c3ccd9" stroke-width="2"/></g></g>`+box(100,176,160,34,'#e8f1ff','#1f4e8c',['事務さんが手書き＋はんこ'],2.6,13)},
+ {t:'注意：福祉番号・申請は親御さんしだい',d:'処方箋に福祉番号が載っていることがあります。まず患者さんに確認します。学校のけがなら、病院に電話して、使わなくていいか確認します。申請するかどうかは親御さんしだいです。「使わない」と言われたら、そのまま福祉で入力します。',ms:18000,
+  f:()=>hd('こんなときは注意','#e0452e')
+   +box(10,34,340,40,'#fff4d6','#e0b84a',['処方箋に、福祉番号が載っていることがある','→ まず、患者さんに確認する'],.3,12)
+   +box(10,80,340,56,'#e8f1ff','#1f4e8c',['学校のけがなら、病院に電話','「福祉番号が載っていますが、','使わなくていいですか？」'],1.8,12)
+   +box(10,142,340,56,'#fff','#1f4e8c',['申請するかどうかは、親御さんしだい','「使わない」「学校のけがではない」','→ そのまま福祉で入力'],3.6,12)},
+ {t:'長野県の決まり・返金はしない',d:'長野県の決まりで、学校にいる間（登下校もふくむ）のけがは、原則として福祉の対象外です。薬局から返金はしません。自動で個人に振り込まれます。',ms:14000,
+  f:()=>hd('長野県の決まり')+box(10,40,340,62,'#e8f1ff','#1f4e8c',['学校にいる間（登下校もふくむ）のけがは','原則、福祉の対象外'],.3,13)+box(10,116,340,62,'#fff4f2','#e0452e',['薬局から、返金はしない','（自動で、個人に振り込まれる）'],1.8,13)}
+ ],pts:['昼の時間に、運動着の子どもを連れた親や先生っぽい人が来たら、念のため聞く。','18歳以下なのに福祉の公費番号がない → 学校のけがを疑う。福祉番号が入っていても、本来なら学校の時間なのに運動着で来たなど、怪しいと思ったら念のため聞く。','学校のけがなら：福祉は使わず3割（未就学児は2割）。レセコンは、別保険登録で別の枠を作り、福祉は入れず、保険の番号だけを入れる。','ふだん福祉で来ている患者さんも、ここで福祉を外す。割合は自動で出る。','学校の用紙「調剤報酬明細書（別紙3(7)）」は、事務さんが手書きして、はんこを押して渡す。クリニック用を持ってきたら「様式がちがいます」と伝える。持っていない人には、学校からもらって、持ってきてもらうように伝える。','処方箋に福祉番号が載っていることがある。まず患者さんに確認する。学校のけがなら、病院に電話して「福祉番号が載っていますが、使わなくていいですか？」と確認してから進める。','申請するかどうかは、親御さんしだい。「使わない」「学校のけがではない」と言われたら、そのまま福祉で入力する。','長野県の決まりで、学校にいる間（登下校もふくむ）のけがは、原則、福祉の対象外。','薬局から返金はしない。自動で個人に振り込まれる。']},
+{t:'リフィル',sc:[
+ {t:'リフィル処方箋',d:'リフィル処方箋を受け取ったときを見ていきます。',ms:4000,f:()=>tcard('注意すべき例 ⑤','リフィル処方箋')},
+ {t:'受け取って、リフィルだと気づく',d:'処方箋の「リフィル」にチェックがあるかを見ます。',ms:8000,
+  f:()=>bg+granny(78,true)+clerk(286)+counter+`<g class="mv" style="--fx:-90px;--fy:-20px;--d:.9s">${paper(196,148)}</g>`+bub(10,32,150,['処方箋、','お願いします'],'l',.2)+bub(196,32,150,['お預かりします。'],'r',1.8)+bub(132,84,124,['あ、リフィルだ'],'r',3.2,true)},
+ {t:'表：リフィルにチェックがあるか',d:'処方箋の「リフィル」の欄に、チェックがあるかを見ます。',ms:9000,
+  f:()=>hd('クローズアップ：リフィルのチェック')+`<g class="zm"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}<path d="M23 312l4 5 7-9" stroke="#1d2433" stroke-width="3" fill="none"/><rect x="16" y="302" width="110" height="24" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/></svg></g>`
+   +box(170,60,182,56,'#fff','#1f4e8c',['「リフィル」に','チェックがある'],1.0,13)+box(170,128,182,50,'#fff4f2','#e0452e',['→ リフィル処方箋'],2.2,14)},
+ {t:'裏面も見る',d:'見れば初回か2回目かわかりますが、念のため裏面も見ます。2回目なら、1回目の調剤印や調剤者名が書いてあります。',ms:12000,
+  f:()=>hd('裏面も見る')+`<g class="zm"><rect x="14" y="34" width="140" height="176" rx="4" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/><text x="84" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#55627a">（裏面）</text><path d="M26 72h116M26 92h116M26 112h80" stroke="#c3ccd9" stroke-width="2"/></g>`
+   +`<g class="fi" ${d(1.0)}><circle cx="110" cy="150" r="24" fill="none" stroke="#e0452e" stroke-width="3"/><text x="110" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#e0452e">調剤印</text><text x="110" y="162" text-anchor="middle" font-size="8" fill="#e0452e">1回目</text><text x="26" y="196" font-size="10" fill="#1d2433">調剤者名：○○</text></g>`
+   +box(166,48,186,62,'#fff','#1f4e8c',['2回目なら、1回目の','調剤印や調剤者名が','書いてある'],2.0,12)+box(166,124,186,56,'#fff4f2','#e0452e',['リフィルと気づいたら','裏も見て、しっかり判断'],3.2,12)},
+ {t:'入力：「ﾘﾌｨ」で総使用回数',d:'医師のあとに「ﾘﾌｨ」と入れてEnter。小窓に総回数（例：2）を入れると、「リフィル処方箋：総使用回数2回」とレセに載ります。',ms:14000,
+  f:()=>hd('入力①：「ﾘﾌｨ」Enter → 総使用回数')+win(10,32,340,100,'レセコン')
+   +`<g font-size="11" fill="#1d2433"><rect x="16" y="50" width="328" height="76" fill="#fff"/><text x="22" y="66" fill="#1f4e8c">++○○</text><text x="92" y="66" fill="#1f4e8c">整形外科</text><text x="22" y="84">..○○</text><text x="92" y="84">○○</text><path d="M16 90h328" stroke="#d5dbe6"/><text x="22" y="104" font-weight="700">ﾘﾌｨ</text><text x="48" y="104" class="blink">｜</text></g>`
+   +`<rect class="fi" ${d(.6)} x="18" y="92" width="60" height="18" fill="none" stroke="#e0452e" stroke-width="2.5"/>`
+   +`<g class="fi" ${d(1.8)}><rect x="60" y="138" width="286" height="74" rx="4" fill="#fff" stroke="#3a4357" stroke-width="2"/><rect x="60" y="138" width="286" height="14" fill="#3a4357"/><text x="66" y="148.5" font-size="8.5" fill="#fff">小窓</text><text x="70" y="170" font-size="11" fill="#1d2433">リフィル処方箋：総使用回数＠回</text><rect x="70" y="180" width="60" height="22" fill="#fff" stroke="#e0452e" stroke-width="2.5"/><text x="100" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">2</text><text x="140" y="196" font-size="10" fill="#55627a">← 総回数を入れる</text></g>`
+   +`<g class="fi" ${d(3.6)}><rect x="16" y="112" width="328" height="18" fill="#fff8d9"/><text x="22" y="125" font-size="11" fill="#1d2433">ﾘﾌｨﾙ1</text><text x="92" y="125" font-size="11" font-weight="700" fill="#1d2433">リフィル処方箋：総使用回数2回</text></g>`
+   },
+ {t:'入力のながれ',d:'あとは普通に薬を入力してF12。いつもの小窓のあとに、リフィルの入力フォームが出ます。処方箋のとおり入れて確定します。',ms:16000,
+  f:()=>hd('入力②：このあとのながれ')+steps(['薬を入力 → F12 確定（いつも通り）','注意画面 → 処方箋枚数の小窓（いつも通り）','!**リフィルの入力フォーム**：処方箋のとおり','手帳・3か月以内の小窓（いつも通り）','最終確認画面（いつも通り）'],.3)},
+ {t:'リフィルの入力フォーム',d:'総使用回数・今回回数・通算回数・前回受付・次回調剤予定日を、処方箋のとおりに入れます。',ms:14000,
+  f:()=>hd('リフィルの入力フォーム')+`<g class="zm">${win(10,32,340,180,'リフィル処方箋情報入力')}</g>`
+   +`<g class="fi" ${d(.6)} font-size="11" fill="#1d2433"><text x="24" y="68">総使用回数</text><rect x="110" y="56" width="70" height="17" fill="#fff" stroke="#8a97ab"/><text x="116" y="69">2回</text>
+   <text x="24" y="90">今回回数</text><rect x="110" y="78" width="70" height="17" fill="#fff" stroke="#8a97ab"/><text x="116" y="91">1回目</text><text x="188" y="91" font-size="9" fill="#55627a">自薬局で受けた回数</text>
+   <text x="24" y="112">通算回数</text><rect x="110" y="100" width="70" height="17" fill="#fff" stroke="#8a97ab"/><text x="116" y="113">他薬局なし</text><text x="188" y="113" font-size="9" fill="#55627a">他薬局もふくむ回数</text>
+   <text x="24" y="136">前回受付</text><text x="110" y="136">○ あり　● なし</text>
+   <text x="24" y="166" font-weight="700">次回調剤予定日</text><rect x="126" y="154" width="110" height="18" fill="#fff" stroke="#8a97ab"/><text x="132" y="167">令和○年○月○日</text></g>`
+   +`<rect class="fi" ${d(2.2)} x="18" y="148" width="224" height="30" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/>`+box(40,182,280,26,'#fff4f2','#e0452e',['1回目：この日を薬剤師に伝える'],3.0,12)},
+ {t:'2回目のとき',d:'前回が自薬局か他薬局かで、入れ方が変わります。',ms:16000,
+  f:()=>hd('2回目のとき（総使用回数2回の例）')
+   +box(10,36,165,130,'#e8f1ff','#1f4e8c',['前回が自薬局','','今回回数：2回目','前回受付：あり','','次回調剤予定日は','自動で選べなくなる'],.4,11.5)
+   +box(185,36,165,130,'#eaf7ee','#2e9e57',['前回が他薬局','','今回回数：1回目','（うちでは初めて）','通算回数：2回','（他薬局で1回）'],2.2,11.5)
+   +box(40,176,280,34,'#fff','#1f4e8c',['処方箋のとおりに入れる'],3.6,12.5)},
+ {t:'いちばん注意',d:'1回目のときは、フォームの下に次回調剤予定日が出ます。それを薬剤師に伝えます。',ms:10000,
+  f:()=>hd('いちばん注意','#e0452e')+box(30,50,300,70,'#fff4f2','#e0452e',['1回目のときは','フォームの下に「次回調剤予定日」が出る'],.3,13.5)+box(60,140,240,50,'#e0452e','#e0452e',['→ 薬剤師に伝える'],1.6,17).replace('fill="#1d2433">→','fill="#fff">→')}
+ ],pts:['処方箋の「リフィル」にチェックがあるかで気づく。','見れば初回か2回目かわかるが、念のため裏面も見る。2回目なら、1回目の調剤印や調剤者名が書いてある。リフィルと気づいたら、裏も見てしっかり判断する。','入力：医師のあとに「ﾘﾌｨ」Enter → 小窓に総回数（例：2）→ レセに「リフィル処方箋：総使用回数2回」と載るだけ。','そのあとは普通に薬を入力 → F12確定 → 注意画面・処方箋枚数の小窓（いつも通り）→ リフィルの入力フォームが出る → 処方箋のとおり入れて確定 → 手帳・3か月以内の小窓 → 最終確認画面（いつも通り）。','2回目で前回が自薬局：今回回数「2回目」、前回受付あり。次回調剤予定日は自動で選べなくなるので気にしなくてよい。','2回目で前回が他薬局：今回回数「1回目」（うちでは初めて）、通算回数「2回」（他薬局で1回）。','いちばん注意：1回目のときは、フォームの下に次回調剤予定日が出る。それを薬剤師に伝える。']},
+{t:'一包化',sc:[
+ {t:'一包化',d:'一包化の処方箋を受け取ったときを見ていきます。',ms:4000,f:()=>tcard('注意すべき例 ⑥','一包化')},
+ {t:'受け取って、一包化だと気づく',d:'処方箋を受け取ったら、一包化の指示があるかを見ます。',ms:8000,
+  f:()=>bg+granny(78,true)+clerk(286)+counter+`<g class="mv" style="--fx:-90px;--fy:-20px;--d:.9s">${paper(196,148)}</g>`+bub(10,32,150,['処方箋、','お願いします'],'l',.2)+bub(196,32,150,['お預かりします。'],'r',1.8)+bub(132,84,124,['あ、一包化だ'],'r',3.2,true)},
+ {t:'備考欄に「一包化」があるか',d:'備考欄に一包化の指示があるかを見ます。処方の中に「一包化」と書いてあることもあるので注意します。',ms:13000,
+  f:()=>hd('クローズアップ：一包化の指示はある？')+`<g class="zm"><svg x="8" y="30" width="150" height="186" viewBox="0 0 320 430">${RXB}<text x="60" y="400" font-size="20" font-weight="700" fill="#e0452e">一包化</text><rect x="12" y="332" width="296" height="84" fill="rgba(224,69,46,.12)" stroke="#e0452e" stroke-width="7" rx="4"/><g class="fi" ${d(2.6)}><text x="200" y="320" font-size="18" font-weight="700" fill="#c77a00">一包化</text><rect x="12" y="200" width="296" height="130" fill="none" stroke="#e0b84a" stroke-width="6" stroke-dasharray="0" rx="4"/></g></svg></g>`
+   +box(170,44,182,56,'#fff4f2','#e0452e',['備考欄に','「一包化」の指示'],.9,13)+box(170,112,182,74,'#fff4d6','#e0b84a',['処方の中に','「一包化」と書いて','あることもある → 注意'],2.6,12)},
+ {t:'呼び出すときに「一包化が入りました」',d:'いつもの受付をして、レセコンで患者さんを呼び出すとき（名前・QR・生年月日）に、薬剤師に「一包化が入りました」と伝えます。',ms:13000,
+  f:()=>bg+pc(8,`<text x="39" y="140" text-anchor="middle" font-size="8" font-weight="700" fill="#1f4e8c">患者呼び出し</text><text x="39" y="152" text-anchor="middle" font-size="7" fill="#1d2433">名前・QR</text><text x="39" y="162" text-anchor="middle" font-size="7" fill="#1d2433">生年月日</text>`)+clerk(150)+pharm(290)+counter+`<text x="290" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d4a">薬剤師</text>`
+   +box(12,184,240,28,'#e8f1ff','#1f4e8c',['いつもの受付 → レセコンで呼び出すとき'],.3,11)
+   +bub(96,40,118,['一包化が','入りました'],'l',2.0)+bub(250,34,100,['はい'],'r',3.6)},
+ {t:'なるべく早く処方箋を回す',d:'一包化のときは、なるべく早く処方箋を回します。電子なら指示書が出たとき、紙ならコピーを取ったとき（いつもどおり）。',ms:13000,
+  f:()=>hd('一包化のときは','#e0452e')+box(30,38,300,46,'#fff4f2','#e0452e',['なるべく早く、処方箋を回す'],.3,15)
+   +box(10,96,165,70,'#e8f1ff','#1f4e8c',['電子処方箋','→ 指示書が出たとき'],1.6,12)+box(185,96,165,70,'#eaf7ee','#2e9e57',['紙の処方箋','→ コピーを取ったとき'],2.6,12)
+   +box(80,176,200,32,'#fff','#8a97ab',['回すタイミングは、いつもどおり'],3.6,11.5)}
+ ],pts:['備考欄に一包化の指示があるかを見る。処方の中に「一包化」と書いてあることもあるので注意。','いつもの受付をして、レセコンで患者さんを呼び出すとき（名前・QR・生年月日）に、薬剤師に「一包化が入りました」と伝える。','一包化のときは、なるべく早く処方箋を回す。電子なら指示書が出たとき、紙ならコピーを取ったとき（いつもどおり）。']},
+{t:'散薬・混合',sc:[
+ {t:'散薬・混合',d:'粉（散薬）や、軟膏の混ぜ（混合）の処方箋を受け取ったときを見ていきます。',ms:4000,f:()=>tcard('注意すべき例 ⑦','散薬・混合')},
+ {t:'受け取って、処方の中身を見る',d:'処方の内容を見て、粉（散薬）か混ぜ（混合）かを判断します。',ms:8000,
+  f:()=>bg+parent(70)+kidM(128)+clerk(296)+counter+`<g class="mv" style="--fx:-80px;--fy:-20px;--d:.9s">${paper(214,148)}</g>`+bub(8,32,150,['処方箋、','お願いします'],'l',.2)+bub(200,32,152,['お預かりします。'],'r',1.8)+bub(168,74,96,['粉かな？','混ぜかな？'],'r',3.2,true)},
+ {t:'散薬（粉）と混合（混ぜ）',d:'散薬は、小児科の風邪薬がわかりやすい例です。混合は、同じRpに2種類以上の軟膏があるときや、「混合」と書いてあるときです。',ms:14000,
+  f:()=>hd('散薬（粉）と混合（混ぜ）')+`<path d="M180 32v182" stroke="#d5dbe6" stroke-width="2" stroke-dasharray="4 4"/>`
+   +`<g transform="translate(25,6) scale(.75)">${rxMini('○○小児科',[['Rp1','○○散',1],['','△△散',1],['','1日3回 毎食後 5日分',0]])}</g>`
+   +box(8,172,164,42,'#fff4f2','#e0452e',['小児科の風邪薬','→ 散薬（粉）'],.9,12)
+   +`<g transform="translate(205,6) scale(.75)">${rxMini('○○皮膚科',[['Rp1','○○軟膏',1],['','△△軟膏',1],['','混合　1日2回 患部に塗布',2]])}</g>`
+   +box(188,172,164,42,'#e8f1ff','#1f4e8c',['同じRpに軟膏2種類以上','「混合」と記載'],2.4,11.5)},
+ {t:'気が付いたら「粉です」「混ぜです」',d:'粉（散薬）や混ぜ（混合）に気が付いたら、なるべく早く薬剤師に「粉です」「混ぜです」と伝えます。',ms:13000,
+  f:()=>bg+clerk(150)+pharm(290)+counter+`<text x="290" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d4a">薬剤師</text>`
+   +bub(84,30,140,['「粉です」','「混ぜです」'],'l',.8)+bub(250,34,100,['はい'],'r',2.4)+box(12,184,240,28,'#e8f1ff','#1f4e8c',['気が付いたら、なるべく早く薬剤師に伝える'],3.4,11.5)}
+ ],pts:['処方の内容を見て判断する。','散薬（粉）：小児科の風邪薬がわかりやすい。','混合（混ぜ）：同じRpに2種類以上の軟膏があるとき、「混合」と記載があるとき。','気が付いたら、なるべく早く薬剤師に「粉です」「混ぜです」と伝える。']}
+];
+const C9='①②③④⑤⑥⑦⑧⑨';
+let cc=0,cs=0,cb=-1,cplay=true,ctm=null,page='u';
+$('cgrid').innerHTML=CASES.map((c,i)=>`<button data-c="${i}" class="${c.sc?'':'wip'}"><span class="n">${i+1}</span>${c.t==='保険番号がない処方箋'?'保険番号なし<small style="font-weight:400;font-size:11px">自費・自賠・労災</small>':c.t}${c.sc?'':'<small style="font-weight:400;font-size:11px">準備中</small>'}</button>`).join('');
+const L=()=>{const c=CASES[cc];return cb<0?c.sc:c.br[cb].sc};
+function cgo(i,j,b){
+ if(b!==undefined)cb=b;else if(i!==cc)cb=-1;
+ cc=i;cs=j;clearTimeout(ctm);$('cEnd').classList.remove('show');
+ const c=CASES[cc];
+ [...$('cgrid').children].forEach((x,k)=>x.classList.toggle('here',k===cc));
+ $('cTop').textContent=`${C9[cc]} ${c.t}`;
+ $('cPts').innerHTML=c.pts.length?c.pts.map(t=>`<li>${t.replace(/確認待ち/g,'<span class="wait">確認待ち</span>')}</li>`).join(''):'<li>まだ聞き取り中です。</li>';
+ $('cBr').hidden=!c.br;
+ const ask=c.br&&cb<0&&cs===c.sc.length-1&&!cplay;$('cBr').classList.toggle('ask',!!ask);
+ if(c.br)$('cBr').innerHTML=`<span>${ask?'▼ どれでしたか？ ボタンを押してえらんでください':'続きをえらぶ'}</span>`+[['入口',-1]].concat(c.br.map((x,k)=>[x.t,k])).map(([t,k])=>`<button data-b="${k}" class="${k===cb?'cur':''}">${t}</button>`).join('');
+ if(!c.sc){
+  $('cstage').innerHTML=hd(`${C9[cc]} ${c.t}`,'#8a93a3')+box(60,70,240,80,'#fff','#b8c6da',['アニメは準備中です','聞き取りがすんだら作ります'],0,14);
+  $('cSt').textContent='';$('cT').textContent=`${c.t}（準備中）`;$('cD').textContent='わかっていることは、下の「この例のポイント」にあります。';
+  $('cDots').innerHTML='';$('cEnd').classList.add('show');$('cAgain').hidden=true;return}
+ $('cAgain').hidden=false;
+ const list=L(),sc=list[cs];
+ $('cstage').innerHTML=sc.f();
+ $('cSt').textContent=`${C9[cc]} ${c.t}${cb>=0?'：'+c.br[cb].t:''}　${cs+1} / ${list.length}`;
+ $('cT').textContent=sc.t;$('cD').textContent=sc.d;say(ask?'どれでしたか？下の、'+c.br.map(x=>x.t).join('、')+'の中から、ボタンを押してえらんでください。':sc.t+'。'+sc.d);
+ $('cDots').innerHTML=list.map((x,k)=>`<i class="${k===cs?'cur':''}"></i>`).join('');
+ $('cPl').textContent=cplay?'一時停止':'再生';
+ if(cplay&&anim)ctm=vt(()=>{if(cs<list.length-1)cgo(cc,cs+1,cb);else{cplay=false;$('cPl').textContent='もう一度見る';if(c.br&&cb<0){cgo(cc,cs,cb)}else{$('cEnd').classList.add('show');say('次の例へ進むときは、下の赤いボタンを押してください。')}}},sc.ms||8000);
+}
+$('cstage').addEventListener('click',e=>{const c=CASES[cc];if(!c.br||cb>=0||cs!==c.sc.length-1)return;const r=$('cstage').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*360,y=(e.clientY-r.top)/r.height*220;if(y<145)return;const k=Math.floor((x-10)/116);if(k>=0&&k<3){cplay=true;cgo(cc,0,k)}});
+$('cBr').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;cplay=true;cgo(cc,0,+b.dataset.b)});
+$('cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cplay=true;cgo(+b.dataset.c,0,-1);$('canim').scrollIntoView({behavior:'smooth',block:'start'})});
+$('cPv').onclick=()=>{if(CASES[cc].sc)cgo(cc,Math.max(cs-1,0),cb)};
+$('cNx').onclick=()=>{if(CASES[cc].sc)cgo(cc,Math.min(cs+1,L().length-1),cb)};
+$('cPl').onclick=()=>{if(!CASES[cc].sc)return;if($('cPl').textContent==='もう一度見る'){cplay=true;cgo(cc,0,cb);return}cplay=!cplay;if(cplay)cgo(cc,cs,cb);else{clearTimeout(ctm);vstop();$('cPl').textContent='再生'}};
+$('cAgain').onclick=()=>{cplay=true;cgo(cc,0,cb)};
+$('cNext').onclick=()=>{cplay=true;cgo((cc+1)%CASES.length,0,-1)};
+function goPage(pg){
+ page=pg;$('pgU').hidden=pg!=='u';$('pgC').hidden=pg!=='c';
+ $('hT').textContent=pg==='u'?'受付':'注意すべき例';
+ clearTimeout(tm);clearTimeout(ctm);vstop();
+ if(pg==='c'){cplay=true;cgo(cc,0)}else{scene(cur)}
+ try{history.replaceState(null,'',pg==='c'?'#chuui':'#uketsuke')}catch(e){}
+ window.scrollTo(0,0);
+}
+$('aGo').onclick=()=>goPage('c');$('goC2').onclick=()=>goPage('c');
+$('hBack').onclick=()=>{if(page==='c'){playing=true;cur=0;goPage('u')}else location.href=(()=>{let h='c1';try{const n=JSON.parse(sessionStorage.getItem('aoiNav')||'[]');if(n.length)h=n[n.length-1]}catch(e){}return 'index.html#'+h})()};
+$('backU').onclick=()=>{playing=true;cur=0;goPage('u')};
+$('aAgain').onclick=()=>{playing=true;scene(0)};
+addEventListener('hashchange',()=>goPage(location.hash==='#chuui'?'c':'u'));
+
+/* 初心者モード */
+const mb=$('mode');
+function setBeg(v,quiet){beg=v;document.body.classList.toggle('beg',v);document.body.classList.toggle('pro',!v);mb.classList.toggle('on',v);mb.setAttribute('aria-pressed',v);
+ try{localStorage.setItem('uk-beg',v?'1':'0')}catch(e){}
+ if(!quiet)toast(v?'初心者モード：説明のポップが出ます':'初心者モードを切りました：ポップは出ません')}
+mb.onclick=()=>setBeg(!beg);
+setBeg(beg,true);
+vbtn();
+setAnim(anim);
+if(!anim)scene(0),setAnim(false);
+if(location.hash==='#chuui')goPage('c');
+}
+</script>
+<script src="qbox.js"></script><script src="log.js"></script><script>logOpen('受付の流れ（動画）')</script><script>qboxSync()</script>
+</body></html>

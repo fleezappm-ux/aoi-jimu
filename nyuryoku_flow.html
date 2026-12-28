@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レセコン入力の流れ｜あおい薬局 事務マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#1f4e8c;--bg:#f3f6fa;--ink:#1d2433;--sub:#55627a;--line:#d5dbe6;--hl:#e0452e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg);word-break:auto-phrase;line-break:strict;overflow-x:clip}
+header{background:var(--b);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header b{font-size:18px}
+.mode{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:22px;padding:6px 6px 6px 12px;font-family:inherit;cursor:pointer;min-height:44px}
+header .mode{margin-left:auto}
+header .bk{border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:4px 8px;min-height:36px;cursor:pointer;white-space:nowrap}
+header .hm{margin-left:auto;color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.toidx{display:block;margin:14px 0 24px;padding:12px 14px;border:2px solid var(--b);border-radius:12px;color:var(--b);font-weight:700;text-decoration:none;background:#fff}
+.sw{width:46px;height:26px;border-radius:13px;background:#8fa3c2;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.on .sw{background:#ffd84d}.on .sw::after{left:23px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+.memo{font-size:13px;color:var(--sub);background:#fff;border:1px dashed #b8c6da;border-radius:10px;padding:6px 10px;margin-bottom:12px}
+h1{font-size:24px;margin:4px 0 2px;line-height:1.35}
+.lead{color:var(--sub);font-size:15px;margin:0 0 10px}
+h2{font-size:19px;margin:26px 0 8px;color:var(--b);border-left:6px solid var(--b);padding-left:10px;line-height:1.4;scroll-margin-top:80px}
+h2 small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+/* ナビ 1〜6 */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:10px;position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0}
+.strip button{border:0;background:#fff;border-radius:10px;padding:16px 1px 5px;box-shadow:0 1px 2px rgba(0,0,0,.12);cursor:pointer;font-size:11.5px;line-height:1.25;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;position:relative}
+.strip button svg{width:32px;height:32px}
+.strip button .n{position:absolute;top:2px;left:5px;font-weight:700;color:var(--b);font-size:13px}
+.strip button.here{outline:3px solid var(--b);background:#e8f1ff}
+.strip button.r{background:#fff4d6}
+/* アニメ */
+.anim{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+.anim .top{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:#e8f1ff}
+.anim .top b{font-size:16px;color:var(--b)}
+.anim .top .mode{margin-left:auto;background:var(--b)}
+.stage{display:block;width:100%;background:#fdf8ee}
+.cap{padding:8px 14px 4px}
+.cap .st{font-size:13px;font-weight:700;color:var(--hl)}
+.cap h3{margin:0;font-size:22px;line-height:1.4}
+.cap p{margin:2px 0 0;font-size:17px;line-height:1.6;color:#33405a}
+@media(max-width:600px){main .anim{margin:0 -14px;border-radius:0}.cap{padding:10px 16px 4px}}
+header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;align-items:center;gap:6px;padding:6px 10px 10px}
+.ctl button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:16px;cursor:pointer;padding:0 10px}
+.ctl .pl{background:var(--b);color:#fff}
+.ctl .vo{font-size:14.5px;padding:0 8px;white-space:nowrap}
+.ctl .vo.on{background:#fff4d6;border-color:#e0b84a;color:#7a5200}
+.ctl .dots{display:flex;gap:4px;margin-left:auto}
+.ctl .dots i{width:10px;height:10px;border-radius:50%;background:#cfdbeb}
+.ctl .dots i.cur{background:var(--b)}
+.anim.offm .stage,.anim.offm .cap,.anim.offm .ctl,.anim.offm .endb{display:none!important}
+.endb{display:none;gap:8px;padding:4px 10px 12px}
+.endb.show{display:flex;flex-wrap:wrap}
+.navh{width:100%;margin:0 0 2px;font-weight:700;color:var(--hl);font-size:15.5px}
+.endb.show button.go{min-height:56px;font-size:17px;animation:pul2 .9s ease-in-out infinite alternate}@keyframes pul2{to{background:#ff7a5c;border-color:#ff7a5c}}
+.endb button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:15.5px;cursor:pointer;line-height:1.3;padding:6px}
+.endb button.go{background:#e0452e;border-color:#e0452e;color:#fff}
+main>.endb{padding:16px 0 0}
+.cbr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 10px 10px}.cbr span{width:100%;font-size:13.5px;font-weight:700;color:var(--hl)}.cbr button{min-height:44px;flex:1;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:15px;cursor:pointer}.cbr button.cur{background:var(--b);color:#fff}
+.anim.offm .cbr,.cbr[hidden]{display:none}
+.cbr.ask{background:#fff4d6;border-top:3px solid #e0b84a;padding-top:10px}.cbr.ask span{font-size:16px}.cbr.ask button{animation:pul 1.2s ease-in-out infinite alternate}@keyframes pul{to{background:#e8f1ff}}
+.backb{border:0;background:none;color:var(--b);font-weight:700;font-size:16px;padding:8px 0;min-height:44px;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.cgrid button{border:0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:8px 4px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:700;line-height:1.3;color:inherit;position:relative}
+.cgrid button .n{width:26px;height:26px;border-radius:50%;background:#e0452e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cgrid button.wip{color:#8a93a3}.cgrid button.wip .n{background:#c2c8d2}
+.cgrid button.here{outline:3px solid var(--b);background:#e8f1ff}
+.pts{background:#fff;border-radius:12px;padding:10px 12px 10px 30px;margin:0;font-size:16px}
+.pts li{margin:6px 0}
+.offtxt{display:none;padding:10px 14px;font-size:14.5px;color:var(--sub)}
+.anim.offm .offtxt{display:block}
+/* SVG の動き */
+.fi{opacity:0;animation:fi .8s ease forwards;animation-delay:calc(var(--d,0s) * 1.6)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mv{animation:mv 2s ease both;animation-delay:calc(var(--d,0s) * 1.6)}
+@keyframes mv{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(0,0)}}
+.bob{animation:bob 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes bob{to{transform:translateY(-3px)}}
+.zm{animation:zm 1.2s ease both;transform-box:fill-box;transform-origin:30% 75%}
+@keyframes zm{from{transform:scale(.3);opacity:.3}to{transform:none;opacity:1}}
+.typ{animation:typ .35s steps(2) infinite alternate}
+@keyframes typ{to{transform:translateY(3px)}}
+.blink{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+/* 処方箋 */
+.rxwrap{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rx{display:block;width:100%;max-width:420px;margin:0 auto}
+.rx .mk{cursor:pointer}
+.rx .mk circle{fill:var(--hl);stroke:#fff;stroke-width:2}
+.rx .mk text{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.rx .ar{fill:none;stroke:transparent;stroke-width:3}
+.rx .ar.sel{stroke:var(--hl);fill:rgba(224,69,46,.08)}
+.rxcap{text-align:center;font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.cb{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;cursor:pointer;color:inherit;font-size:16px;line-height:1.4;display:flex;gap:8px;align-items:flex-start;min-height:44px}
+.cb .m{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hl);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cb b{display:block}
+.cb small{display:none;color:var(--sub);font-size:13.5px;margin-top:3px}
+.pro .cb small{display:block}
+.cb.sel{border-color:var(--hl);background:#fff4f2}
+.cb .tk{margin-left:auto;flex:none;width:26px;height:26px;border-radius:6px;border:2px solid #b8c6da;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
+.cb.done .tk{background:#2e9e57;border-color:#2e9e57}
+.cka{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14.5px;color:var(--sub)}
+.cka span{flex:1}
+.cka button{min-height:44px;border-radius:12px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
+.offa .cka{display:none}
+.ckdone{display:none;margin:10px 0 0;background:#d8f3dc;color:#1b6b34;font-weight:700;border-radius:10px;padding:10px 14px;font-size:16px}
+.ckdone.show{display:block}
+#rxBub{transition:opacity .4s}
+.rare{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.rare a{display:block;background:#fff;border-radius:12px;padding:12px;text-decoration:none;color:var(--b);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:16.5px;line-height:1.4;min-height:44px}
+.rare a small{display:block;color:var(--sub);font-weight:400;font-size:12.5px;margin-top:2px}
+.end{margin-top:12px;background:#eef3fa;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#33405a}
+/* ポップ */
+#pop{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(20,30,50,.45)}
+#pop.show{display:flex}
+#pop .bx{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+#pop .ill{display:flex;justify-content:center;background:#e8f1ff;border-radius:14px;padding:10px;margin-bottom:10px}
+#pop .ill svg{width:120px;height:120px}
+#pop .lbl{font-size:13px;font-weight:700;color:var(--hl)}
+#pop h3{margin:0 0 4px;font-size:21px;line-height:1.4}
+#pop p{margin:0 0 6px;font-size:16.5px;color:#33405a}
+#pop .ok{width:100%;margin-top:8px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:17px;border-radius:12px;padding:12px;cursor:pointer}
+#pop .off{width:100%;margin-top:6px;border:0;background:none;color:var(--sub);font-size:14px;padding:10px;cursor:pointer;text-decoration:underline}
+.hint{display:none;background:#fff8d9;border-left:6px solid #f0c400;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.beg .hint{display:block}
+#toast{position:fixed;left:12px;right:12px;bottom:20px;z-index:30;background:#123a6b;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:15px;display:none}
+.wait{color:#9a4a00;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.bob,.typ,.blink{animation:none}}
+.pgo{margin-top:12px;padding:10px 14px;border:0;border-radius:10px;background:#1f4e8c;color:#fff;font-weight:700;font-size:15px}
+
+.tabs{display:flex;gap:6px;margin:0 0 8px}
+.tabs button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;font-size:16px;cursor:pointer;line-height:1.2}
+.tabs button.on{background:var(--b);color:#fff}
+.tabs button small{display:block;font-size:11px;font-weight:400}
+.pdesc{font-size:14px;color:var(--sub);background:#fff;border:1px dashed #b8c6da;border-radius:10px;padding:6px 10px;margin:0 0 10px}
+#aStrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip{top:56px}
+.ptbox{background:#fff;border-radius:12px;padding:10px 12px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ptbox h3{margin:0 0 4px;font-size:16px;color:var(--b)}
+ul.pts{list-style:none;padding:0;margin:0;background:none}
+ul.pts li{margin:4px 0;font-size:16px;line-height:1.6;border-bottom:1px dashed #e3e8ef;padding-bottom:4px}
+ul.pts li b{color:#9a3412}
+ul.pts li b.rl{color:var(--b)}
+.mk2{display:inline-block;min-width:1.6em;text-align:center;font-weight:700;border:1.5px solid #9aa9c0;border-radius:6px;background:#fff;margin:0 2px;line-height:1.4}
+.big{margin:8px 0 0;background:#fff4f2;border:2px solid var(--hl);border-radius:12px;padding:8px 10px;font-size:16.5px}
+.big .lb{display:inline-block;background:var(--hl);color:#fff;font-weight:700;font-size:13.5px;border-radius:6px;padding:0 8px;margin-bottom:2px;animation:pul3 1s ease-in-out infinite alternate}
+@keyframes pul3{to{background:#ff8a70}}
+.big p{margin:2px 0}
+.big.shake{animation:shk .5s ease 2}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+a.lk{display:block;font-size:15px;font-weight:700;color:var(--b);text-decoration:none;padding:6px 0 0}
+a.lk::before{content:"→ "}
+.cgrid.imp4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cgrid.imp4 button{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px;font-size:15px;gap:8px;animation:pul 1.2s ease-in-out infinite alternate}
+.cgrid.imp4 button .n{flex:none}
+.cb .rd{flex:none;background:var(--hl);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;align-self:center}
+.cb.imp{border-color:#f3c3b9;animation:pul4 1.1s ease-in-out infinite alternate}
+@keyframes pul4{to{background:#fff1ee;border-color:#e0452e}}
+#pD .pts{margin-top:4px}
+#pD{max-height:52vh;overflow:auto}
+.bcap{padding:8px 14px 12px;font-size:16.5px;color:#33405a;min-height:2.6em}
+.ckdone{margin-top:10px}
+.rx .mk.on circle:not(.ring){fill:#1f4e8c}
+.rx .ring{fill:none!important;stroke:#e0452e!important;stroke-width:3!important;animation:rg 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rg{from{transform:scale(.7);opacity:1}to{transform:scale(1.35);opacity:0}}
+#cHl.flash{animation:fl .9s ease 2}
+@keyframes fl{50%{fill:rgba(224,69,46,.3)}}
+.cinfo{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cinfo.pop{animation:fi .5s ease}
+.cinfo .st{font-size:13px;font-weight:700;color:var(--hl)}
+.cinfo h3{margin:0;font-size:21px;line-height:1.4}
+.cinfo .cd{margin:2px 0 6px;font-size:16px;color:#33405a}
+.chk.b1{grid-template-columns:1fr}.chk.b1 .cb{align-items:center;min-height:56px}.chk.b1 .cb small{display:block}
+.ctour{display:block;width:100%;margin-top:8px;min-height:48px;border-radius:12px;border:0;background:var(--b);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+
+.qbx{margin:22px 0 28px}.qbx a{display:block;box-sizing:border-box;background:#2f7d4f;color:#fff;font-size:19px;font-weight:800;line-height:1.4;padding:16px;border-radius:20px;text-align:center;text-decoration:none}
+</style></head><body>
+<header><button class="bk" id="hBack">← もどる</button><b>レセコン入力</b><a class="hm" href="index.html#home">🏠 ホーム</a></header>
+<main>
+
+<section id="pA">
+<h1>レセコン入力の流れを動画で見る</h1>
+<nav class="strip" id="aStrip" aria-label="入力の流れ"></nav>
+<section class="anim">
+<svg class="stage" id="aStage" viewBox="0 0 360 220" role="img" aria-label="入力のようすの漫画"></svg>
+<div class="cap"><div class="st" id="aSt"></div><h3 id="aT"></h3><p id="aD"></p></div>
+<div class="ctl"><button id="aPv" aria-label="前の場面">◀</button><button class="pl" id="aPl">一時停止</button><button id="aNx" aria-label="次の場面">▶</button><button class="vo" aria-pressed="false">🔇 音なし</button><span class="dots" id="aDots"></span></div>
+<div class="endb" id="aEnd"><p class="navh">▼ 次へ進むときは、この赤いボタンを押してください</p><button id="aAgain" style="display:block">もう一度見る</button><button class="go" id="aGo">ここが大事へ進む →</button></div>
+</section>
+<div class="ptbox"><h3 id="aPtH">この場面のポイント</h3><ul class="pts" id="aPts"></ul><div id="aBig"></div><div id="aLk"></div></div>
+<h2>ここが大事（押すと、アニメで見られます）</h2>
+<nav class="cgrid imp4" id="aGrid"></nav>
+<div class="end">入力のあと、鑑査・服薬指導・会計・お渡しは、薬剤師の仕事です。</div>
+<a class="toidx" href="index.html#c2">入力のくわしいページ（目次）へ →</a>
+</section>
+
+<div class="qbx"><a data-qb="入力の流れの動画">💬 このページのご意見・質問・まちがいの訂正</a></div>
+</main>
+<div id="toast"></div>
+<script>
+{
+const ln=(x,y,w)=>`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#c3ccd9" stroke-width="2"/>`;
+const RXB=`<rect x="4" y="4" width="312" height="422" rx="6" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/>
+<text x="160" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2433" letter-spacing="8">処方箋</text>
+<g font-size="10" fill="#55627a">
+<rect x="16" y="52" width="140" height="40" fill="none" stroke="#8a97ab"/><text x="22" y="66">公費負担者番号</text>${ln(22,82,126)}
+<rect x="164" y="52" width="140" height="40" fill="none" stroke="#8a97ab"/><text x="170" y="66">保険者番号</text>${ln(170,82,126)}
+<rect x="16" y="98" width="140" height="66" fill="none" stroke="#8a97ab"/><text x="22" y="112">患者</text><text x="22" y="132" font-size="13" fill="#1d2433">あおい 太郎</text><text x="22" y="152">生年月日　　年　月　日</text><text x="128" y="132" font-size="12" fill="#1d2433">男</text>
+<rect x="164" y="98" width="140" height="66" fill="none" stroke="#8a97ab"/><text x="170" y="112">保険医療機関</text>${ln(170,132,120)}${ln(170,152,90)}
+<rect x="16" y="170" width="288" height="26" fill="none" stroke="#8a97ab"/><text x="22" y="187">交付年月日</text><text x="92" y="188" font-size="12" fill="#1d2433">令和　年　月　日</text>
+<rect x="16" y="202" width="288" height="128" fill="none" stroke="#8a97ab"/><text x="22" y="218">処方</text>${ln(56,234,200)}${ln(56,254,220)}${ln(56,274,180)}${ln(56,294,210)}
+<rect x="22" y="308" width="11" height="11" fill="#fff" stroke="#8a97ab"/><text x="38" y="318">リフィル可</text>
+<rect x="16" y="336" width="288" height="76" fill="none" stroke="#8a97ab"/><text x="22" y="352">備考</text>${ln(56,370,200)}${ln(56,390,160)}
+</g>
+`;
+const d=s=>`style="--d:${s}s"`;
+const clerk=(x,look)=>`<g transform="translate(${x},0)"><g class="bob" style="animation-delay:.5s">
+<path d="M-30 200 q0-52 30-52 q30 0 30 52z" fill="#1f4e8c"/><path d="M-10 150 l10 14 l10-14" fill="#fff"/><rect x="8" y="170" width="14" height="8" rx="2" fill="#fff"/>
+<circle cx="0" cy="118" r="25" fill="#f8dcc2"/>
+<path d="M-26 118 q-2-36 26-36 q28 0 26 36 q-4-16-18-20 q-10 10-34 20z" fill="#4a3222"/>
+<circle cx="${look?-12:-8}" cy="120" r="2.4" fill="#333"/><circle cx="${look?4:8}" cy="120" r="2.4" fill="#333"/>
+<path d="M-6 131 q6 5 12 0" stroke="#a0524a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g>`;
+function bub(x,y,w,lines,tail,dl,think){
+ const h=lines.length*17+12;
+ const tx=tail==='l'?x+18:x+w-18;
+ const tl=think?`<circle cx="${tx}" cy="${y+h+6}" r="4" fill="#fff4d6" stroke="#e0b84a" stroke-width="1.5"/><circle cx="${tx+(tail==='l'?-6:6)}" cy="${y+h+14}" r="2.5" fill="#fff4d6" stroke="#e0b84a" stroke-width="1.5"/>`
+ :`<path d="M${tx-7} ${y+h-1} L${tx+(tail==='l'?-8:8)} ${y+h+14} L${tx+7} ${y+h-1}" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M${tx-6} ${y+h-1.5} h12" stroke="#fff" stroke-width="3"/>`;
+ return `<g class="fi" ${d(dl)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${think?14:10}" fill="${think?'#fff4d6':'#fff'}" stroke="${think?'#e0b84a':'#555'}" stroke-width="${think?2:1.5}"/>${tl}
+ ${lines.map((t,i)=>`<text x="${x+10}" y="${y+21+i*17}" font-size="13.5" fill="#1d2433" font-weight="700">${t}</text>`).join('')}</g>`}
+const SS=window.speechSynthesis;let voice=false,vgen=0;
+try{voice=!!SS&&localStorage.getItem('uk-voice')==='1'}catch(e){}
+function jv(){if(!SS)return null;const vs=SS.getVoices().filter(v=>/^ja/i.test(v.lang));return vs.find(v=>/Kyoko|Otoya|Google|Nanami|Haruka/i.test(v.name))||vs[0]||null}
+function say(t){if(!voice||!SS)return;SS.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[→↓▼]/g,'、').replace(/[／（）()]/g,'、'));u.lang='ja-JP';u.rate=1.05;const v=jv();if(v)u.voice=v;SS.speak(u)}
+function vstop(){vgen++;if(SS)SS.cancel()}
+function vt(fn,ms){const g=++vgen;const go=()=>{if(g!==vgen)return;if(voice&&SS&&(SS.speaking||SS.pending))setTimeout(go,300);else fn()};return setTimeout(go,ms)}
+
+
+function vbtn(){document.querySelectorAll('.vo').forEach(b=>{b.classList.toggle('on',voice);b.setAttribute('aria-pressed',voice);b.textContent=voice?'🔊 音あり':'🔇 音なし'})}
+document.addEventListener('click',e=>{const b=e.target.closest('.vo');if(!b)return;if(!SS){toast('この機械では、読み上げが使えません');return}voice=!voice;try{localStorage.setItem('uk-voice',voice?'1':'0')}catch(e){}vbtn();if(!voice)SS.cancel()});
+vbtn();
+
+/* ===== 共通データ ===== */
+const ST=[
+{ic:'chk',nv:'入力の前に',t:'入力の前に、3つを見る',d:'電子処方箋か。新患か。Do処方か。この3つで、やることが少し変わります。',rows:[
+ ['電子処方箋か','それ以外なら<b>「引換番号なし」</b>で入力。<b>処方箋のコピー</b>をとる。'],
+ ['新患か','新患なら<b>問診票</b>と、<b>ジェネリックの希望</b>を聞く。AG・選定療養を説明できるように。'],
+ ['Doか、新規か','新規処方なら、<b>病院と医師の登録</b>があるか見る。']],
+ lk:[['index.html#dn0','電子処方箋の入力手順'],['index.html#r7','新患か既存患者か']]},
+{ic:'pc',nv:'患者を呼ぶ',t:'患者さんを呼び出す',d:'QRか、名前・生年月日で呼び出します。新患は、F5の患者登録です。',rows:[
+ ['呼び出す','<b>QR</b>、または<b>名前・生年月日</b>で検索。'],
+ ['新患','<b>F5「患者登録」</b>。'],
+ ['「保」が「複」','保険選択の画面が出る。<b>処方箋と合う保険</b>を選ぶ。ちがえば「患者訂正 → 別保険登録」。']]},
+{ic:'pen',nv:'書きこむ',t:'処方箋に、鉛筆で書きこむ',d:'患者情報を取ったら、処方箋に書きこんで、調剤室へ回します。',rows:[
+ ['ジェネリック','希望は<span class="mk2">○</span>、先発希望は<span class="mk2">×</span>。'],
+ ['複数の採用品','使う薬の名前（略語・カタカナでよい）。'],
+ ['書いたら','<b>調剤室へ回す</b>。']],
+ lk:[['index.html#e10','ジェネリック・先発・メーカーの書きこみ']]},
+{ic:'hos',nv:'医療機関',t:'医療機関・医師を入れる',d:'空欄でEnterか、カナでしぼって選びます。医師・診療科は、処方箋で必ず確認します。',rows:[
+ ['さがす','<b>空欄でEnter</b> → 全部のリスト。<b>カナ＋Enter</b> → しぼりこみ。'],
+ ['ちがうとき','マスタで登録してから、入れ直す。']],
+ big:['医師・診療科は自動で入るが、<b>変わっていることがある</b>。処方箋で<b>必ず確認</b>。'],
+ lk:[['index.html#n2','医療機関・保険医（先生）の新規登録']]},
+{ic:'pill',nv:'薬・用法',t:'薬と用法を入れる',d:'一般名処方は「/」から。用法は .1 .2 .3。入れたら、一般名になっているか見ます。',rows:[
+ ['一般名処方','<b>「/」から</b>入れる。'],
+ ['商品名','<b>カナ</b>から → リストで選ぶ → なければ<b>マザー検索</b>で採用登録。'],
+ ['選ぶ薬','ジェネリック希望は<b>●・★</b>の薬。先発希望は先発品。'],
+ ['用法','<b>.1 / .2 / .3</b>（1日1〜3回）。「.」だけでも検索できる。'],
+ ['数の欄','<b>日数</b>。'],
+ ['湿布','<b>Insert</b>で空の行 →「シップ」→ <b>1日の枚数</b>と日数。']],
+ big:['薬を入れたら、<b>一般名になっているか</b>を見る。']},
+{ic:'key',nv:'確定・確認',t:'確定して、確認する',d:'F12で確定して、小窓を選びます。調剤録を見て、最後に処方箋と見比べます。',rows:[
+ ['F12で確定','処方せん枚数の小窓 → 指導料の小窓。'],
+ ['指導料','手帳<b>あり／なし</b>。前回から<b>3月内／3月外</b>。']],
+ big:['調剤録：<b>保険外と選定療養が0円か</b>を、特に見る。','最後に、<b>処方箋と入力が合っているか</b>見比べる。']}
+];
+const PICK=[
+{s:3,t:'医師・診療科の確認',d:'医師・診療科は自動で入りますが、変わっていることがあります。処方箋で必ず確認します。',a:'先生、変わってない？'},
+{s:4,t:'一般名になっているか',d:'薬を入れたら、一般名になっているかを見ます。',a:'一般名になってる？'},
+{s:5,t:'選定療養が0円か',d:'調剤録で、保険外と選定療養が0円かを、特に見ます。',a:'選定療養は0円？'},
+{s:5,t:'最後の見比べ',d:'最後に、処方箋と入力が合っているか見比べます。',a:'処方箋と合ってる？'}
+];
+const N='①②③④⑤⑥⑦';
+const S2='stroke="#1f4e8c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+chk:`<svg viewBox="0 0 64 64"><rect x="12" y="10" width="34" height="46" rx="3" fill="#fff" ${S2}/><rect x="22" y="6" width="14" height="8" rx="2" fill="#dbe8fb" ${S2}/><path d="M19 24l3 3 5-5M19 36l3 3 5-5M19 48l3 3 5-5" ${S2}/><path d="M31 25h9M31 37h9M31 49h9" ${S2}/></svg>`,
+pc:`<svg viewBox="0 0 64 64"><rect x="6" y="8" width="44" height="32" rx="3" fill="#fff" ${S2}/><path d="M22 48h12M28 40v8" ${S2}/><circle cx="44" cy="42" r="9" fill="#fff" ${S2}/><path d="M51 49l7 7" ${S2}/></svg>`,
+pen:`<svg viewBox="0 0 64 64"><rect x="10" y="6" width="34" height="50" rx="3" fill="#fff" stroke="#1f4e8c" stroke-width="3"/><path d="M16 18h20M16 28h20M16 38h12" stroke="#9db3d3" stroke-width="3" stroke-linecap="round"/><path d="M56 14L36 48l-4 6 1-7 20-34z" fill="#ffd84d" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+hos:`<svg viewBox="0 0 64 64"><path d="M8 54V24l16-10 16 10v30z" fill="#fff" stroke="#1f4e8c" stroke-width="3" stroke-linejoin="round"/><path d="M24 30v12M18 36h12" stroke="#e0452e" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="22" r="7" fill="#fff" stroke="#1f4e8c" stroke-width="3"/><path d="M38 50c1-9 5-14 10-14s9 5 10 14" fill="#fff" stroke="#1f4e8c" stroke-width="3"/></svg>`,
+pill:`<svg viewBox="0 0 64 64"><rect x="6" y="22" width="36" height="18" rx="9" fill="#fff" ${S2} transform="rotate(-30 24 31)"/><path d="M17 40l14-18" ${S2}/><circle cx="48" cy="42" r="11" fill="#dbe8fb" ${S2}/><path d="M40 42h16" ${S2}/></svg>`,
+key:`<svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="30" rx="3" fill="#fff" ${S2}/><path d="M15 15h18M15 22h26" ${S2}/><rect x="4" y="42" width="56" height="16" rx="3" fill="#dbe8fb" ${S2}/><path d="M11 48h4M20 48h4M29 48h4M38 48h4M47 48h4M18 53h28" ${S2}/></svg>`,
+imp:`<svg viewBox="0 0 64 64"><circle cx="28" cy="28" r="17" fill="#fff" ${S2}/><path d="M41 41l14 14" ${S2}/><path d="M28 19v11M28 36v1" stroke="#e0452e" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+const rowsHTML=s=>s.rows.map(r=>`<li><b class="rl">${r[0]}</b>　${r[1]}</li>`).join('');
+const bigHTML=s=>s.big?`<div class="big"><span class="lb">ここが大事</span>${s.big.map(t=>'<p>'+t+'</p>').join('')}</div>`:'';
+const lkHTML=s=>(s.lk||[]).map(l=>`<a class="lk" href="${l[0]}">${l[1]}</a>`).join('');
+
+/* ===== 絵の部品（受付と同じ） ===== */
+const bgI=`<rect width="360" height="220" fill="#fdf8ee"/><rect x="0" y="0" width="360" height="26" fill="#e3eef9"/><text x="180" y="18" text-anchor="middle" font-size="12" fill="#1f4e8c" font-weight="700">あおい薬局　入力</text>`;
+const desk=`<rect x="0" y="196" width="360" height="24" fill="#d9b98c"/><rect x="0" y="192" width="360" height="6" fill="#c49a64"/>`;
+const mon=(x,y,w,h,inner)=>`<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="6" fill="#3a4357"/><rect x="6" y="6" width="${w-12}" height="${h-12}" fill="#eaf3ff"/><rect x="${w/2-8}" y="${h}" width="16" height="8" fill="#3a4357"/>${inner}</g>`;
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" font-weight="${o.b?700:400}" fill="${o.c||'#1d2433'}" ${o.m?'text-anchor="middle"':''}>${t}</text>`;
+const band=(t,dl,col='#e0452e',y=196)=>`<g class="fi" ${d(dl)}><rect x="10" y="${y}" width="340" height="22" rx="11" fill="${col}"/>${tx(180,y+15,t,{fs:11.5,b:1,c:'#fff',m:1})}</g>`;
+const card=(x,y,w,n,t1,t2,dl)=>`<g class="fi" ${d(dl)}><rect x="${x}" y="${y}" width="${w}" height="44" rx="10" fill="#fff" stroke="#d5dbe6" stroke-width="1.5"/><circle cx="${x+18}" cy="${y+22}" r="11" fill="#1f4e8c"/>${tx(x+18,y+26,n,{fs:12,b:1,c:'#fff',m:1})}${tx(x+36,y+19,t1,{fs:13,b:1})}${tx(x+36,y+36,t2,{fs:11,c:'#9a3412',b:1})}</g>`;
+const SC=[
+()=>bgI+clerk(312,true)+desk
+ +card(10,34,262,'1','電子処方箋？','ちがえば「引換番号なし」＋コピー',.2)
+ +card(10,84,262,'2','新患？','問診票・ジェネリックの希望',1.4)
+ +card(10,134,262,'3','Do処方？','新規なら、病院・医師の登録を見る',2.6),
+()=>bgI+clerk(318,true)+desk+mon(110,34,170,118,
+ tx(85,22,'患者検索',{fs:12,b:1,c:'#1f4e8c',m:1})
+ +`<rect x="14" y="30" width="142" height="18" rx="2" fill="#fff" stroke="#9db3d3"/>`
+ +`<g class="fi" ${d(.6)}>${tx(20,43,'あおい 太郎',{fs:11})}</g>`
+ +`<g class="fi" ${d(1.4)}><rect x="14" y="56" width="142" height="16" fill="#ffe08a"/>${tx(20,68,'あおい 太郎',{fs:10.5,b:1})}</g>`
+ +`<g class="fi" ${d(1.6)}>${tx(20,88,'あおい 花子',{fs:10.5,c:'#55627a'})}</g>`)
+ +bub(8,40,96,['QRか、','名前・','生年月日で'],'r',.2,true)
+ +band('新患は F5「患者登録」',2.4,'#1f4e8c',160)
+ +band('「保」が「複」なら、処方箋と合う保険を選ぶ',3.4),
+()=>bgI+desk+`<g class="zm"><rect x="96" y="32" width="150" height="160" rx="5" fill="#fffdf6" stroke="#8a97ab" stroke-width="2"/>${tx(171,50,'処 方 箋',{fs:12,b:1,m:1})}
+ <rect x="106" y="60" width="130" height="118" fill="none" stroke="#8a97ab"/>${[0,1,2].map(i=>`<line x1="124" y1="${82+i*30}" x2="220" y2="${82+i*30}" stroke="#c3ccd9" stroke-width="3"/>`).join('')}</g>
+ <g class="fi" ${d(1.2)}><circle cx="114" cy="82" r="6" fill="none" stroke="#333" stroke-width="2"/></g>
+ <g class="fi" ${d(2.0)}>${tx(114,117,'×',{fs:16,b:1,c:'#333',m:1})}</g>
+ <g class="fi" ${d(2.8)}>${tx(150,158,'（薬の名前）',{fs:11,c:'#6b7280'})}</g>
+ <g class="mv" style="--fx:-90px;--fy:40px;--d:.4s"><path d="M262 60 l-22 40 l-3 8 l7-5 l22-40z" fill="#ffd84d" stroke="#1f4e8c" stroke-width="2"/></g>`
+ +bub(252,110,102,['○は','ジェネリック','×は先発'],'l',3.4,true)
+ +band('書いたら、調剤室へ回す',4.2,'#1f4e8c'),
+()=>bgI+clerk(318,true)+desk+mon(96,34,190,128,
+ tx(14,24,'医療機関',{fs:11,b:1,c:'#1f4e8c'})+`<rect x="70" y="12" width="60" height="16" rx="2" fill="#fff" stroke="#9db3d3"/>`
+ +`<g class="fi" ${d(.5)}>${tx(76,25,'ﾐｻ',{fs:11})}${tx(136,25,'Enter',{fs:9,c:'#55627a'})}</g>`
+ +`<g class="fi" ${d(1.3)}><rect x="12" y="36" width="166" height="15" fill="#ffe08a"/>${tx(16,47,'（医療機関の名前）',{fs:10})}</g>`
+ +`<g class="fi" ${d(2.3)}>${tx(14,72,'医師',{fs:10.5,b:1,c:'#1f4e8c'})}${tx(60,72,'（自動で入る）',{fs:10})}${tx(14,92,'診療科',{fs:10.5,b:1,c:'#1f4e8c'})}${tx(60,92,'（自動で入る）',{fs:10})}</g>`
+ +`<g class="fi" ${d(3.2)}><rect class="blink" x="8" y="58" width="174" height="42" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/></g>`)
+ +bub(6,40,88,['先生、','変わって','ない？'],'r',3.6,true)
+ +band('医師・診療科は、処方箋で必ず確認！',4.2),
+()=>bgI+clerk(318,true)+desk+mon(96,34,190,128,
+ tx(14,24,'薬',{fs:11,b:1,c:'#1f4e8c'})
+ +`<g class="fi" ${d(.4)}>${tx(40,24,'/ ＋ 一般名',{fs:11})}</g>`
+ +`<g class="fi" ${d(1.4)}>${tx(14,50,'用法',{fs:11,b:1,c:'#1f4e8c'})}${tx(50,50,'.1 / .2 / .3',{fs:11})}</g>`
+ +`<g class="fi" ${d(2.4)}>${tx(14,76,'数',{fs:11,b:1,c:'#1f4e8c'})}${tx(50,76,'14 ＝ 日数',{fs:11})}</g>`
+ +`<g class="fi" ${d(3.2)}><rect class="blink" x="8" y="10" width="174" height="22" rx="4" fill="none" stroke="#e0452e" stroke-width="3"/></g>`)
+ +bub(6,40,88,['一般名に','なってる？'],'r',3.6,true)
+ +band('薬＋用法で、入力が完結',4.4,'#1f4e8c'),
+()=>bgI+clerk(318,true)+desk
+ +`<g class="zm"><rect x="16" y="40" width="58" height="40" rx="6" fill="#fff" stroke="#1f4e8c" stroke-width="3"/>${tx(45,67,'F12',{fs:16,b:1,c:'#1f4e8c',m:1})}</g>`
+ +`<g class="fi" ${d(1.0)}><rect x="90" y="36" width="190" height="26" rx="6" fill="#fff" stroke="#9db3d3"/>${tx(100,54,'処方せん枚数の小窓',{fs:11.5,b:1})}</g>`
+ +`<g class="fi" ${d(1.8)}><rect x="90" y="68" width="190" height="26" rx="6" fill="#fff" stroke="#9db3d3"/>${tx(100,86,'指導料：手帳・3月内／外',{fs:11.5,b:1})}</g>`
+ +`<g class="fi" ${d(2.8)}><rect x="90" y="104" width="190" height="34" rx="6" fill="#fff4f2" stroke="#e0452e" stroke-width="2"/>${tx(100,126,'調剤録：選定療養 0円？',{fs:12,b:1,c:'#9a3412'})}</g>`
+ +`<g class="fi" ${d(3.8)}><rect x="90" y="144" width="190" height="34" rx="6" fill="#fff4f2" stroke="#e0452e" stroke-width="2"/>${tx(100,166,'処方箋と入力を見比べる',{fs:12,b:1,c:'#9a3412'})}</g>`
+ +band('ここまでできたら、入力はおしまい',4.8,'#2e9e57')
+];
+/* ここが大事のチェック画面（受付の処方箋チェックと同じ形） */
+function impScene(k){
+ const head=k<0?'ここが大事：4つを見る':k>3?'4つ、ぜんぶチェックOK！':`${k+1} ${PICK[k].t}：${PICK[k].a}`;
+ const ill=k>=0&&k<4?IC[ST[PICK[k].s].ic]:IC.imp;
+ const rows=PICK.map((c,i)=>{const y=40+i*40,on=i===k,done=i<k||k>3;
+  return `<g><rect x="150" y="${y}" width="202" height="34" rx="7" fill="${on?'#fff4f2':done?'#eaf7ee':'#fff'}" stroke="${on?'#e0452e':'#d5dbe6'}" stroke-width="${on?2.5:1}"/>
+  <circle cx="166" cy="${y+17}" r="10" fill="#e0452e"/>${tx(166,y+21,i+1,{fs:12,b:1,c:'#fff',m:1})}${tx(182,y+22,c.t,{fs:12.5,b:1})}
+  <rect x="324" y="${y+8}" width="18" height="18" rx="4" fill="${done?'#2e9e57':'#fff'}" stroke="${done?'#2e9e57':'#b8c6da'}" stroke-width="2"/>${done?tx(333,y+22,'✔',{fs:13,b:1,c:'#fff',m:1}):''}
+  ${on?`<g class="fi" ${d(.9)}><rect x="324" y="${y+8}" width="18" height="18" rx="4" fill="#2e9e57"/>${tx(333,y+22,'✔',{fs:13,b:1,c:'#fff',m:1})}</g>`:''}</g>`}).join('');
+ return `<rect width="360" height="220" fill="#fdf8ee"/><rect width="360" height="26" fill="${k>3?'#2e9e57':'#e0452e'}"/>${tx(180,18,head,{fs:12.5,b:1,c:'#fff',m:1})}
+ <g class="zm"><svg x="14" y="50" width="120" height="120" viewBox="0 0 64 64">${ill.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>${rows}`;
+}
+
+/* ===== 見本A：受付とそっくり（アニメ） ===== */
+function initA(){
+ const NAV=[...ST.map(s=>({ic:s.ic,nv:s.nv})),{ic:'imp',nv:'ここが大事'}];
+ $('aStrip').innerHTML=NAV.map((f,i)=>`<button data-f="${i}" class="${i===6?'r':''}"><span class="n">${i+1}</span>${IC[f.ic]}<span>${f.nv}</span></button>`).join('');
+ let mode='f',cur=0,playing=true,tm=null;
+ const L=()=>mode=='f'?ST.length:6; // 大事: -1,0..3,4
+ function render(){clearTimeout(tm);vstop();
+  $('aStrip').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('here',mode=='f'?i===cur:i===6));
+  if(mode=='f'){const s=ST[cur];$('aStage').innerHTML=SC[cur]();$('aSt').textContent=`${N[cur]} ${cur+1} / ${ST.length}`;$('aT').textContent=s.t;$('aD').textContent=s.d;
+   $('aPts').innerHTML=rowsHTML(s);$('aBig').innerHTML=bigHTML(s);$('aLk').innerHTML=lkHTML(s);$('aPtH').textContent='この場面のポイント';
+   $('aGo').textContent='ここが大事へ進む →';say(s.t+'。'+s.d);}
+  else{const k=cur-1;$('aStage').innerHTML=impScene(k);$('aSt').textContent='ここが大事';
+   $('aT').textContent=k<0?'ここが大事（4つ）':k>3?'4つ、ぜんぶOK':PICK[k].t;$('aD').textContent=k<0?'入力でまちがえやすい所を、4つだけ見ます。':k>3?'この4つを、毎回たしかめます。':PICK[k].d;
+   $('aPts').innerHTML=PICK.map((p,i)=>`<li><b class="rl">${i+1}</b>　${p.d}</li>`).join('');$('aBig').innerHTML='';$('aLk').innerHTML='';$('aPtH').textContent='ここが大事（4つ）';
+   $('aGo').textContent='流れの最初にもどる →';say($('aT').textContent+'。'+$('aD').textContent);}
+  $('aDots').innerHTML=Array.from({length:L()},(_,i)=>`<i class="${i===cur?'cur':''}"></i>`).join('');
+  $('aPl').textContent=playing?'一時停止':'▶ 再生';
+  const last=cur===L()-1;$('aEnd').classList.toggle('show',last);
+  if(playing&&!last)tm=vt(()=>{cur++;render()},mode=='f'?7500:3400);
+  $('aGrid').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('here',mode=='i'&&cur-1===i));
+ }
+ $('aStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.f;if(i===6){mode='i';cur=0}else{mode='f';cur=i}playing=true;render()});
+ $('aPv').addEventListener('click',()=>{if(cur>0)cur--;playing=false;render()});
+ $('aNx').addEventListener('click',()=>{if(cur<L()-1)cur++;playing=false;render()});
+ $('aPl').addEventListener('click',()=>{playing=!playing;render()});
+ $('aAgain').addEventListener('click',()=>{cur=0;playing=true;render()});
+ $('aGo').addEventListener('click',()=>{if(mode=='f'){mode='i';cur=0}else{mode='f';cur=0}playing=true;render();$('aStrip').scrollIntoView({behavior:'smooth'})});
+ $('aGrid').innerHTML=PICK.map((p,i)=>`<button data-k="${i}"><span class="n">${i+1}</span>${p.t}</button>`).join('');
+ $('aGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode='i';cur=+b.dataset.k+1;playing=false;render();$('aStrip').scrollIntoView({behavior:'smooth'})});
+ initA.render=render;initA.stop=()=>{clearTimeout(tm);vstop()};
+}
+
+initA();initA.render();
+document.getElementById('hBack').addEventListener('click',()=>{let h='c2';try{const n=JSON.parse(sessionStorage.getItem('aoiNav')||'[]');if(n.length)h=n[n.length-1]}catch(e){}location.href='index.html#'+h});
+}
+</script>
+<script src="qbox.js"></script><script src="log.js"></script><script>logOpen('レセコン入力の流れ（動画）')</script><script>qboxSync()</script>
+</body></html>
