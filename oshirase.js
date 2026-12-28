@@ -109,7 +109,7 @@ nav.bar .hl{outline:4px solid #e0452e;outline-offset:1px}
 
   function openGuide(n, after) {
     const g = GUIDE[n], last = n === GUIDE.length - 1;
-    show(`<div class="big">${g.i}</div><h2 class="gt">${esc(g.t)}</h2><div class="gb"><p>${esc(g.b)}</p>${g.add ? '<div class="adx"></div>' : ''}${n ? '' : '<button class="adj" data-j>📲 ホーム画面に追加する</button>'}</div>
+    show(`<div class="big">${g.add ? '<img src="icon/icon-192.png" alt="" width="84" height="84">' : g.i}</div><h2 class="gt">${esc(g.t)}</h2><div class="gb"><p>${esc(g.b)}</p>${g.add ? '<div class="adx"></div>' : ''}${n ? '' : '<button class="adj" data-j>📲 ホーム画面に追加する</button>'}</div>
 <div class="dots" aria-label="${GUIDE.length}枚中の${n + 1}枚目">${GUIDE.map((_, k) => k === n ? '<b>●</b>' : '●').join('')}</div>
 <div class="pbs">${n ? '<button class="pbt" data-p>まえ</button>' : '<button class="pbt" data-x>とじる</button>'}<button class="pbt main" data-n autofocus>${last ? 'はじめる' : 'つぎ'}</button></div>
 <label><input type="checkbox" ${get(local, 'aoiGuide') === 'off' ? 'checked' : ''}>次から、自動で出さない</label>`, after, g.bar);
