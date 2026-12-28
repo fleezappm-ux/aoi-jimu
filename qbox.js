@@ -1,14 +1,9 @@
 const QBOX_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe2x8WTCVpmKV6TJt90-s00RmCR9oF-O5R89qwCtxDmmFlngw/viewform?usp=pp_url&entry.712870330=%E3%83%9A%E3%83%BC%E3%82%B8%E5%90%8D';
 
-const QBOX_LABEL = '💬 このページのご意見・質問・まちがいの訂正';
 const QBOX_MARK = /ページ名|%E3%83%9A%E3%83%BC%E3%82%B8%E5%90%8D/gi;
 
 function qboxHref(page) {
   return QBOX_URL ? QBOX_URL.replace(QBOX_MARK, encodeURIComponent(page || '')) : '#';
-}
-function qboxButton(page) {
-  const esc = String(page).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  return `<div class="qbx"><a data-qb="${esc}">${QBOX_LABEL}</a></div>`;
 }
 function qboxSync(current) {
   document.querySelectorAll('a[data-qb]').forEach(a => {
